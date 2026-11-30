@@ -1,0 +1,15 @@
+Public spending on farm research and extension fell as a share of farm output in 22 of 29 economies since 2000-04. Catching up would cost about USD 12.7 bn a year.
+
+The OECD's 2026 monitoring report (2 November) recommends shifting farm support toward knowledge and innovation. We checked what its own data show.
+
+What we found:
+→ Real spending fell in only 10 of 28; mostly it grew, but more slowly than output
+→ The catch-up cost is a median 6% of budgetary support, but more than the whole general services budget in Brazil and South Africa
+→ No clear link between spending in the 2000s and productivity growth in 2009-23 (28 economies)
+
+What it means: If the aim is to keep research in step with the sector, the cost is small next to budgetary support in most economies and large where general services budgets are thin. These data cannot show the productivity payoff.
+
+Method: OECD support data and USDA TFP, 29 economies, 2000-2025; cross-country comparison with permutation inference
+Full analysis and code: link in the first comment
+
+#AgriculturalPolicy #AgriculturalResearch #Productivity

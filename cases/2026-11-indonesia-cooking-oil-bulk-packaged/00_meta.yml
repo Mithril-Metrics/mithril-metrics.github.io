@@ -12,7 +12,7 @@ question: >
   higher cap on bulk oil, how far did the two prices drift apart in traditional markets, did bulk oil
   stay at its cap, and did this differ in palm-oil-producing provinces?
 bottom_line: "see report.qmd (bottom_line, built from key_numbers.csv)"
-status: red-teamed                   # plan | code | results | red-teamed | draft | published
+status: draft                     # plan | code | results | red-teamed | draft | published
 publish_at: null                  # set only after both authors approve
 
 hook:
@@ -56,7 +56,7 @@ sources:
       monthly national. Rp per litre (PIHPS FAQ).
     url: "https://www.bi.go.id/hargapangan/TabelHarga/PasarTradisionalKomoditas"
     version: "Live database; daily survey of 2 traders in 2 markets in each of 82 CPI cities"
-    accessed: null                # filled from data_raw/_access_log.csv
+    accessed: "2026-11-27"        # from data_raw/_access_log.csv
     licence: "Terms of use not found; cited as source, only derived numbers published"
   - name: "Statistik Perkebunan Unggulan Nasional 2021-2023, Kelapa Sawit, Table 1.6"
     provider: "Direktorat Jenderal Perkebunan, Kementerian Pertanian"

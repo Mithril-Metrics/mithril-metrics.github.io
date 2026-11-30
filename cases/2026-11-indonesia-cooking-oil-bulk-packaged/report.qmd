@@ -83,9 +83,55 @@ rp <- function(key) paste0("Rp", k(key))
 transfer_rp <- paste0("Rp", formatC(meta$cash_transfer$rp_month, format = "d", big.mark = ","))
 
 # Technical note strings: written at P9
-method_detail <- "P9: **one bolded sentence on what we compare.** Then *Data.*, *Model.*, *Inference.*, *Identification.* as short italic-labelled parts. 120-200 words."
-results_note <- c("P9: **bolded key finding.** Then the estimate and its interval from kn().")
-robustness <- c("P9: **bolded lead: what the check shows.** Then each check with its estimate and interval from kn().")
+method_detail <- paste0(
+  "**We compare the price of branded packaged cooking oil with the price of bulk oil in the same province and week, and ",
+  "estimate how this gap moved after 16 March 2022 relative to the week of 7 March.** ",
+  "*Data.* Bank Indonesia PIHPS, traditional markets, weekly by province, 4 October 2021 to 27 June 2022: ",
+  k("n_obs"), " province-weeks in ", k("n_provinces"), " provinces and ", k("n_weeks"), " weeks with prices, in rupiah per litre. ",
+  "Packaged means the branded refill pouch (Bermerk 1). Producer provinces each have at least 2% of national palm oil ",
+  "output in 2021 (Ditjenbun, Table 1.6). For the comparison over time we use the PIHPS national monthly series, 2017-2022. ",
+  "*Model.* The log price gap is regressed on province fixed effects and one dummy per event week, with the week of 7 March ",
+  "as reference; we report averages over 21 March to 25 April and 30 May to 27 June 2022. A second model adds every event ",
+  "week interacted with a producer-province dummy; the same model for each log price splits the gap into its two parts. ",
+  "*Inference.* CR2 standard errors clustered by province with Satterthwaite degrees of freedom; Holm adjustment across the ",
+  "three main tests. ",
+  "*Identification.* All provinces switched in the same week, so the event study shows how much and how consistently the gap ",
+  "moved, not a causal effect. To judge whether the move was unusual we compare the change in the national monthly gap from ",
+  "February 2022 to each of March to June 2022 with every overlapping change of the same length from March 2017 to December 2021."
+)
+results_note <- c(
+  paste0("**The national change has no match in 2017-2021:** the monthly gap widened ", k("plac_h1_actual_pp"),
+         " log points from February to March 2022 (largest of ", k("plac_h1_n"), " one-month changes before: ",
+         k("plac_h1_max_pp"), ") and ", k("plac_h4_actual_pp"), " points by June (largest four-month change: ",
+         k("plac_h4_max_pp"), "), also among changes that span Ramadan."),
+  paste0("**Across provinces the gap widened by ", pct("es_post_preban_pct", sign = TRUE), " over the six weeks** (",
+         ci("es_post_preban_lo", "es_post_preban_hi"), "; Holm-adjusted p = ", k("es_post_preban_p_holm"),
+         "): packaged prices rose ", pct("pkg_post_preban_pct"), " and bulk prices ", pct("bulk_post_preban_pct"),
+         ". In June the gap was ", pct("es_post_ban_pct", sign = TRUE), " wider (", ci("es_post_ban_lo", "es_post_ban_hi"),
+         "), with packaged prices ", pct("pkg_post_ban_pct", sign = TRUE), " and bulk prices ", pct("bulk_post_ban_pct", sign = TRUE), "."),
+  paste0("**Against the months before any cap (October 2021 to January 2022) the gap was ", pct("post_preban_vs_precap_pct", sign = TRUE),
+         " wider over the six weeks** (", ci("post_preban_vs_precap_lo", "post_preban_vs_precap_hi"), ") and ",
+         pct("post_ban_vs_precap_pct", sign = TRUE), " in June (", ci("post_ban_vs_precap_lo", "post_ban_vs_precap_hi"), ")."),
+  paste0("**Under the caps the gap was not flat:** it rose towards its 7 March level by about ",
+         k("cap_drift_pp_week", digits_override = 1), " log points a week (joint test of no movement in February, p = ",
+         k("cap_joint_p"), "). Carrying that trend forward lowers the six-week widening to ", pct("drift_post_preban_pct", sign = TRUE),
+         " (", ci("drift_post_preban_lo", "drift_post_preban_hi"), "), a lower bound because the trend came from the caps; ",
+         "carried four months forward to June (", pct("drift_post_ban_pct", sign = TRUE), ") it is not credible."),
+  paste0("**Producer provinces: no clear difference.** The gap widened ", pct("gamma_post_preban_pct"), " more there over the ",
+         "six weeks (", ci("gamma_post_preban_lo", "gamma_post_preban_hi"), "; p = ", k("gamma_post_preban_p"), ") and ",
+         pct("gamma_post_ban_pct"), " more in June (", ci("gamma_post_ban_lo", "gamma_post_ban_hi"), "; Holm-adjusted p = ", k("gamma_post_preban_p_holm"), "); before the switch the ",
+         "groups moved alike (p = ", k("het_cap_joint_p"), ").")
+)
+robustness <- c(
+  paste0("**Dropping implausible jumps changes little:** removing the ", k("n_outliers_jump"), " province-weeks with a week-on-week ",
+         "price change above 40% gives ", pct("jumprule_post_preban_pct", sign = TRUE), " (", ci("jumprule_post_preban_lo", "jumprule_post_preban_hi"),
+         ") for the six weeks and ", pct("jumprule_post_ban_pct", sign = TRUE), " for June."),
+  paste0("**Dropping Sulawesi Tenggara changes little:** ", pct("nosultra_post_preban_pct", sign = TRUE), " (",
+         ci("nosultra_post_preban_lo", "nosultra_post_preban_hi"), ") and ", pct("nosultra_post_ban_pct", sign = TRUE), "."),
+  paste0("**The second branded pouch shows a similar widening:** ", pct("pkg2_post_preban_pct", sign = TRUE), " (",
+         ci("pkg2_post_preban_lo", "pkg2_post_preban_hi"), ") and ", pct("pkg2_post_ban_pct", sign = TRUE), " (",
+         ci("pkg2_post_ban_lo", "pkg2_post_ban_hi"), ").")
+)
 
 references <- c(
   "Argus Media (2022). Indonesia to remove DMO, raise CPO levy. 17 March. [argusmedia.com](https://www.argusmedia.com/en/news-and-insights/latest-market-news/2312749-indonesia-to-remove-dmo-raise-cpo-levy)",
@@ -131,7 +177,7 @@ implications <- c(
   paste0("If a retail cap is meant to set what households pay, compliance in traditional markets comes first: in early 2022 ",
          "neither cap was met there even while both applied. A tighter cap may draw supply away from these markets ",
          "(not tested here)."),
-  paste0("If a two-tier system, a capped cheap oil next to an uncapped branded one, is meant to protect lower-income buyers, ",
+  paste0("If a capped cheap oil next to an uncapped branded one is meant to protect lower-income buyers, ",
          "**the capped oil has to be sold near its cap**; otherwise a fixed cash transfer buys less of it than planned. ",
          "We assume, but do not observe, that bulk buyers are mostly lower-income households."),
   paste0("If the aim is to monitor the Minyakita cap today, weekly prices by province and type of oil show within weeks ",
@@ -154,22 +200,13 @@ caveats_note <- c(caveats,                       # technical note: the post's fo
   "The June widening mostly reflects bulk prices easing during and after the export ban, while packaged prices stayed high.",
   "The week before the switch was already capped and short of supply; we also report the gap against the months before any cap.",
   "We assume bulk oil is mainly bought by lower-income households; we do not observe buyers and do not estimate incidence.",
-  paste0("With ", k("n_producer"), " producing provinces against 20 others, the producer comparison rules out neither no difference nor a large one."),
-  "Province averages count each province equally; national PIHPS figures are given alongside.",
-  "Packaged prices are branded refill pouches, so they compare with the premium-packaging cap.",
-  paste0("Both Sulawesi Tenggara series roughly double from March 2022, likely a recording change; results without it are similar. ",
-         "Nusa Tenggara Timur's bulk price sits at Rp13,500 for months and may be a stale entry."),
-  "Kepulauan Bangka Belitung, Maluku and Papua Barat have no bulk series; the weeks of 28 February and 2 May 2022 have no prices in any province.",
-  "The overlapping 2017-2021 changes amount to only about 15 independent ones, and the 95% intervals show how consistently provinces moved, not uncertainty about the cause.",
-  "The 2017-2021 reference includes the COVID-19 years; excluding 2020-2021 can only lower the largest reference change, so the result holds for 2017-2019 alone.",
+  paste0("The producer comparison has ", k("n_producer"), " provinces against 20; it rules out neither no difference nor a large one."),
+  "Province averages count each province equally; packaged prices are branded refill pouches, comparable with the premium-packaging cap.",
+  paste0("Some entries look odd; both Sulawesi Tenggara series roughly double from March 2022 (results without it are similar), ",
+         "Nusa Tenggara Timur's bulk price stays at Rp13,500 for months, three provinces have no bulk series and two weeks have no prices."),
+  "The 2017-2021 comparison rests on about 15 independent changes; it includes the COVID-19 years, and excluding 2020-2021 could only lower the largest reference change.",
+  "The 95% intervals show how consistently provinces moved, not uncertainty about the cause.",
   "PIHPS is an undocumented public interface; we publish only derived numbers."
-)
-
-findings <- c(                                   # LinkedIn arrows (P9 refines)
-  paste0("Branded oil's premium over bulk: ", pct("nat_gap_ref_pct"), " in the week of 7 March 2022, ",
-         pct("nat_gap_post_preban_pct"), " over the next six weeks, ", pct("nat_gap_post_ban_pct"), " in June"),
-  paste0("Bulk oil sold ", pct("bulk_excess_post_median_pct"), " above its new cap in the median province"),
-  paste0("Palm-oil-producing provinces: no clear difference (", ci("gamma_post_preban_lo", "gamma_post_preban_hi"), ")")
 )
 
 hero_alt <- paste0("Line chart of weekly changes against the week of 7 March 2022, October 2021 to June 2022, across ",
@@ -189,8 +226,8 @@ key_figures <- list(
 
 author_slug <- gsub("[^a-z]+", "-", tolower(iconv(rmarkdown::metadata$author %||% "", to = "ASCII//TRANSLIT")))
 
-method_tag <- "Method: within-province event study of the packaged-bulk price gap, Bank Indonesia PIHPS weekly prices, 2021-2022"
-hashtags   <- "#FoodPolicy #PalmOil #Indonesia #AgriculturalEconomics"
+method_tag <- "Method: weekly event study of the packaged-bulk price gap across 31 provinces, Bank Indonesia market prices, 2021-2022"
+hashtags   <- "#FoodPolicy #PalmOil #Indonesia"
 ```
 
 ::: {.content-visible when-format="html"}
@@ -374,10 +411,25 @@ bullets(c(src_brief, paste0("Code: [GitHub, Mithril-Metrics](", code_url, ")")))
 #| label: linkedin
 #| include: false
 # Section B: LinkedIn post, built from the same strings and key numbers (P9 finalises).
-hook <- paste0("When Indonesia lifted its price cap on packaged cooking oil in March 2022, branded oil's premium over bulk oil rose from ",
-               pct("nat_gap_ref_pct"), " to ", pct("nat_gap_post_preban_pct"), " within six weeks.")
-why_li <- "Placeholder (P9): Minyakita is still sold above its cap; 2022 is the clearest record of a two-tier cap."
-impl_li <- implications[2]
+hook <- paste0("Branded cooking oil's premium over bulk oil in Indonesia's markets: ", pct("nat_gap_ref_pct"),
+               " the week before its price cap was lifted in March 2022, ", pct("nat_gap_post_preban_pct"),
+               " over the next six weeks, ", pct("nat_gap_post_ban_pct"), " by June.")
+hooks_alt <- c(
+  paste0("Indonesia still caps Minyakita at Rp15,700 a litre, and it still sells above the cap. In 2022, bulk oil sold ",
+         pct("bulk_excess_post_median_pct"), " above its own cap in the median province."),
+  "What happens when a government caps one cooking oil and frees another? Indonesia tried it in March 2022."
+)
+why_li <- paste0("Indonesia still caps the price of Minyakita, its cooking oil in simple packaging; in June 2026 the national ",
+                 "average was still above the cap. In March 2022 the government lifted the cap on branded oil and kept a higher one on bulk oil.")
+impl_li <- paste0("If a capped cheap oil is meant to protect lower-income buyers, it has to be sold near its cap. ",
+                  "In 2022 it was not, and weekly prices cannot show what was missing from the shelves.")
+findings <- c(
+  paste0("The gap widened three to four times as much as the largest change of the same length in 2017-2021"),
+  paste0("Bulk oil sold ", pct("bulk_excess_post_median_pct"), " above its new cap in the median province, above it in ",
+         k("n_prov_bulk_above_cap_post"), " of ", k("n_prov_bulk_post"), " provinces"),
+  paste0("The ", transfer_rp, " monthly cash transfer bought ", k("transfer_litres_actual"), " litres of bulk oil, not the ",
+         k("transfer_litres_cap"), " it would have bought at the cap")
+)
 li <- paste0(
   hook, "\n\n",
   why_li, "\n\n",
@@ -391,6 +443,7 @@ dir.create("output", showWarnings = FALSE)
 writeLines(li, "output/linkedin_post.txt", useBytes = TRUE)
 writeLines(paste0("Full analysis and code: ", blog_url), "output/linkedin_first_comment.txt", useBytes = TRUE)
 writeLines(paste("Alt text, hero figure:", hero_alt), "output/hero_alt.txt", useBytes = TRUE)
+writeLines(c("Alternative hooks:", hooks_alt), "output/linkedin_hooks_alt.txt", useBytes = TRUE)
 
 n_total <- nchar(li, type = "chars")
 n_hook  <- nchar(hook, type = "chars")

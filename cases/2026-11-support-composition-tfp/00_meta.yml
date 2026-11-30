@@ -12,8 +12,9 @@ question: >
   2000-2009 see faster agricultural TFP growth in 2010-2023, and what would it cost to return
   each economy to its 2000-04 spending intensity?
 bottom_line: null                 # written at the WRITE stage from key_numbers.csv
-status: draft                     # plan | code | results | red-teamed | draft | published (red team closed 2026-11-23)
-publish_at: "2026-12-02T11:00+01:00"   # Wed 2 Dec, 11:00 Munich (CET)
+status: published                     # plan | code | results | red-teamed | draft | published (red team closed 2026-11-23)
+publish_at: "2026-11-30T11:27+01:00"   # published early on PS's request after JPH's approval (was 2026-12-02T11:00+01:00)
+published_at: "2026-11-30T10:27Z"
 
 hook:
   debate: >
@@ -177,3 +178,6 @@ red_team_2:                       # P7 second round, 2026-11-23: OECD TAD policy
     FE check: ISL, CHE, KAZ hold 71% of the within-country variation; without ISL, CHE, KAZ, CAN
     beta1 is +1.39 (p 0.19, df 5.1), so the check is uninformative (technical note only). EU has no
     real-terms comparison (no national-currency GSSE series).
+review:
+  author_approval: "PS, 2026-11-30"
+  coauthor_review: "approved: JPH (recorded 2026-11-30)"

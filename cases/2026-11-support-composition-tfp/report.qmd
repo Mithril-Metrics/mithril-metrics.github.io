@@ -7,10 +7,10 @@
 title: "Farm research spending has not kept pace with farm output. What would catching up cost?"
 description: "Public spending on agricultural research and extension fell as a share of farm output in most of 29 economies since 2000-04. Catching up would cost about USD 13 bn a year; higher spending in the 2000s shows no clear link with later productivity growth."
 author: "Pietro Sala"
-date: "2026-11-23"
+date: "2026-11-30"
 categories: ["Region: Global", "Method: TFP", "Theme: Agricultural policy"]
 image: output/fig1_hero.png           # listing thumbnail + open-graph image
-draft: true                           # set to false to publish
+draft: false                           # set to false to publish
 title-block-banner: true
 params:
   linkedin_max_chars: 1300

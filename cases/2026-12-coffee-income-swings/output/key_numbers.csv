@@ -1,0 +1,121 @@
+key,value,unit,digits,big_mark,description,source,updated
+n_countries,11,countries,0,",",Countries in the sample,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_split,9,countries,0,",",Countries in the price-yield split (imputed yields excluded),"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+first_year,2000,,0,,First year of the sample,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+last_end,2024,,0,,Last window end-year,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_windows,173,windows,0,",","Country three-year windows, main sample","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_p10_pct,-30.72413388295262,%,0,",",Median across countries of the 10th-percentile three-year change in real gross revenue per ha,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_p10_lo,-56.0537233042031,%,0,",","95% bootstrap interval, lower","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_p10_hi,-10.634014376014388,%,0,",","95% bootstrap interval, upper","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_share30,12.5,%,0,",",Median share of three-year windows with a fall in real revenue per ha of more than 30%,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_with_fall30,9,countries,0,",",Countries with at least one three-year fall of more than 30%,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_with_fall30_strict,8,countries,0,",","Countries with a fall of more than 30%, without windows touching doubtful years","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_worst_2000_03,6,countries,0,",",Countries whose worst three-year window is 2000-03,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_worst_2011_14,2,countries,0,",",Countries whose worst three-year window is 2011-14,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_worst_pct,-50.702470817148914,%,0,",",Median across countries of the worst three-year change,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_p10_usd,-636.5358462581298,USD/ha,0,",","Median 10th-percentile three-year change in gross revenue, constant 2024 USD per ha","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_price_share,84.12518245824279,%,0,",",Median share of the variance of three-year revenue changes due to the real price,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_yield_share,20.12833326514329,%,0,",",Median yield share of the variance,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_cov_share,-4.653742910816793,%,0,",",Median price-yield covariance share,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_usd_share,94.63500498888205,%,0,",",Median variance share of the dollar farmgate price,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_fxinf_share,13.609952042687471,%,0,",",Median variance share of the exchange rate net of inflation,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_rr,79.8716667348567,%,0,",",Median share of three-year revenue variance removed if the real local price were fixed,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_rr_lo,62.585846137011934,%,0,",","95% bootstrap interval, lower","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_sd_cut,55.13538892942089,%,0,",",Median RR expressed as the cut in the standard deviation of three-year changes,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_rr_hi,89.23403502758562,%,0,",","95% bootstrap interval, upper","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_rr_usd,73.22568589653895,%,0,",",Median share of three-year revenue variance removed if only the dollar price were fixed,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_rr_usd_lo,38.68346534565209,%,0,",","95% bootstrap interval, lower","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_rr_usd_hi,83.38981637674746,%,0,",","95% bootstrap interval, upper","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+med_rr_weighted,79.58378585327152,%,0,",",Production-weighted median of RR (2020-2024 output),"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_flagged_years,12,country-years,0,",",Country-years flagged by the farmgate-to-world price screen,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+unscreened_p10_pct,-35.091442740272505,%,0,",","Median 10th-percentile three-year change, without the price screen","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+unscreened_rr,79.78844231775284,%,0,",",Median RR without the price screen,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+cov_share_bra,-16.941175537891485,%,0,",","Price-yield covariance share, BRA","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+cov_share_vnm,7.274377760574918,%,0,",","Price-yield covariance share, VNM","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_rr_majority,8,countries,0,",",Countries where a fixed local price would remove more than half of the three-year swings,"FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_pct_bra,-26.415458072638476,%,0,",","Worst three-year change, BRA","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_end_bra,2019,,0,,"End year of the worst three-year window, BRA","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+p10_pct_bra,-11.789128452712427,%,0,",","10th-percentile three-year change, BRA","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+share30_bra,0,%,0,",","Share of windows with a fall of more than 30%, BRA","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_windows_bra,19,windows,0,",","Three-year windows, BRA","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_bra,79.58378585327152,%,0,",","Share of swings removed by a fixed local price, BRA","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_usd_bra,47.574276330057984,%,0,",","Share of swings removed by a fixed dollar price, BRA","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+price_share_bra,96.52496139116302,%,0,",","Price share of the variance of three-year changes, BRA","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_pct_civ,-50.702470817148914,%,0,",","Worst three-year change, CIV","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_end_civ,2003,,0,,"End year of the worst three-year window, CIV","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+p10_pct_civ,-50.239235488909806,%,0,",","10th-percentile three-year change, CIV","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+share30_civ,30,%,0,",","Share of windows with a fall of more than 30%, CIV","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_windows_civ,10,windows,0,",","Three-year windows, CIV","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_pct_col,-48.28792059318826,%,0,",","Worst three-year change, COL","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_end_col,2023,,0,,"End year of the worst three-year window, COL","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+p10_pct_col,-27.661337887121984,%,0,",","10th-percentile three-year change, COL","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+share30_col,6.666666666666667,%,0,",","Share of windows with a fall of more than 30%, COL","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_windows_col,15,windows,0,",","Three-year windows, COL","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_col,8.394138003503349,%,0,",","Share of swings removed by a fixed local price, COL","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_usd_col,-85.82522269485513,%,0,",","Share of swings removed by a fixed dollar price, COL","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+price_share_col,128.19506125905835,%,0,",","Price share of the variance of three-year changes, COL","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_pct_cri,-49.474983784185824,%,0,",","Worst three-year change, CRI","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_end_cri,2003,,0,,"End year of the worst three-year window, CRI","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+p10_pct_cri,-34.12537801300377,%,0,",","10th-percentile three-year change, CRI","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+share30_cri,22.22222222222222,%,0,",","Share of windows with a fall of more than 30%, CRI","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_windows_cri,18,windows,0,",","Three-year windows, CRI","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_cri,72.31021435152721,%,0,",","Share of swings removed by a fixed local price, CRI","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_usd_cri,55.078401450318104,%,0,",","Share of swings removed by a fixed dollar price, CRI","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+price_share_cri,58.02382767843374,%,0,",","Price share of the variance of three-year changes, CRI","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_pct_hnd,-50.76784595097731,%,0,",","Worst three-year change, HND","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_end_hnd,2003,,0,,"End year of the worst three-year window, HND","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+p10_pct_hnd,-42.44756935601155,%,0,",","10th-percentile three-year change, HND","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+share30_hnd,33.33333333333333,%,0,",","Share of windows with a fall of more than 30%, HND","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_windows_hnd,6,windows,0,",","Three-year windows, HND","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_pct_idn,-39.88552618654951,%,0,",","Worst three-year change, IDN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_end_idn,2003,,0,,"End year of the worst three-year window, IDN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+p10_pct_idn,-23.8802997172218,%,0,",","10th-percentile three-year change, IDN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+share30_idn,9.090909090909092,%,0,",","Share of windows with a fall of more than 30%, IDN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_windows_idn,22,windows,0,",","Three-year windows, IDN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_idn,95.13658662959384,%,0,",","Share of swings removed by a fixed local price, IDN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_usd_idn,75.38538736091401,%,0,",","Share of swings removed by a fixed dollar price, IDN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+price_share_idn,99.9504649159657,%,0,",","Price share of the variance of three-year changes, IDN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_pct_ken,-60.69450534879564,%,0,",","Worst three-year change, KEN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_end_ken,2003,,0,,"End year of the worst three-year window, KEN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+p10_pct_ken,-30.72413388295262,%,0,",","10th-percentile three-year change, KEN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+share30_ken,12.5,%,0,",","Share of windows with a fall of more than 30%, KEN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_windows_ken,16,windows,0,",","Three-year windows, KEN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_ken,71.30734659776125,%,0,",","Share of swings removed by a fixed local price, KEN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_usd_ken,49.9845022419924,%,0,",","Share of swings removed by a fixed dollar price, KEN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+price_share_ken,75.96108950857806,%,0,",","Price share of the variance of three-year changes, KEN","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_pct_mex,-53.10711734106406,%,0,",","Worst three-year change, MEX","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_end_mex,2003,,0,,"End year of the worst three-year window, MEX","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+p10_pct_mex,-27.973556392129716,%,0,",","10th-percentile three-year change, MEX","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+share30_mex,9.090909090909092,%,0,",","Share of windows with a fall of more than 30%, MEX","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_windows_mex,22,windows,0,",","Three-year windows, MEX","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_mex,80.10015739193415,%,0,",","Share of swings removed by a fixed local price, MEX","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_usd_mex,83.16716780674899,%,0,",","Share of swings removed by a fixed dollar price, MEX","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+price_share_mex,90.54180497836371,%,0,",","Price share of the variance of three-year changes, MEX","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_pct_per,-51.597579607317016,%,0,",","Worst three-year change, PER","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_end_per,2014,,0,,"End year of the worst three-year window, PER","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+p10_pct_per,-36.53127431568738,%,0,",","10th-percentile three-year change, PER","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+share30_per,13.636363636363637,%,0,",","Share of windows with a fall of more than 30%, PER","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_windows_per,22,windows,0,",","Three-year windows, PER","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_per,79.8716667348567,%,0,",","Share of swings removed by a fixed local price, PER","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_usd_per,74.85527704375204,%,0,",","Share of swings removed by a fixed dollar price, PER","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+price_share_per,79.64244078767021,%,0,",","Price share of the variance of three-year changes, PER","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_pct_slv,-69.21264974891619,%,0,",","Worst three-year change, SLV","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_end_slv,2014,,0,,"End year of the worst three-year window, SLV","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+p10_pct_slv,-61.63451850086119,%,0,",","10th-percentile three-year change, SLV","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+share30_slv,36.36363636363637,%,0,",","Share of windows with a fall of more than 30%, SLV","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_windows_slv,11,windows,0,",","Three-year windows, SLV","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_slv,80.03329953274394,%,0,",","Share of swings removed by a fixed local price, SLV","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_usd_slv,83.12354565141993,%,0,",","Share of swings removed by a fixed dollar price, SLV","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+price_share_slv,57.27867645583593,%,0,",","Price share of the variance of three-year changes, SLV","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_pct_vnm,-27.63147208868991,%,0,",","Worst three-year change, VNM","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+worst_end_vnm,2020,,0,,"End year of the worst three-year window, VNM","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+p10_pct_vnm,-26.219611118139763,%,0,",","10th-percentile three-year change, VNM","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+share30_vnm,0,%,0,",","Share of windows with a fall of more than 30%, VNM","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+n_windows_vnm,12,windows,0,",","Three-year windows, VNM","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_vnm,91.3995602188177,%,0,",","Share of swings removed by a fixed local price, VNM","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+rr_usd_vnm,73.22568589653895,%,0,",","Share of swings removed by a fixed dollar price, VNM","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+price_share_vnm,84.12518245824279,%,0,",","Price share of the variance of three-year changes, VNM","FAOSTAT PP and QCL, WDI; Mithril Metrics calculation",2026-12-02 00:30
+world_arabica_2026_vs_2025,-12.573789846517114,%,0,",","World Arabica price, 2026 average to date vs 2025 (10 months of 2026)","World Bank Pink Sheet, nominal USD",2026-12-02 00:30
+world_robusta_2026_vs_2025,-20.79547402708727,%,0,",","World Robusta price, 2026 average to date vs 2025 (10 months of 2026)","World Bank Pink Sheet, nominal USD",2026-12-02 00:30
+world_arabica_2025_vs_2023,86.5296384657735,%,0,",","World Arabica price, 2025 average vs 2023 average","World Bank Pink Sheet, nominal USD",2026-12-02 00:30
+world_robusta_2025_vs_2023,85.05710659898477,%,0,",","World Robusta price, 2025 average vs 2023 average","World Bank Pink Sheet, nominal USD",2026-12-02 00:30

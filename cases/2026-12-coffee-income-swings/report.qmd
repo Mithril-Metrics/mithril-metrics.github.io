@@ -5,7 +5,7 @@
 #   (3) technical note, 2-3 pages A4, brief.pdf (format: typst, section C): the place for more detail
 # Every number comes from output/key_numbers.csv through kn(); an unknown key stops the render.
 title: "How much can coffee revenue per hectare swing in three years, and how much of that is price?"
-description: "Since 2000, coffee revenue per hectare fell by more than 30% within three years at least once in 8 of 11 producing countries; prices, more than harvests, drove most of each country's swings."
+description: "Since 2000, coffee revenue per hectare fell by more than 30% within three years at least once in 8 of 11 producing countries; within each country, prices accounted for more of the swings than harvests."
 author: "Juan Pablo Henao"
 date: "2026-12-02"
 categories: ["Region: Global", "Region: Latin America", "Method: Descriptive", "Theme: IFAD"]

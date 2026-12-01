@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-25",
+  "updated": "2026-12-01",
   "note": "Public list of our OPEN backlog questions (short neutral titles) and our published answers. Kept in step with project-docs/pending_questions by Claude at P0, P0b, P2 and P10.",
   "questions": [
     {
@@ -76,6 +76,21 @@
       "id": "Q014",
       "title": "Which African and Latin American exporters depend most on the EU market for EUDR commodities?",
       "region": "Several"
+    },
+    {
+      "id": "Q031",
+      "title": "How likely are coffee minimum-price floors to bind over the next one to three years?",
+      "region": "Global"
+    },
+    {
+      "id": "Q030",
+      "title": "How much of the change in cocoa farmers' income would the farmgate price alone explain?",
+      "region": "West Africa"
+    },
+    {
+      "id": "Q032",
+      "title": "How fully and how fast do world coffee price swings reach farmers in Uganda?",
+      "region": "Sub-Saharan Africa"
     }
   ],
   "closed": [

@@ -239,6 +239,11 @@ if (all(c("y2022", "y2025") %in% names(recent))) {
 }
 print(recent)
 
+w2325 <- world |>
+  filter(year %in% c(2023, 2025), n_months == 12) |>
+  select(type, year, world_usd_t) |>
+  pivot_wider(names_from = year, values_from = world_usd_t, names_prefix = "y") |>
+  mutate(change_pct = 100 * (y2025 / y2023 - 1))
 w26 <- world |>
   filter(year %in% c(2025, 2026)) |>
   select(type, year, world_usd_t, n_months) |>
@@ -394,6 +399,12 @@ for (i in seq_len(nrow(w26))) {
   kn_add(paste0("world_", tp, "_2026_vs_2025"), w26$change_pct[i], "%", 0,
          paste0("World ", w26$type[i], " price, 2026 average to date vs 2025 (",
                 w26$n_months_2026[i], " months of 2026)"),
+         "World Bank Pink Sheet, nominal USD", file = kn_file)
+}
+
+for (i in seq_len(nrow(w2325))) {
+  kn_add(paste0("world_", tolower(w2325$type[i]), "_2025_vs_2023"), w2325$change_pct[i], "%", 0,
+         paste("World", w2325$type[i], "price, 2025 average vs 2023 average"),
          "World Bank Pink Sheet, nominal USD", file = kn_file)
 }
 

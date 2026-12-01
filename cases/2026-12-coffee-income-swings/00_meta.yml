@@ -5,13 +5,13 @@ id: "2026-12-coffee-income-swings"
 issue: 8
 local_folder: "Issue 8"
 author: "Juan Pablo Henao"
-title: "How much can coffee revenue per hectare rise or fall over three years, and how much of that is price?"
+title: "How much can coffee revenue per hectare swing in three years, and how much of that is price?"
 question: >
   Across 11 coffee-producing countries, how much did real gross coffee revenue per hectare change
   over three-year periods between 2000 and 2024, and how much of the variance of these changes
   came from the world dollar price, the exchange rate net of inflation, and yields?
 bottom_line: null                 # written at the WRITE stage from key_numbers.csv
-status: code                      # plan | code | results | red-teamed | draft | published
+status: draft                     # plan | code | results | red-teamed | draft | published
 publish_at: null                  # set only after both authors approve
 
 hook:

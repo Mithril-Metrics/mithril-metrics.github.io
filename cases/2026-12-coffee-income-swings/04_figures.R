@@ -82,7 +82,7 @@ p1 <- ggplot(path, aes(x = year, y = index)) +
     subtitle = wrap(paste0("Real gross coffee revenue per hectare, each country against its own ",
                            "2000-2024 average (= 100). Red arrow: the country's worst three-year ",
                            "fall. Most worst falls are 2000-03 (end of the 1999-2002 price crisis) ",
-                           "or 2011-14 (price fall; leaf rust in Central America and Peru). ",
+                           "or 2011-14 (price fall; leaf rust in Central America). ",
                            k("n_with_fall30"), " of ", k("n_countries"),
                            " if Colombia's doubtful 2020 price is taken at face value."), 95),
     x = "Year",

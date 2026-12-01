@@ -109,6 +109,27 @@ plan:
     interval: "95% percentile"
   robustness: ["2- and 4-year windows", "yield lagged one year against price"]
   breaks_logged: "|d ln P| > ln 3 or |d ln Y| > ln 2, kept and listed in output/tab_breaks.csv"
+  price_screen:                   # added at P6 (2026-12-02), see deviations
+    use: true
+    factor: 2                     # flag a year if farmgate/world ratio is > 2x or < 1/2 of the country median
+    rule: "windows that start or end in a flagged year are dropped; unscreened results kept as robustness"
+
+# Changes after the first run, for the red team (P7)
+deviations:
+  - date: "2026-12-02"
+    stage: "P6"
+    change: >
+      Added the price screen above. The P4 plan checked the farmgate-to-world ratio but did not
+      fix what to do with flagged years. The first run showed Viet Nam at 13-26% of the world
+      Robusta price in 2002-2006 and 2022-2024 (70-95% in between) and Colombia at 1.3-1.7 times
+      the world price in 2018-2020 (about 0.7 otherwise): definition changes or stale values.
+      The rule is mechanical and was set before its effect on the headline numbers was computed;
+      the unscreened results stay in tab_robustness.csv and key_numbers.csv.
+  - date: "2026-12-02"
+    stage: "P6"
+    change: >
+      FAOSTAT has 2025 farmgate prices only as monthly values, so the real price change
+      2022-2025 is skipped (annual rows only, as fixed at P4). 2026 is described from world prices.
 
 links:
   blog: "https://mithril-metrics.github.io/cases/2026-12-coffee-income-swings/report.html"

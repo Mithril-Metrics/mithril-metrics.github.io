@@ -13,6 +13,7 @@ suppressPackageStartupMessages({
 })
 raw <- readRDS("output/cache/raw.rds")
 countries <- raw$countries
+plan <- yaml::read_yaml("00_meta.yml", fileEncoding = "UTF-8")$plan
 
 # ---- Farmgate price, annual rows only ----
 # PP mixes annual and monthly values. SLC (standard local currency) removes currency
@@ -159,11 +160,27 @@ ratio <- panel |>
          jump = abs(log(ratio) - lag(log(ratio))) > log(1.5) & year - lag(year) == 1) |>
   ungroup() |>
   select(iso3, year, type, p_usd, world_usd_t, ratio, jump)
+
+# Screen (added at P6, see 00_meta.yml): a farmgate price more than a factor of two away
+# from the country's usual ratio to the world price points to a change of definition or a
+# stale value, not to a real price move. Windows that start or end in such a year are dropped
+# in the main results; the unscreened version is kept as a robustness check.
+ratio <- ratio |>
+  group_by(iso3) |>
+  mutate(price_flag = !is.na(ratio) &
+           abs(log(ratio / median(ratio, na.rm = TRUE))) > log(plan$price_screen$factor)) |>
+  ungroup()
+cat("Country-years flagged by the price screen:", sum(ratio$price_flag), "\n")
+print(filter(ratio, price_flag) |> select(iso3, year, ratio), n = 50)
+panel <- panel |>
+  left_join(select(ratio, iso3, year, price_flag), by = c("iso3", "year")) |>
+  mutate(price_flag = coalesce(price_flag, FALSE))
+
 ratio_sum <- ratio |>
   group_by(iso3) |>
   summarise(median_ratio = median(ratio, na.rm = TRUE), min_ratio = min(ratio, na.rm = TRUE),
             max_ratio = max(ratio, na.rm = TRUE), n_jumps = sum(jump, na.rm = TRUE),
-            .groups = "drop")
+            n_flagged = sum(price_flag), .groups = "drop")
 print(ratio_sum, n = 20)
 readr::write_csv(ratio, "output/tab_ratio.csv")
 

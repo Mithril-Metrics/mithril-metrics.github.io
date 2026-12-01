@@ -22,13 +22,15 @@ world <- readRDS("output/cache/world.rds")
 no_split <- unlist(plan$exclude_from_split)   # imputed yields, fixed at P4
 end_max <- plan$last_end_year
 fall <- log(1 - plan$fall_threshold)
+use_screen <- isTRUE(plan$price_screen$use)
 
 # ---- Windows ----
 # h-year change ending in year t, only where both t and t - h are observed.
 # a = world-dollar price, b = exchange rate net of inflation, y = yield; a + b + y = change in ln R.
-windows <- function(df, h, lag_y = 0) {
+# screen = TRUE drops windows that start or end in a year flagged by the price screen (02_clean.R).
+windows <- function(df, h, lag_y = 0, screen = use_screen) {
   df <- df |>
-    select(iso3, year, ln_usd, ln_fx, ln_cpi, ln_y, r_usd24)
+    select(iso3, year, ln_usd, ln_fx, ln_cpi, ln_y, r_usd24, price_flag)
   if (lag_y > 0) {
     y_lag <- transmute(df, iso3, year = year + lag_y, ln_y_used = ln_y)
     df <- df |>
@@ -37,10 +39,11 @@ windows <- function(df, h, lag_y = 0) {
       rename(ln_y = ln_y_used)
   }
   start <- transmute(df, iso3, year = year + h, ln_usd0 = ln_usd, ln_fx0 = ln_fx,
-                     ln_cpi0 = ln_cpi, ln_y0 = ln_y, r_usd0 = r_usd24)
+                     ln_cpi0 = ln_cpi, ln_y0 = ln_y, r_usd0 = r_usd24, flag0 = price_flag)
   df |>
     inner_join(start, by = c("iso3", "year")) |>
     filter(year - h >= 2000, year <= end_max) |>
+    filter(!screen | !(price_flag | flag0)) |>
     transmute(iso3, end = year,
               a = ln_usd - ln_usd0,
               b = (ln_fx - ln_fx0) - (ln_cpi - ln_cpi0),
@@ -107,11 +110,12 @@ annual <- panel |>
   group_by(iso3) |>
   arrange(year, .by_group = TRUE) |>
   mutate(gap = year - lag(year),
+         flag = price_flag | lag(price_flag),
          a1 = ln_usd - lag(ln_usd),
          b1 = (ln_fx - lag(ln_fx)) - (ln_cpi - lag(ln_cpi)),
          y1 = ln_y - lag(ln_y)) |>
   ungroup() |>
-  filter(gap == 1, year <= end_max) |>
+  filter(gap == 1, year <= end_max, !use_screen | !flag) |>
   select(iso3, year, a1, b1, y1)
 
 years <- sort(unique(annual$year))
@@ -185,12 +189,13 @@ ci <- function(s) unlist(ci_median[ci_median$stat == s, c("lo", "hi")])
 
 # ---- Robustness: horizons 2 and 4, yield lagged one year ----
 robust <- bind_rows(lapply(list(
-  list(label = "h = 2", h = 2, lag = 0),
-  list(label = "h = 3 (main)", h = 3, lag = 0),
-  list(label = "h = 4", h = 4, lag = 0),
-  list(label = "h = 3, yield lagged one year", h = 3, lag = 1)
+  list(label = "h = 2", h = 2, lag = 0, screen = use_screen),
+  list(label = "h = 3 (main)", h = 3, lag = 0, screen = use_screen),
+  list(label = "h = 4", h = 4, lag = 0, screen = use_screen),
+  list(label = "h = 3, yield lagged one year", h = 3, lag = 1, screen = use_screen),
+  list(label = "h = 3, no price screen", h = 3, lag = 0, screen = FALSE)
 ), function(s) {
-  t <- country_table(windows(panel, s$h, s$lag), split_iso)
+  t <- country_table(windows(panel, s$h, s$lag, s$screen), split_iso)
   ts <- filter(t, iso3 %in% split_iso)
   tibble(spec = s$label,
          p10_pct = pct(median(t$p10)),
@@ -204,13 +209,20 @@ print(robust)
 readr::write_csv(robust, "output/tab_robustness.csv")
 
 # ---- Recent prices: real farmgate 2022-2025 and world prices in 2026 ----
+# FAOSTAT publishes 2025 farmgate prices only as monthly values so far: skip if no annual value.
 pr <- d$price_real
 recent <- pr |>
   filter(year %in% c(2022, 2025)) |>
   select(iso3, year, ln_p_real) |>
-  pivot_wider(names_from = year, values_from = ln_p_real, names_prefix = "y") |>
-  filter(!is.na(y2022), !is.na(y2025)) |>
-  mutate(change_pct = pct(y2025 - y2022))
+  pivot_wider(names_from = year, values_from = ln_p_real, names_prefix = "y")
+if (all(c("y2022", "y2025") %in% names(recent))) {
+  recent <- recent |>
+    filter(!is.na(y2022), !is.na(y2025)) |>
+    mutate(change_pct = pct(y2025 - y2022))
+} else {
+  message("No annual farmgate prices for 2025 yet: 2022-2025 change skipped.")
+  recent <- tibble(iso3 = character(), change_pct = numeric())
+}
 print(recent)
 
 w26 <- world |>
@@ -295,6 +307,13 @@ kn_add("med_rr_usd_hi", 100 * ci("rr_usd")[2], "%", 0, "95% bootstrap interval, 
        file = kn_file)
 kn_add("med_rr_weighted", 100 * med$rr_w, "%", 0,
        "Production-weighted median of RR (2020-2024 output)", src, file = kn_file)
+kn_add("n_flagged_years", sum(panel$price_flag), "country-years", 0,
+       "Country-years flagged by the farmgate-to-world price screen", src, file = kn_file)
+unscreened <- filter(robust, spec == "h = 3, no price screen")
+kn_add("unscreened_p10_pct", unscreened$p10_pct, "%", 0,
+       "Median 10th-percentile three-year change, without the price screen", src, file = kn_file)
+kn_add("unscreened_rr", unscreened$rr, "%", 0, "Median RR without the price screen", src,
+       file = kn_file)
 for (iso in intersect(c("BRA", "VNM"), split_iso)) {
   kn_add(paste0("cov_share_", tolower(iso)), 100 * tab$cov_share[tab$iso3 == iso], "%", 0,
          paste("Price-yield covariance share,", iso), src, file = kn_file)

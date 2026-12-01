@@ -130,6 +130,22 @@ deviations:
     change: >
       FAOSTAT has 2025 farmgate prices only as monthly values, so the real price change
       2022-2025 is skipped (annual rows only, as fixed at P4). 2026 is described from world prices.
+  - date: "2026-12-02"
+    stage: "P6"
+    change: >
+      Price screen approved by the author. Presentation changed at the author's request (method
+      unchanged): results are read within each country, against its own history, because coffee
+      types, quality and the reported price stage differ across countries. Figure 1 shows each
+      country's own revenue path with its worst three-year fall; Figure 2 shows the share of each
+      country's own swings a fixed price would remove, grouped by region; cross-country medians
+      appear only as a summary line.
+
+# Notes for the WRITE stage (author's instructions, 2026-12-02)
+writing_notes:
+  - "Compare within countries, not across them: coffee types, quality and price stage differ."
+  - "Be very descriptive and explain step by step: (1) what we measure, (2) the three-year
+    windows, (3) the split into price, exchange rate and yield, (4) what each country shows."
+  - "Cross-country medians only as a one-line summary, never as a ranking."
 
 links:
   blog: "https://mithril-metrics.github.io/cases/2026-12-coffee-income-swings/report.html"

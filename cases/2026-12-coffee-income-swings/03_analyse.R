@@ -318,6 +318,36 @@ for (iso in intersect(c("BRA", "VNM"), split_iso)) {
   kn_add(paste0("cov_share_", tolower(iso)), 100 * tab$cov_share[tab$iso3 == iso], "%", 0,
          paste("Price-yield covariance share,", iso), src, file = kn_file)
 }
+kn_add("n_rr_majority", sum(split_tab$rr > 0.5), "countries", 0,
+       "Countries where a fixed local price would remove more than half of the three-year swings",
+       src, file = kn_file)
+
+# Country by country, for the step-by-step text: each country against its own history
+for (i in seq_len(nrow(tab))) {
+  iso <- tolower(tab$iso3[i])
+  kn_add(paste0("worst_pct_", iso), pct(tab$worst[i]), "%", 0,
+         paste("Worst three-year change,", tab$iso3[i]), src, file = kn_file)
+  kn_add(paste0("worst_end_", iso), tab$worst_end[i], "", 0,
+         paste("End year of the worst three-year window,", tab$iso3[i]), src, big_mark = "",
+         file = kn_file)
+  kn_add(paste0("p10_pct_", iso), pct(tab$p10[i]), "%", 0,
+         paste("10th-percentile three-year change,", tab$iso3[i]), src, file = kn_file)
+  kn_add(paste0("share30_", iso), 100 * tab$share30[i], "%", 0,
+         paste("Share of windows with a fall of more than 30%,", tab$iso3[i]), src, file = kn_file)
+  kn_add(paste0("n_windows_", iso), tab$n[i], "windows", 0,
+         paste("Three-year windows,", tab$iso3[i]), src, file = kn_file)
+  if (tab$iso3[i] %in% split_iso) {
+    kn_add(paste0("rr_", iso), 100 * tab$rr[i], "%", 0,
+           paste("Share of swings removed by a fixed local price,", tab$iso3[i]), src,
+           file = kn_file)
+    kn_add(paste0("rr_usd_", iso), 100 * tab$rr_usd[i], "%", 0,
+           paste("Share of swings removed by a fixed dollar price,", tab$iso3[i]), src,
+           file = kn_file)
+    kn_add(paste0("price_share_", iso), 100 * tab$price_share[i], "%", 0,
+           paste("Price share of the variance of three-year changes,", tab$iso3[i]), src,
+           file = kn_file)
+  }
+}
 for (i in seq_len(nrow(recent))) {
   kn_add(paste0("real_price_2022_2025_", tolower(recent$iso3[i])), recent$change_pct[i], "%", 0,
          paste("Real farmgate price change 2022-2025,", recent$iso3[i]), src, file = kn_file)

@@ -1,7 +1,7 @@
-# 04_figures.R — two figures; titles take their numbers from key_numbers.csv ------
+# 04_figures.R — two figures, each country read against its own history ---------
 # Case: 2026-12-coffee-income-swings (local folder: AgEcon/Issue 8/)
-# Input:  output/cache/results.rds, output/key_numbers.csv
-# Output: output/fig1_hero.png/.svg, output/fig2_split.png/.svg
+# Input:  output/cache/panel.rds, output/cache/results.rds, output/key_numbers.csv
+# Output: output/fig1_hero.png/.svg, output/fig2_fixed_price.png/.svg
 
 stopifnot("Run this script from the issue folder (AgEcon/Issue 8)" = file.exists("00_meta.yml"))
 options(acutils.data_dir = "data_raw")
@@ -14,6 +14,7 @@ suppressPackageStartupMessages({
 meta <- yaml::read_yaml("00_meta.yml", fileEncoding = "UTF-8")
 kn_file <- "output/key_numbers.csv"
 k <- function(key, ...) kn(key, file = kn_file, ...)
+d <- readRDS("output/cache/panel.rds")
 res <- readRDS("output/cache/results.rds")
 raw <- readRDS("output/cache/raw.rds")
 tab <- res$tab
@@ -24,92 +25,117 @@ wrap <- function(x, n) {
   paste(unlist(lapply(lines, strwrap, width = n)), collapse = "\n")
 }
 
-# ---- Figure 1 (hero): three-year swings by country ----
-# Imputed yields are marked: their revenue swings are shown but not split into price and yield.
-f1 <- tab |>
-  mutate(label = paste0(country, ifelse(in_split, "", "*"), "\n", regime),
-         label = reorder(label, -p10)) |>
-  select(label, median, p10, worst, worst_end)
-f1_long <- f1 |>
-  pivot_longer(c(median, p10, worst), names_to = "stat", values_to = "value") |>
-  mutate(stat = factor(stat, levels = c("median", "p10", "worst"),
-                       labels = c("Typical (median)", "One period in ten (10th percentile)",
-                                  "Worst three-year period")))
+# Countries are not ranked against each other: types, quality and price stage differ.
+# They are grouped by region and read against their own history.
+regions <- tibble::tribble(
+  ~iso3, ~region,
+  "BRA", "Latin America", "COL", "Latin America", "CRI", "Latin America",
+  "HND", "Latin America", "MEX", "Latin America", "PER", "Latin America",
+  "SLV", "Latin America", "CIV", "Africa", "KEN", "Africa", "IDN", "Asia", "VNM", "Asia"
+)
+names_tab <- distinct(tab, iso3, country, in_split) |>
+  left_join(regions, by = "iso3") |>
+  mutate(region = factor(region, levels = c("Latin America", "Africa", "Asia"))) |>
+  arrange(region, country)
 
-med_p10 <- with(kn_read(kn_file), value[key == "med_p10_pct"])
-swing <- if (med_p10 < 0) {
-  paste0("fell by ", k("med_p10_pct", abs = TRUE, unit = TRUE), " or more")
-} else {
-  paste0("changed by ", k("med_p10_pct", sign = TRUE, unit = TRUE), " or less")
-}
-p1 <- ggplot(f1_long, aes(x = value, y = label)) +
-  geom_vline(xintercept = 0, linewidth = 0.4, colour = "grey40") +
-  geom_vline(xintercept = -100 * meta$plan$fall_threshold, linewidth = 0.3,
-             linetype = "dashed", colour = "grey55") +
-  geom_line(aes(group = label), colour = "grey75", linewidth = 0.6) +
-  geom_point(aes(colour = stat, shape = stat), size = 3) +
-  geom_text(data = f1, aes(x = worst, y = label, label = worst_end),
-            nudge_y = 0.32, size = 3, colour = "grey30") +
-  scale_colour_ac(name = NULL) +
-  scale_shape_manual(values = c(16, 17, 4), name = NULL) +
+# ---- Figure 1 (hero): each country's revenue path and its worst three-year fall ----
+# Index: real gross revenue per ha relative to the country's own 2000-2024 average (= 100).
+path <- d$panel |>
+  group_by(iso3) |>
+  mutate(index = 100 * exp(ln_r) / mean(exp(ln_r))) |>
+  ungroup() |>
+  select(iso3, year, index, price_flag) |>
+  complete(iso3, year = 2000:2024) |>
+  left_join(names_tab, by = "iso3") |>
+  mutate(panel = factor(paste0(country, ifelse(in_split, "", "*")),
+                        levels = paste0(names_tab$country, ifelse(names_tab$in_split, "", "*"))))
+
+worst <- tab |>
+  transmute(iso3, end = worst_end, start = worst_end - meta$plan$horizon, worst) |>
+  left_join(select(path, iso3, year, y_end = index, panel), by = c("iso3", "end" = "year")) |>
+  left_join(select(path, iso3, year, y_start = index), by = c("iso3", "start" = "year")) |>
+  mutate(label = paste0(sprintf("%+.0f%%", worst), "\n", start, "-", substr(end, 3, 4)),
+         # put the label on the side away from the arrow
+         lab_x = ifelse(end >= 2012, 2000, 2024),
+         lab_h = ifelse(end >= 2012, 0, 1))
+
+p1 <- ggplot(path, aes(x = year, y = index)) +
+  geom_hline(yintercept = 100, linewidth = 0.3, colour = "grey60") +
+  geom_line(colour = "#2f5d8a", linewidth = 0.7, na.rm = TRUE) +
+  geom_point(data = filter(path, price_flag), shape = 21, fill = "white", colour = "grey45",
+             size = 1.8) +
+  geom_segment(data = worst, aes(x = start, xend = end, y = y_start, yend = y_end),
+               colour = "#c8553d", linewidth = 1.3,
+               arrow = arrow(length = unit(0.12, "cm"), type = "closed")) +
+  geom_text(data = worst, aes(x = lab_x, y = Inf, label = label, hjust = lab_h), vjust = 1.2,
+            size = 2.8, colour = "#c8553d", lineheight = 0.9) +
+  facet_wrap(~ panel, ncol = 4) +
+  scale_x_continuous(breaks = c(2000, 2010, 2020)) +
   labs(
-    title = wrap(paste0("In one three-year period in ten, real coffee revenue per hectare ",
-                        swing, " in the median country"), 62),
-    subtitle = wrap(paste0(k("n_countries"), " producing countries, three-year windows ending ",
-                           as.integer(k("first_year")) + 3, "-", k("last_end"),
-                           ". Gross revenue before costs, national averages. ",
-                           "Year label: end of the worst period."), 95),
-    x = "Three-year change in real gross coffee revenue per hectare (%)",
-    y = "Country and how its farmgate price is set",
+    title = wrap(paste0("In ", k("n_with_fall30"), " of ", k("n_countries"),
+                        " coffee-producing countries, revenue per hectare fell by more than ",
+                        100 * meta$plan$fall_threshold, "% within three years at least once"), 62),
+    subtitle = wrap(paste0("Real gross coffee revenue per hectare, each country against its own ",
+                           "2000-2024 average (= 100). Red arrow: the country's worst three-year ",
+                           "fall."), 95),
+    x = "Year",
+    y = "Revenue per hectare (own average = 100)",
     caption = wrap(source_caption(src_fao, accessed = accessed,
-                                  note = paste("* Yields mostly estimated by FAO, not used in",
-                                               "Figure 2. Dashed line: a 30% fall.")),
-                   120)
+                                  note = paste("Before costs, national averages, after inflation.",
+                                               "* Yields mostly estimated by FAO. Open circles:",
+                                               "farmgate price flagged by the data screen, not",
+                                               "used as a window start or end. Gaps: no data.")),
+                   125)
+  ) +
+  theme_ac(base_size = 11) +
+  theme(panel.spacing = unit(0.8, "lines"))
+save_fig(p1, "fig1_hero", height_px = 1300)
+
+# ---- Figure 2: how much of each country's own swings a fixed price would remove ----
+# RR: fixed local price (only yield swings remain). RR_USD: fixed dollar price (exchange rate,
+# inflation and yield swings remain). Lines: 95% intervals from the joint block bootstrap.
+f2 <- tab |>
+  filter(in_split) |>
+  select(iso3, rr, rr_usd, lo_rr, hi_rr, lo_rr_usd, hi_rr_usd) |>
+  inner_join(names_tab, by = "iso3") |>
+  arrange(region, country) |>
+  mutate(pos = -(row_number() + 0.8 * (as.integer(region) - 1)))
+f2_long <- bind_rows(
+  transmute(f2, pos = pos + 0.15, fix = "Fixed local price", value = rr, lo = lo_rr, hi = hi_rr),
+  transmute(f2, pos = pos - 0.15, fix = "Fixed dollar price", value = rr_usd,
+            lo = lo_rr_usd, hi = hi_rr_usd)
+) |>
+  mutate(fix = factor(fix, levels = c("Fixed local price", "Fixed dollar price")))
+region_lab <- f2 |>
+  group_by(region) |>
+  summarise(pos = max(pos) + 0.6, .groups = "drop")
+
+p2 <- ggplot(f2_long, aes(y = pos)) +
+  geom_vline(xintercept = c(0, 100), linewidth = 0.3, colour = "grey60") +
+  geom_vline(xintercept = 50, linewidth = 0.3, linetype = "dashed", colour = "grey60") +
+  geom_linerange(aes(xmin = lo, xmax = hi, colour = fix), linewidth = 0.8) +
+  geom_point(aes(x = value, colour = fix, shape = fix), size = 3) +
+  geom_text(data = region_lab, aes(x = -Inf, y = pos, label = region), hjust = 0,
+            fontface = "bold", size = 3.4, colour = "grey25") +
+  scale_y_continuous(breaks = f2$pos, labels = f2$country, expand = expansion(add = 0.6)) +
+  scale_colour_ac(name = NULL) +
+  scale_shape_manual(values = c(18, 5), name = NULL) +
+  labs(
+    title = wrap(paste0("A fixed local price would have removed more than half of the ",
+                        "three-year revenue swings in ", k("n_rr_majority"), " of ", k("n_split"),
+                        " countries"), 62),
+    subtitle = wrap(paste0("Share of each country's own swings in real gross revenue per ha that ",
+                           "would disappear with a fixed price. A fixed dollar price still leaves ",
+                           "exchange-rate and inflation swings."), 95),
+    x = "Share of the country's own three-year swings removed (%)",
+    y = "Country",
+    caption = wrap(source_caption(src_fao, accessed = accessed,
+                                  note = paste("Lines: 95% bootstrap intervals. Below 0: fixing the",
+                                               "price would have increased swings, because",
+                                               "yields moved against prices. Countries with",
+                                               "mostly estimated yields left out.")), 125)
   ) +
   theme_ac(base_size = 12, grid = "x") +
   theme(legend.position = "top")
-save_fig(p1, "fig1_hero", height_px = 1250)
-
-# ---- Figure 2: what a fixed price would remove ----
-comp <- tab |>
-  filter(in_split) |>
-  select(country, usd_share, fxinf_share, cov_ab_share, yield_share, cov_share, rr, rr_usd) |>
-  mutate(country = reorder(country, rr))
-comp_long <- comp |>
-  pivot_longer(c(usd_share, fxinf_share, cov_ab_share, yield_share, cov_share),
-               names_to = "part", values_to = "share") |>
-  mutate(part = factor(part,
-                       levels = c("usd_share", "fxinf_share", "cov_ab_share", "yield_share",
-                                  "cov_share"),
-                       labels = c("World dollar price", "Exchange rate net of inflation",
-                                  "Dollar price x exchange rate (covariance)", "Yield",
-                                  "Price x yield (covariance)")))
-marks <- comp |>
-  select(country, rr, rr_usd) |>
-  pivot_longer(c(rr, rr_usd), names_to = "fix", values_to = "value") |>
-  mutate(fix = factor(fix, levels = c("rr", "rr_usd"),
-                      labels = c("Risk removed by a fixed local price",
-                                 "Risk removed by a fixed dollar price")))
-
-p2 <- ggplot(comp_long, aes(x = share, y = country)) +
-  geom_col(aes(fill = part), width = 0.7) +
-  geom_vline(xintercept = 0, linewidth = 0.4, colour = "grey40") +
-  geom_point(data = marks, aes(x = value, y = country, shape = fix), size = 3, colour = "grey10") +
-  scale_fill_ac(name = NULL) +
-  scale_shape_manual(values = c(18, 5), name = NULL) +
-  labs(
-    title = wrap(paste0("Fixing the local price would have removed ", k("med_rr", unit = TRUE),
-                        " of three-year revenue variance in the median country"), 62),
-    subtitle = wrap(paste0("Fixing only the dollar price: ", k("med_rr_usd", unit = TRUE),
-                           ". Bars split the variance of three-year changes in real gross revenue ",
-                           "per ha; negative parts offset others."), 95),
-    x = "Share of the variance of three-year revenue changes (%)",
-    y = "Country",
-    caption = wrap(source_caption(src_fao, accessed = accessed,
-                                  note = "Countries with mostly estimated yields left out."), 120)
-  ) +
-  guides(fill = guide_legend(nrow = 3, order = 1), shape = guide_legend(nrow = 2, order = 2)) +
-  theme_ac(base_size = 12, grid = "x") +
-  theme(legend.position = "bottom", legend.box = "vertical", legend.justification = "left")
-save_fig(p2, "fig2_split", height_px = 1400)
+save_fig(p2, "fig2_fixed_price", height_px = 1300)
 message("Figures written to output/.")

@@ -1,0 +1,116 @@
+# 00_meta.yml — single source of truth for this case's metadata.
+# report.qmd reads this file for the hook, the "Data & code" section and the footer.
+
+id: "2026-12-coffee-income-swings"
+issue: 8
+local_folder: "Issue 8"
+author: "Juan Pablo Henao"
+title: "How much can coffee revenue per hectare rise or fall over three years, and how much of that is price?"
+question: >
+  Across 11 coffee-producing countries, how much did real gross coffee revenue per hectare change
+  over three-year periods between 2000 and 2024, and how much of the variance of these changes
+  came from the world dollar price, the exchange rate net of inflation, and yields?
+bottom_line: null                 # written at the WRITE stage from key_numbers.csv
+status: code                      # plan | code | results | red-teamed | draft | published
+publish_at: null                  # set only after both authors approve
+
+hook:
+  debate: >
+    World coffee prices reached record levels in 2025 and fell through 2026. Certification schemes
+    raised their minimum prices from 1 December 2026, and buyers and programmes discuss multi-year
+    sourcing contracts with reference prices. Instruments listed generically in the post: minimum
+    prices, reference-price contracts, national stabilisation funds, hedging, index insurance.
+  date: "2026-11-03"
+  primary_source:
+    title: "World Bank Commodity Price Data (The Pink Sheet), November 2026"
+    url: "https://www.worldbank.org/en/research/commodity-markets"
+  other_sources:
+    - title: "Fairtrade International (30 Jul 2026), new minimum prices for coffee from 1 Dec 2026"
+      url: "https://www.fairtrade.net/en/get-involved/Press-centre/fairtrade-international-secures-a-stronger-safety-net-for-coffee.html"
+    - title: "World Bank Data Blog (Jul 2026), beverage prices retreat as supplies recover"
+      url: "https://blogs.worldbank.org/en/opendata/beverage-prices-retreat-as-supplies-recover"
+    - title: "IISD (Aug 2026), Global Market Report: coffee sustainability"
+      url: "https://www.iisd.org/system/files/2026-08/global-market-report-coffee-sustainability.pdf"
+
+tags:
+  region: ["Global", "LatAm"]
+  method: ["Descriptive", "Tails/risk"]
+  employer_theme: ["IFAD", "WB", "FAO", "CGIAR"]
+  skills: ["Producer risk", "Variance decomposition", "Block bootstrap"]
+
+dates:
+  created: "2026-12-01"
+  published: null
+
+hours:
+  planned: 4
+  actual: null
+
+sources:
+  - name: "FAOSTAT Producer Prices (PP)"
+    provider: "FAO"
+    table: "PP; item Coffee, green; elements Producer Price (SLC/tonne), (LCU/tonne), (USD/tonne); annual values"
+    url: "https://www.fao.org/faostat/en/#data/PP"
+    version: "2026-10-09 (bulk catalogue DateUpdate), data to 2024 (2025 for BRA, COL, PER, VNM)"
+    accessed: null
+    licence: "CC BY 4.0"
+  - name: "FAOSTAT Production: Crops and livestock products (QCL)"
+    provider: "FAO"
+    table: "QCL; item Coffee, green; elements Yield, Area harvested, Production"
+    url: "https://www.fao.org/faostat/en/#data/QCL"
+    version: "2025-12-31 (bulk catalogue DateUpdate), data to 2024"
+    accessed: null
+    licence: "CC BY 4.0"
+  - name: "World Bank World Development Indicators"
+    provider: "World Bank"
+    table: "FP.CPI.TOTL (CPI, 2010 = 100); PA.NUS.FCRF (official exchange rate, LCU per USD)"
+    url: "https://data.worldbank.org/"
+    version: null
+    accessed: null
+    licence: "CC BY 4.0"
+  - name: "World Bank Commodity Price Data (The Pink Sheet), monthly"
+    provider: "World Bank"
+    table: "CMO-Historical-Data-Monthly.xlsx, sheet 'Monthly Prices': Coffee, Arabica; Coffee, Robusta ($/kg, nominal)"
+    url: "https://www.worldbank.org/en/research/commodity-markets"
+    version: "Updated on November 03, 2026 (data to October 2026)"
+    accessed: null
+    licence: "CC BY 4.0"
+
+manual_steps: []
+
+identification: >
+  Descriptive. National annual farmgate price times national yield stands in for the gross
+  revenue per hectare of a representative coffee farm; no causal claim.
+
+method_track:
+  choice: "E"
+  reason: >
+    About 11 countries x 22 annual observations and an identity-based variance split: no
+    high-dimensional controls and no heterogeneity model, so ML adds nothing (P4, 2026-12-01).
+  ml_settings: null
+
+# Choices fixed at P4 (after the pre-results review, 2026-12-01). Read by 03_analyse.R.
+plan:
+  budget_option: "b1"             # variance ratio and 2025-26 farmgate extension dropped
+  countries: ["BRA", "VNM", "IDN", "COL", "HND", "PER", "MEX", "CRI", "CIV", "KEN", "SLV"]
+  exclude_from_split: ["CIV", "HND"]   # mostly imputed yields (FAO flags E/I: 68% and 48%)
+  horizon: 3
+  last_end_year: 2024             # windows end 2003-2024; 2025 only as real price change 2022-2025
+  fall_threshold: 0.30            # share of windows with a fall above 30%
+  price_currency: "SLC where it covers every LCU year, else LCU; El Salvador from 2001 if LCU"
+  deflator: "WDI FP.CPI.TOTL"
+  detrend: false
+  imputed_flags: ["E", "I"]
+  seed: 20261201
+  bootstrap:
+    method: "moving blocks of calendar years, resampled jointly for all countries"
+    block_length: 2
+    draws: 1999
+    interval: "95% percentile"
+  robustness: ["2- and 4-year windows", "yield lagged one year against price"]
+  breaks_logged: "|d ln P| > ln 3 or |d ln Y| > ln 2, kept and listed in output/tab_breaks.csv"
+
+links:
+  blog: "https://mithril-metrics.github.io/cases/2026-12-coffee-income-swings/report.html"
+  linkedin: null
+  code: "https://github.com/Mithril-Metrics/mithril-metrics.github.io/tree/main/cases/2026-12-coffee-income-swings"

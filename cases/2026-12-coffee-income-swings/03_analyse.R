@@ -23,11 +23,13 @@ no_split <- unlist(plan$exclude_from_split)   # imputed yields, fixed at P4
 end_max <- plan$last_end_year
 fall <- log(1 - plan$fall_threshold)
 use_screen <- isTRUE(plan$price_screen$use)
+doubtful <- plan$doubtful_years
+min_win <- plan$min_windows_for_interval
 
 # ---- Windows ----
 # h-year change ending in year t, only where both t and t - h are observed.
-# a = world-dollar price, b = exchange rate net of inflation, y = yield; a + b + y = change in ln R.
-# screen = TRUE drops windows that start or end in a year flagged by the price screen (02_clean.R).
+# a = dollar farmgate price (P_local / FX), b = exchange rate net of inflation, y = yield;
+# a + b + y = change in ln R. screen = TRUE drops windows that start or end in a year flagged by the price screen (02_clean.R).
 windows <- function(df, h, lag_y = 0, screen = use_screen) {
   df <- df |>
     select(iso3, year, ln_usd, ln_fx, ln_cpi, ln_y, r_usd24, price_flag)
@@ -154,8 +156,20 @@ ci_country <- draws |>
   group_by(iso3, stat) |>
   summarise(lo = quantile(value, 0.025, na.rm = TRUE),
             hi = quantile(value, 0.975, na.rm = TRUE), .groups = "drop")
+# Median intervals only from draws in which every country returns, so each median is taken
+# over the same set of countries as the point estimate.
+n_expected <- c(p10 = length(all_iso), share30 = length(all_iso), price_share = length(split_iso),
+                rr = length(split_iso), rr_usd = length(split_iso))
+dropout <- draws |>
+  distinct(draw, iso3) |>
+  count(iso3, name = "draws_in") |>
+  right_join(tibble(iso3 = all_iso), by = "iso3") |>
+  mutate(draws_in = coalesce(draws_in, 0L), share_out = 1 - draws_in / B)
+print(dropout)
+readr::write_csv(dropout, "output/tab_bootstrap_dropout.csv")
 ci_median <- draws |>
   group_by(draw, stat) |>
+  filter(n() == n_expected[stat[1]]) |>
   summarise(med = median(value, na.rm = TRUE), .groups = "drop") |>
   group_by(stat) |>
   summarise(lo = quantile(med, 0.025, na.rm = TRUE),
@@ -238,6 +252,7 @@ tab_out <- tab |>
   left_join(distinct(panel, iso3, country = fao_name, regime), by = "iso3") |>
   left_join(pivot_wider(ci_country, names_from = stat, values_from = c(lo, hi)), by = "iso3") |>
   mutate(in_split = iso3 %in% split_iso,
+         across(starts_with("lo_") | starts_with("hi_"), ~ ifelse(n < min_win, NA, .x)),
          across(c(median, p10, worst), pct),
          share30 = 100 * share30,
          across(any_of(c("price_share", "yield_share", "cov_share", "usd_share", "fxinf_share",
@@ -245,8 +260,12 @@ tab_out <- tab |>
                          "lo_rr", "hi_rr", "lo_rr_usd", "hi_rr_usd")), ~ 100 * .x),
          across(any_of(c("lo_p10", "hi_p10")), pct),
          across(any_of(c("lo_share30", "hi_share30")), ~ 100 * .x)) |>
-  relocate(country, iso3, regime, cur, first, last, share_imputed, in_split) |>
-  arrange(p10)
+  relocate(country, iso3, regime, cur, first, last, share_imputed, in_split)
+# Listed by region, never ranked: coffee types, quality and price stage differ across countries
+region_order <- c("BRA", "COL", "CRI", "HND", "MEX", "PER", "SLV", "CIV", "KEN", "IDN", "VNM")
+tab_out <- tab_out |>
+  select(-regime) |>
+  arrange(match(iso3, region_order))
 readr::write_csv(tab_out, "output/tab_country.csv")
 saveRDS(list(w3 = w3, tab = tab_out, robust = robust, ci_median = ci_median,
              recent = recent, w26 = w26), "output/cache/results.rds")
@@ -277,6 +296,21 @@ kn_add("med_share30", 100 * med$share30, "%", 0,
        src, file = kn_file)
 kn_add("n_with_fall30", sum(tab$worst < fall), "countries", 0,
        "Countries with at least one three-year fall of more than 30%", src, file = kn_file)
+# The same count without windows that start or end in a doubtful year (named in a caveat)
+is_doubtful <- function(iso, yr) {
+  mapply(function(i, y) y %in% unlist(doubtful[[i]]), iso, yr)
+}
+w3_strict <- filter(w3, !is_doubtful(iso3, end), !is_doubtful(iso3, end - h))
+strict <- w3_strict |>
+  group_by(iso3) |>
+  summarise(worst = min(r), .groups = "drop")
+kn_add("n_with_fall30_strict", sum(strict$worst < fall), "countries", 0,
+       "Countries with a fall of more than 30%, without windows touching doubtful years",
+       src, file = kn_file)
+kn_add("n_worst_2000_03", sum(tab$worst_end == 2003), "countries", 0,
+       "Countries whose worst three-year window is 2000-03", src, file = kn_file)
+kn_add("n_worst_2011_14", sum(tab$worst_end %in% 2014), "countries", 0,
+       "Countries whose worst three-year window is 2011-14", src, file = kn_file)
 kn_add("med_worst_pct", pct(med$worst), "%", 0,
        "Median across countries of the worst three-year change", src, file = kn_file)
 kn_add("med_p10_usd", med$p10_usd, "USD/ha", 0,
@@ -290,13 +324,16 @@ kn_add("med_yield_share", 100 * med$yield_share, "%", 0, "Median yield share of 
 kn_add("med_cov_share", 100 * med$cov_share, "%", 0, "Median price-yield covariance share", src,
        file = kn_file)
 kn_add("med_usd_share", 100 * med$usd_share, "%", 0,
-       "Median variance share of the world-dollar price", src, file = kn_file)
+       "Median variance share of the dollar farmgate price", src, file = kn_file)
 kn_add("med_fxinf_share", 100 * med$fxinf_share, "%", 0,
        "Median variance share of the exchange rate net of inflation", src, file = kn_file)
 kn_add("med_rr", 100 * med$rr, "%", 0,
        "Median share of three-year revenue variance removed if the real local price were fixed",
        src, file = kn_file)
 kn_add("med_rr_lo", 100 * ci("rr")[1], "%", 0, "95% bootstrap interval, lower", src, file = kn_file)
+kn_add("med_sd_cut", 100 * (1 - sqrt(1 - med$rr)), "%", 0,
+       "Median RR expressed as the cut in the standard deviation of three-year changes",
+       src, file = kn_file)
 kn_add("med_rr_hi", 100 * ci("rr")[2], "%", 0, "95% bootstrap interval, upper", src, file = kn_file)
 kn_add("med_rr_usd", 100 * med$rr_usd, "%", 0,
        "Median share of three-year revenue variance removed if only the dollar price were fixed",

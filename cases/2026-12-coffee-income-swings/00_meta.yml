@@ -113,6 +113,11 @@ plan:
     use: true
     factor: 2                     # flag a year if farmgate/world ratio is > 2x or < 1/2 of the country median
     rule: "windows that start or end in a flagged year are dropped; unscreened results kept as robustness"
+  # Named in a caveat after P7 (option a), not screened: counts are shown with and without them
+  doubtful_years:
+    COL: [2020]                   # 1.32x world Arabica, part of the 2018-2020 plateau; just under the factor-2 line
+    SLV: [2020, 2021, 2022]       # identical farmgate price in all three years, probably carried forward
+  min_windows_for_interval: 8     # no country interval below this (Honduras has 6 windows)
 
 # Changes after the first run, for the red team (P7)
 deviations:
@@ -140,12 +145,55 @@ deviations:
       country's own swings a fixed price would remove, grouped by region; cross-country medians
       appear only as a summary line.
 
+  - date: "2026-12-02"
+    stage: "P7"
+    change: >
+      After the red team (policy PUBLISH WITH CAVEATS, econometrics REVISE): the headline leads
+      with a within-country count qualified for Colombia's doubtful 2020 price and for the
+      2000-03 and 2011-14 clustering, followed by one summary line with the planned medians
+      (10th percentile, RR with interval). This departs from item 9 of "Fixed in advance"
+      (medians as the headline) at the author's request. The screen is unchanged (option a):
+      Colombia 2020 and El Salvador 2020-2022 are named in a caveat and counted both ways.
+      Bootstrap median intervals now use only draws in which every country returns. The
+      component P_local/FX is called the dollar farmgate price, not the world price.
+
 # Notes for the WRITE stage (author's instructions, 2026-12-02)
 writing_notes:
   - "Compare within countries, not across them: coffee types, quality and price stage differ."
   - "Be very descriptive and explain step by step: (1) what we measure, (2) the three-year
     windows, (3) the split into price, exchange rate and yield, (4) what each country shows."
   - "Cross-country medians only as a one-line summary, never as a ranking."
+
+# Caveats after P7, ranked (top five go into the post, the rest into the technical note)
+caveats_post:
+  - "National averages: individual farms face larger swings, so the falls shown are a lower bound; and because farm harvests vary more than national ones, the price shares overstate how much of a single farm's risk comes from price."
+  - "Gross revenue before costs. A constant price is a benchmark, not a policy: it also removes gains in good years, and its cost falls on whoever guarantees it. Price floors, which only remove falls, are not measured here."
+  - "Data quality: 12 country-years failed a check against world prices and were not used as window ends. Colombia's 2020 price (1.3 times the world price against about 0.7 in other years) and El Salvador's identical 2020-2022 prices pass the check but look doubtful. Yields for Cote d'Ivoire and Honduras are often FAO estimates."
+  - "Few observations: 6 to 22 three-year windows per country; the country intervals are wide, so we draw conclusions only from the overall picture."
+  - "Most of the worst falls come from two episodes, 2000-03 and 2011-14, so the counts describe what happened in those episodes, not how often such falls recur."
+caveats_note:
+  - "A fixed dollar price assumes exchange-rate changes reach farmers fully; the dollar and exchange-rate shares overlap by construction and are not read separately."
+  - "Prices and harvests may not refer to the same twelve months: lagging yields one year moves the median 10th percentile from -31% to -22% and the median price-yield covariance share from -5% to -19%, so we do not interpret its size."
+  - "No detrending: typical (median) changes include trends, e.g. rising revenue in Brazil."
+  - "Colombia's strong negative price-yield correlation (-0.55) was not expected for a country that does not move world prices; it rests on 15 windows and is not a hedge a farm can rely on."
+  - "Honduras has no data for 2009-2021; Cote d'Ivoire for 2012-2020."
+  - "Kenya's farmgate price runs at about the world Arabica price, which suggests auction values rather than payments to cooperative members."
+  - "Farmgate data end in 2024 (2022 for El Salvador): FAOSTAT has 2025 only as monthly values."
+  - "Results with and without the data screen are reported side by side."
+
+# Pricing systems, for the text only (checked by the policy reviewer on 2026-12-02; confirm at WRITE)
+regimes:
+  BRA: {label: "Market, with a federal minimum-price policy (PGPM)", source: "https://agenciagov.ebc.com.br/noticias/202603/precos-minimos-para-a-safra-2026-2027-de-cafe-laranja-sisal-e-trigo-sao-estabelecidos", strength: "2026 values only"}
+  COL: {label: "Purchase guarantee at a market-linked price; income support 2013-14; stabilisation fund law 2019", source: "https://faolex.fao.org/docs/pdf/col191550.pdf", strength: "good"}
+  CRI: {label: "Regulated settlement: ICAFE fixes final prices paid by processors", source: "https://costa-rica.justia.com/nacionales/leyes/ley-2762/gdoc", strength: "good"}
+  CIV: {label: "Liberalised until 2011; guaranteed minimum farmgate price from 2012", source: "https://agritrade.cta.int/Agriculture/Commodities/Cocoa/Special-report-Cote-d-Ivoire-s-cocoa-sector-reforms-2011-2012.html", strength: "source describes cocoa; coffee side to confirm"}
+  KEN: {label: "Auction plus direct sales; cooperative pooling", source: "https://the-star.co.ke/news/2026-07-14-how-coffee-reforms-have-lifted-700000-farmers", strength: "news source"}
+  MEX: {label: "Market; stabilisation fund from 2002", source: "https://www.wilsoncenter.org/sites/default/files/media/documents/publication/Hector_Robles_Cafe_Monografia_14.pdf", strength: "good"}
+  SLV: {label: "Market; dollarised since 2001", source: "https://el-salvador.justia.com/nacionales/leyes/ley-del-consejo-salvadoreno-del-cafe/gdoc", strength: "good"}
+  PER: {label: "Market", source: null, strength: "weak"}
+  IDN: {label: "Market", source: null, strength: "weak"}
+  VNM: {label: "Market", source: null, strength: "weak"}
+  HND: {label: null, source: null, strength: "not verified: make no claim"}
 
 links:
   blog: "https://mithril-metrics.github.io/cases/2026-12-coffee-income-swings/report.html"

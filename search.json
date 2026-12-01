@@ -1,206 +1,52 @@
 [
   {
-    "objectID": "cases/2026-11-support-composition-tfp/report.html",
-    "href": "cases/2026-11-support-composition-tfp/report.html",
-    "title": "Farm research spending has not kept pace with farm output. What would catching up cost?",
+    "objectID": "cases/2026-11-ssa-fertiliser-response/report.html",
+    "href": "cases/2026-11-ssa-fertiliser-response/report.html",
+    "title": "Do fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?",
     "section": "",
-    "text": "Short answer. Public spending on agricultural research, extension and education has grown more slowly than farm output: its share of output value fell in 22 of 29 economies between 2000-04 and 2021-25, although in real terms it fell in only 10 of 28. Returning each economy to its 2000-04 share would cost about USD 12.7 bn a year (USD 6.8 bn without China), a median of 6% of what governments spend on budgetary support to agriculture. Across 28 economies, higher spending in the 2000s shows no clear association with productivity growth in 2009-23; the positive point estimate depends mainly on Iceland."
+    "text": "Short answer. Maize yields in these 14 countries have been lower in years when world fertiliser was dear relative to maize, but the link weakens once prices after planting are left out. A 10% higher world urea-to-maize price ratio goes with 1.2% lower yields in the same season (1990-2024), 0.7% lower with the ratio before planting and no clear change with the previous year’s ratio. We read this as the ratio tracking world market conditions at least as much as fertiliser costs. In high-subsidy countries, recorded nitrogen use did not fall in high-price years, but this does not hold on 2005-2024 alone, and harvests show no consistent difference between the groups."
   },
   {
-    "objectID": "cases/2026-11-support-composition-tfp/report.html#why-this-matters-now",
-    "href": "cases/2026-11-support-composition-tfp/report.html#why-this-matters-now",
-    "title": "Farm research spending has not kept pace with farm output. What would catching up cost?",
+    "objectID": "cases/2026-11-ssa-fertiliser-response/report.html#why-this-matters-now",
+    "href": "cases/2026-11-ssa-fertiliser-response/report.html#why-this-matters-now",
+    "title": "Do fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?",
     "section": "Why this matters now",
-    "text": "Why this matters now\nThe OECD’s Agricultural Policy Monitoring and Evaluation 2026, released on 2 November, finds that government support to agriculture has risen to a record level while spending on general services, which includes research, extension and infrastructure, has fallen relative to the size of the sector, and agricultural productivity growth has slowed. It recommends shifting support toward knowledge and innovation. We ask three questions with the OECD’s own data: has public spending on agricultural knowledge and innovation kept pace with farm output, what would catching up cost, and did economies that spent more in the 2000s see faster productivity growth afterwards? Primary source."
+    "text": "Why this matters now\nFertiliser prices jumped after the Strait of Hormuz, a key route for fertiliser trade, closed on 28 February 2026. The OECD’s October policy brief and its Agricultural Policy Monitoring and Evaluation 2026 (2 November) examine how fertiliser shocks reach food security, but their support estimates cover only one Sub-Saharan African country, South Africa. We ask, for 14 maize-growing countries in the region: how much smaller are harvests when fertiliser is dear relative to maize, and do input subsidies change that? Sources: OECD fertiliser brief, OECD Agricultural Policy Monitoring and Evaluation 2026 and ICC on the Hormuz closure."
   },
   {
-    "objectID": "cases/2026-11-support-composition-tfp/report.html#what-we-did",
-    "href": "cases/2026-11-support-composition-tfp/report.html#what-we-did",
-    "title": "Farm research spending has not kept pace with farm output. What would catching up cost?",
+    "objectID": "cases/2026-11-ssa-fertiliser-response/report.html#what-we-did",
+    "href": "cases/2026-11-ssa-fertiliser-response/report.html#what-we-did",
+    "title": "Do fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?",
     "section": "What we did",
-    "text": "What we did\n\nWe take public spending on the agricultural knowledge and innovation system (AKIS: research, extension and education) from the OECD support database for 29 economies, the EU counted as one, and express it as a share of the value of farm output. We compare 2000-04 with 2021-25 and cost the gap. We then compare economies: spending in 2000-09 against growth in total factor productivity (TFP, output per unit of all inputs, from USDA) in 2009-23, holding price support, infrastructure spending, income and past growth fixed. With 28 economies, we test the result by reshuffling the data 9,999 times rather than relying on textbook formulas."
+    "text": "What we did\n\nWe convert the World Bank’s monthly world prices of urea and maize into one ratio per crop year (October to September): the tonnes of maize that buy a tonne of urea. We relate it to FAOSTAT maize yields and nitrogen use per hectare in 14 countries, 1990-2024 (487 country-years), comparing each country with its own trend and allowing for El Niño. The ratio is a single world series, so the estimate rests on 35 crop years, not on every country-year. Countries are split at the median of FAO MAFAP spending on variable inputs as a share of all public support to agriculture. Intervals are 90% and allow for shocks shared across countries in the same year."
   },
   {
-    "objectID": "cases/2026-11-support-composition-tfp/report.html#what-the-data-show",
-    "href": "cases/2026-11-support-composition-tfp/report.html#what-the-data-show",
-    "title": "Farm research spending has not kept pace with farm output. What would catching up cost?",
+    "objectID": "cases/2026-11-ssa-fertiliser-response/report.html#what-the-data-show",
+    "href": "cases/2026-11-ssa-fertiliser-response/report.html#what-the-data-show",
+    "title": "Do fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?",
     "section": "What the data show",
-    "text": "What the data show\n\nSpending has grown more slowly than farm output\n\nThe share of farm output value that governments spend on research, extension and education fell in 22 of 29 economies, from a median of 0.81% in 2000-04 to 0.59% in 2021-25. This is mostly slower growth, not cuts: in real terms spending fell in 10 of 28 economies and rose more slowly than output value in 11 more. Some national series change level abruptly, but among the 13 economies whose series show no jump, the share still fell in 10. Our total for general services, 2.45% of output value in 2023-25, matches the OECD’s figure.\n\n\nCatching up would cost about USD 12.7 bn a year\nReturning each economy to its own 2000-04 share would take about USD 12.7 bn a year, on top of the USD 26.1 bn spent in 2023-25. China accounts for USD 5.9 bn of it. Measured against what each government already spends, the gap is a median 6% of budgetary support to agriculture and 16% of general services. Against market price support it is a median 4%, but half or more in Brazil, Canada and South Africa. Canada’s figure depends partly on a one-year spike in 2003; without it, the gap falls from 68% to 53% of its price support.\n\n\nNo clear link with later productivity growth\n\nEconomies that spent more on research and extension in 2000-09 did not show clearly faster productivity growth in 2009-23. The estimate is positive, 0.56 points of annual growth for one standard deviation more spending, but the 95% range runs from -0.63 to 2.11 points per point of spending (p = 0.23). It depends mainly on Iceland, whose measured productivity growth is far above every other economy’s; without Iceland the coefficient falls from 0.74 to 0.29. Returns to research build up over decades, so 15 years of cross-country data are a weak test either way."
+    "text": "What the data show\n\nFertiliser has not cost this much maize since at least 1990\n\nIn April 2026 a tonne of urea cost 4.00 tonnes of maize on world markets, the most since at least 1990. The 1990-2019 median was 1.29; earlier spikes reached 3.34 (August 2008) and 3.62 (November 2021). The average for the October 2025-September 2026 crop year was 2.40, 1.86 times the median. By October 2026 the ratio was 1.85.\n\n\nYields are lower when the ratio is high\n\nA 10% higher ratio goes with 1.2% lower maize yields in the same crop year (90% interval -1.7% to -0.6%). Leaving out one country at a time gives -1.4% to -0.7%; without the 2008-09 crop years it is -0.9%, without 2021-22 -1.2%, and without Zimbabwe’s 2000-09 collapse -0.9%. A regression on the 35 yearly averages gives -1.2% (interval -1.7% to -0.6%).\n\n\nThe link weakens once prices after planting are left out\nThe link is strongest when the ratio includes months after planting: -1.2% in the same crop year, which includes months after planting, -0.7% with the ratio in the six months before each region’s main planting (interval -1.2% to -0.2%; added after the first results), and -0.5% with the previous crop year’s ratio, not clear. If fertiliser costs drove the link, the before-planting ratio should matter most. We read the pattern as the ratio tracking world market conditions at least as much as fertiliser costs; which conditions, we do not test.\nNitrogen data do not settle this. Measured nitrogen use per hectare does not fall when the ratio is high (-0.9%, interval -2.8% to +1.1%), but 55% of the figures are FAO estimates, and in the 217 country-years with official figures nitrogen use rises (+2.2%) while yields fall (-1.5%).\n\n\nInput subsidies: nitrogen use held up, no consistent yield difference\nSeven countries (Malawi, Zambia, Mali, Zimbabwe, Rwanda, Burkina Faso and Ghana) spend on average 20% of public support to agriculture on input subsidies, against 3% in the other seven. When the ratio is 10% higher, nitrogen use falls 5.0% in the low-subsidy group and rises 3.4% in the high-subsidy group. The gap is clear with year effects (+5.2%, interval +0.3% to +10.4%) but does not hold on 2005-2024 with each group’s own trends and El Niño term (+2.4%, interval -5.1% to +10.4%). One possible explanation, untested here, is that programmes procured more in spike years.\nThe planned comparison shows no clear yield difference between the groups (+0.4% for a 10% higher ratio, interval -1.0% to +1.8%). Checks added after the first results give clear differences of opposite sign: -2.2% (interval -3.0% to -1.5%) with each group’s own trends on 2005-2024, and +1.7% (interval +0.2% to +3.2%) after dropping Zimbabwe entirely, the most extreme of 14 leave-one-out runs (dropping only Zimbabwe 2000-09: +0.8%, not clear). The sign flips across specifications, so the data do not show whether subsidies protect harvests.\n\n\nScale check: the 2026 crop year\nNot a forecast. If yields respond as in the past, a crop year at the 2026 ratio (2.40) implies maize yields 4.6% (with the before-planting estimate; interval 1.3% to 7.8%) to 7.4% (same-season estimate; interval 4.0% to 10.6%) below a year at the 1990-2019 median ratio: roughly 2.8 to 4.6 million tonnes on the 61.8 million t harvested in 2024. This assumes the same response at every price level, uses the crop-year average rather than the monthly peak, and rests largely on two price spikes; the before-planting estimate was added after the first results. Given the timing pattern, it measures exposure to world market conditions, not to fertiliser costs alone. Most southern African 2026 harvests were planted before the spike, and FAOSTAT has no maize data for 2025 or 2026 yet. The October 2026 ratio (1.85) is much closer to normal, so this is not a projection for 2026/27."
   },
   {
-    "objectID": "cases/2026-11-support-composition-tfp/report.html#what-this-means-for-policy",
-    "href": "cases/2026-11-support-composition-tfp/report.html#what-this-means-for-policy",
-    "title": "Farm research spending has not kept pace with farm output. What would catching up cost?",
+    "objectID": "cases/2026-11-ssa-fertiliser-response/report.html#what-this-means-for-policy",
+    "href": "cases/2026-11-ssa-fertiliser-response/report.html#what-this-means-for-policy",
+    "title": "Do fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?",
     "section": "What this means for policy",
-    "text": "What this means for policy\n\nIf the aim is to keep public research and extension in step with the sector, returning each economy to its 2000-04 share would take about USD 12.7 bn a year (USD 6.8 bn without China), a median 16% of current general services spending. In 3 economies (Brazil, South Africa and Iceland) it would exceed their whole general services budget; research and extension systems cannot absorb that quickly, so the trade-off is speed against how well the money is spent.\nIf the aim is to fund it by moving away from market price support, as the OECD recommends, the gap is a median 4% of each economy’s price support, but half or more in 3 economies (Brazil, Canada and South Africa). Price support is paid mostly by consumers through higher prices and research by taxpayers, so a shift moves the cost from one group to the other rather than freeing an existing budget line.\nIf the aim is to justify more spending by faster productivity growth, these cross-country data neither confirm nor rule out such gains over 15 years. The case rests on longer series and country studies of returns to research, which this comparison does not replace."
+    "text": "What this means for policy\n\nIf the aim is to judge exposure to the 2026 spike, the world ratio is a rough signal only. Farm-gate prices can diverge from world prices and were not used here; national price monitoring (FAO GIEWS for maize, AfricaFertilizer.org for fertiliser) is the closer signal.\nIf input subsidies are meant to keep fertiliser flowing during spikes, recorded nitrogen use in high-subsidy countries held up over 1990-2024, though not on 2005-2024 alone. This may partly reflect programmes scaled up during spikes, which we did not test; for scale, Malawi’s variable-input spending went from 44% to 51% of all public support to agriculture between the 2007 and 2009 budget years (+76% in real terms). If the aim is to protect harvests, these data show no consistent yield difference. The trade-off is the budget share such programmes take against a yield gain the data cannot confirm.\nIf the aim is to plan food needs, the scale check is a guide for seasons planted at 2026 prices, not an estimate of 2026 losses: most southern African 2026 harvests were planted before the spike."
   },
   {
-    "objectID": "cases/2026-11-support-composition-tfp/report.html#caveats",
-    "href": "cases/2026-11-support-composition-tfp/report.html#caveats",
-    "title": "Farm research spending has not kept pace with farm output. What would catching up cost?",
+    "objectID": "cases/2026-11-ssa-fertiliser-response/report.html#caveats",
+    "href": "cases/2026-11-ssa-fertiliser-response/report.html#caveats",
+    "title": "Do fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?",
     "section": "Caveats",
-    "text": "Caveats\n\nRatios move with farm output value. The share fell mainly because output value grew faster than spending, partly with the 2022-23 price spike; real spending fell in only 10 of 28 economies.\nNo evidence of an effect, but no evidence against one either. The 95% range (-0.63 to 2.11 points of growth per point of spending) fits zero and very large returns alike. Theory links productivity to accumulated research, and a high spending share in 2000-09 can also reflect a weak farm sector that later recovered.\nOne economy drives the estimate. Iceland’s measured productivity growth is far above every other economy’s; without it the coefficient falls from 0.74 to 0.29.\nSome series change level abruptly. Iceland (2007), Switzerland (2006) and Kazakhstan (2014) show step changes in the research share of general services that OECD notes do not explain; for Switzerland the OECD reports a large real increase. Among the 13 economies whose series show no jump at all, the share still fell in 10.\nThe cost is a yardstick, not a target. It scales with today’s farm output value, which was unusually high in 2022-23, and it adds up national gaps that are decided country by country."
+    "text": "Caveats\n\nAssociations, not effects. The ratio is one world series, and high-ratio years can differ in other ways (energy, freight, the dollar). Prices are US Gulf maize and Middle East urea; farm-gate ratios, which in landlocked countries can differ widely, are not observed.\nThe nitrogen data cannot settle why yields fall. Nitrogen is national use on all crops per hectare of cropland, 55% of the figures are FAO estimates, and on official figures alone nitrogen use rises with the ratio (+2.2%). The timing pattern, not the nitrogen result, is our main reason to doubt a pure fertiliser-cost channel.\nThe subsidy comparison is indicative only. Groups are fixed over time, based on MAFAP spending from 2004 (Ghana from 2016), and applied to earlier years; the median split separates countries with similar shares (Ghana and Benin). MAFAP counts only on-budget spending, and its variable-input category also covers seed, energy and credit. El Niño is measured in December-February, which fits southern Africa’s season better than West Africa’s. With one world price series and about 20 checks at 90%, results whose intervals barely exclude zero are suggestive."
   },
   {
-    "objectID": "cases/2026-11-support-composition-tfp/report.html#data-code",
-    "href": "cases/2026-11-support-composition-tfp/report.html#data-code",
-    "title": "Farm research spending has not kept pace with farm output. What would catching up cost?",
+    "objectID": "cases/2026-11-ssa-fertiliser-response/report.html#data-code",
+    "href": "cases/2026-11-ssa-fertiliser-response/report.html#data-code",
+    "title": "Do fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?",
     "section": "Data & code",
-    "text": "Data & code\n\nOECD Producer and Consumer Support Estimates (PSE/CSE) database (SDMX agency OECD.TAD.ARP; DSD_AGR_POLIND@DF_TSE, DF_GSSE, DF_COMGSSE, DF_COMM, DF_PSE), version 2026 edition (Agricultural Policy Monitoring and Evaluation 2026), data to 2025. Link\nUSDA ERS International Agricultural Productivity (Machine-readable long-format file of TFP indices and components, 1961-2023 (TFP_Index)), version 1961-2023 release (updated 2026-01-27). Link\nWorld Bank World Development Indicators (NY.GDP.PCAP.PP.KD (GDP per capita, PPP, constant international $)), version API, accessed date in data_raw/_access_log.csv. Link\n\nCode to reproduce every number and figure: GitHub. Technical note with more detail (PDF, 2-3 pages): brief.pdf.\nUse of AI tools. We use Claude, an AI assistant by Anthropic, as a working tool: to help with coding, data retrieval scripts and first drafts of text. Questions, methods, robustness checks and conclusions are our own, every number is reproducible from the published code, and we review all text before it goes online."
-  },
-  {
-    "objectID": "cases/2026-11-eu-irrigation-water-productivity/report.html",
-    "href": "cases/2026-11-eu-irrigation-water-productivity/report.html",
-    "title": "Can one EU benchmark rank irrigation water efficiency?",
-    "section": "",
-    "text": "Short answer. Not on its own. In the 10 member states with Eurostat irrigation data, Mediterranean countries abstract 5.5 times more irrigation water per irrigated hectare than the rest (median 6,561 against 1,202 m³/ha, 2020–2022), and the gap stays between 3.8 and 6.0 times across samples and survey years. We cannot separate climate from crop mix and infrastructure in that gap, so we infer that a ranking across countries would mostly show where a country is, not how well it irrigates."
-  },
-  {
-    "objectID": "cases/2026-11-eu-irrigation-water-productivity/report.html#why-this-matters-now",
-    "href": "cases/2026-11-eu-irrigation-water-productivity/report.html#why-this-matters-now",
-    "title": "Can one EU benchmark rank irrigation water efficiency?",
-    "section": "Why this matters now",
-    "text": "Why this matters now\nOn 22 October 2026, France and Portugal, backed by Cyprus, Czechia, Hungary and Slovakia, asked EU agriculture ministers for action to reduce average water use per irrigated hectare and to ease EU funding of farm water infrastructure. Ministers discussed the note at the AGRIFISH Council on 26–27 October, and on 27 October the Commission proposed a European Climate Resilience Law that makes water security a mandatory part of national climate-risk plans. Both build on the 2025 Water Resilience Strategy and its target of 10% better water efficiency by 2030. Water per irrigated hectare is the obvious indicator for tracking this. We asked whether it can also be compared across countries. Primary source."
-  },
-  {
-    "objectID": "cases/2026-11-eu-irrigation-water-productivity/report.html#what-we-did",
-    "href": "cases/2026-11-eu-irrigation-water-productivity/report.html#what-we-did",
-    "title": "Can one EU benchmark rank irrigation water efficiency?",
-    "section": "What we did",
-    "text": "What we did\n\nWe divided Eurostat’s irrigation abstraction (mean 2020–2022) by the irrigated area from the 2016 and 2023 farm surveys, for the 14 member states where at least 2% of farmland is irrigated, and compared countries with a Mediterranean climate with the rest. An exact rank test asks how likely a split this clean would be if the climate group made no difference. The headline uses the 10 countries with Eurostat irrigation data. We also tried a frontier model (data envelopment analysis) to adjust for land and crop value; with 10 countries it gives no stable answer, so it is in the technical note only. We set out to rank countries; after our first two model runs we changed the question and chose the climate grouping."
-  },
-  {
-    "objectID": "cases/2026-11-eu-irrigation-water-productivity/report.html#what-the-data-show",
-    "href": "cases/2026-11-eu-irrigation-water-productivity/report.html#what-the-data-show",
-    "title": "Can one EU benchmark rank irrigation water efficiency?",
-    "section": "What the data show",
-    "text": "What the data show\n\nWhere Eurostat has the data, every Mediterranean country abstracts more per hectare than every other\n\nAmong the 10 countries with Eurostat irrigation data, all 4 Mediterranean ones abstract more water per irrigated hectare than all 6 others (exact rank-sum p = 0.010, the smallest possible with groups this size). Greece abstracts the most, 8,680 m³ per irrigated hectare, and Germany the least, 581. The ratio of the medians is 3.8 to 6.0, depending on the survey year used for irrigated area and on whether the 4 estimated countries are included.\nWe infer that a cross-country comparison on this indicator would mainly sort countries by where they are. How much of the gap is climate and how much is crop mix (vegetables, orchards and rice in the south), conveyance losses or reporting practice, we do not test.\n\n\nThe gap holds whichever sample or survey year we use\n\nThe ratio of the medians stays between 3.8 and 6.0, whether we use the 10 countries with Eurostat data or all 14, and whichever farm survey we take irrigated area from. Adding the 4 estimated countries lowers it slightly in each case.\nCould a frontier model adjust for climate and crop mix? We tried data envelopment analysis, which compares each country with the best observed mix of land, water and crop value. With 10 countries, two common versions put the “saving potential” at 6% or 93% of irrigation water, depending mainly on one modelling choice. The technical note explains why we use neither."
-  },
-  {
-    "objectID": "cases/2026-11-eu-irrigation-water-productivity/report.html#what-this-means-for-policy",
-    "href": "cases/2026-11-eu-irrigation-water-productivity/report.html#what-this-means-for-policy",
-    "title": "Can one EU benchmark rank irrigation water efficiency?",
-    "section": "What this means for policy",
-    "text": "What this means for policy\n\nIf the aim is to track progress towards the 10% efficiency target, then measuring each country against its own baseline, as current EU texts do, sidesteps the climate gap. The trade-off is that it says nothing about where the room for improvement is largest.\nIf a per-hectare indicator were used to compare countries, set eligibility or allocate EU funds, then it would need to account for crop water requirements, crop mix and infrastructure, for example through climate-adjusted or river-basin benchmarks. The trade-off is more data and less simplicity.\nIf a common per-hectare threshold were applied, most of the adjustment would fall on Mediterranean irrigators. Whether that is justified depends on basin-level and seasonal scarcity, which national annual averages do not show.\n\nCurrent EU texts already lean towards the first option: the Commission’s recommendation leaves each member state to set its own efficiency target based on national circumstances (European Commission, June 2025), and the Council note asks for lower water use per hectare without a cross-country yardstick."
-  },
-  {
-    "objectID": "cases/2026-11-eu-irrigation-water-productivity/report.html#caveats",
-    "href": "cases/2026-11-eu-irrigation-water-productivity/report.html#caveats",
-    "title": "Can one EU benchmark rank irrigation water efficiency?",
-    "section": "Caveats",
-    "text": "Caveats\n\nWe do not separate climate from crop mix, irrigation infrastructure and national reporting practice. The Mediterranean grouping and this framing were chosen after our first two model runs, so the rank test is exploratory.\nThe data measure water abstracted, not water applied at the field, as national annual averages that hide basin and seasonal stress. Italy, Portugal, France and Austria have no Eurostat irrigation figures; their scaled AQUASTAT estimates are shown but not used (France’s national statistics give 1,902 m³/ha for 2020, well above our estimate).\nWith 10 countries and national averages, we cannot adjust the gap for climate. A frontier model on this sample does not help: two common versions put the ‘saving potential’ at 6% or 93% of irrigation water (see the technical note)."
-  },
-  {
-    "objectID": "cases/2026-11-eu-irrigation-water-productivity/report.html#data-code",
-    "href": "cases/2026-11-eu-irrigation-water-productivity/report.html#data-code",
-    "title": "Can one EU benchmark rank irrigation water efficiency?",
-    "section": "Data & code",
-    "text": "Data & code\n\nEurostat annual freshwater abstraction by source and sector (env_wat_abs; wat_proc ABS_AGR_IR (irrigation), ABS_AGR; wat_src FRW; unit MIO_M3), version 16.09.2026 (data to 2024), accessed 2026-11-26. Link\nFAOSTAT Value of Agricultural Production (QV), used for crop output (QV; item Crops; element Gross Production Value (constant 2014-2016 thousand I$)), version 2026-05-11 (bulk catalogue DateUpdate), data to 2024, accessed 2026-11-26. Link\nEurostat economic accounts for agriculture (downloaded, not used) (aact_eaa01; bulk dimensions am_item, indic_agr (PRD_BP, PRD_PP, SUB, TAX), unit (MIO_EUR, MIO_NAC, MIO_PPS); crop-output code not identified), version 24.11.2026, accessed 2026-11-26. Link\nEurostat irrigable and irrigated area (ef_fsi_irri; irr_area UAA_IT; unit PC), version 17.06.2026 (survey years to 2023), accessed 2026-11-26. Link\nEurostat water exploitation index plus (WEI+) (sdg_06_60; statinfo VAL_A; unit PC), version 28.04.2026 (data to 2023), accessed 2026-11-26. Link\nFAOSTAT Land use (RL) (RL; item Cropland; element Area (1000 ha)), version 2026-10-02 (bulk catalogue DateUpdate), data to 2024, accessed 2026-11-26. Link\nFAO AQUASTAT via World Bank WDI (gap fill) (ER.H2O.FWAG.ZS (agriculture, % of withdrawals); ER.H2O.FWTL.K3 (total, bn m3)), version data to 2022, accessed 2026-11-26. Link\n\nCode to reproduce every number and figure: GitHub. Technical note with more detail (PDF, 2-3 pages): brief.pdf.\nUse of AI tools. We use Claude, an AI assistant by Anthropic, as a working tool: to help with coding, data retrieval scripts and first drafts of text. Questions, methods, robustness checks and conclusions are our own, every number is reproducible from the published code, and we review all text before it goes online."
-  },
-  {
-    "objectID": "people/pietro-sala.html",
-    "href": "people/pietro-sala.html",
-    "title": "Pietro Sala",
-    "section": "",
-    "text": "CV (PDF)\n LinkedIn\n ORCID\n Email\n GitHub\nPietro Sala is an applied economist working on agricultural, water and resource economics. He is a PhD candidate (expected April 2027) and research associate at the Chair of Agricultural Production and Resource Economics, TUM School of Management, Technical University of Munich.\nHis research measures how efficiently farms and food systems use natural resources, and how to separate weather-driven losses from managerial shortfalls. Methodologically he works with stochastic frontier analysis, productivity and eco-efficiency measurement, panel econometrics and causal machine learning (double/debiased ML, LASSO). He has worked on two EU research projects: PONDERFUL (ponds as nature-based solutions) and RETOUCH NEXUS (water governance and the water–energy–food–ecosystems nexus), and coordinates the chair’s research partnerships in Southeast Asia (Vietnam, Malaysia, Indonesia, Cambodia)."
-  },
-  {
-    "objectID": "people/pietro-sala.html#selected-publications",
-    "href": "people/pietro-sala.html#selected-publications",
-    "title": "Pietro Sala",
-    "section": "Selected publications",
-    "text": "Selected publications\n\nSala, P. et al. (2025). Evaluating ponds as nature-based solutions: Effectiveness and eco-efficiency. Journal of Environmental Management 393, 126933. doi:10.1016/j.jenvman.2025.126933\nBremer et al. (2026). Bridging the nexus: Policy and welfare dimensions in hydro-economic models. Water Resources Management 40, 501. doi:10.1007/s11269-026-04848-0\nDinov et al. (2026). Environmental Kuznets Curve applications for water pollution in the EU. Journal of Environmental Management 398, 127942. doi:10.1016/j.jenvman.2025.127942\nBlicharska et al. (2026). Challenges for assessing and implementing nature-based solutions at landscape scale. Hydrobiologia. doi:10.1007/s10750-026-06212-0\nTwohig et al. (2026). Economic implications of water scarcity in the WEFE nexus: the Upper Main basin. SSRN 7307240.\n\nViews expressed on this site are the authors’ own and do not represent TUM or any project consortium."
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About Mithril Metrics",
-    "section": "",
-    "text": "Between us, we have spent the better part of a decade on our PhDs in agricultural production and resource economics. A PhD teaches you to answer one question very thoroughly over several years. The job market, it turns out, would also like to know whether you can answer a useful question by Friday.\nMithril Metrics is our answer to that: reproducible case studies on agri-food, water, climate and rural policy, each answering one current policy question with public data. We do it because we enjoy it, because it makes our work visible, and because it is the most honest way we know to show what we can do."
-  },
-  {
-    "objectID": "about.html#life-after-the-phd-one-question-at-a-time",
-    "href": "about.html#life-after-the-phd-one-question-at-a-time",
-    "title": "About Mithril Metrics",
-    "section": "",
-    "text": "Between us, we have spent the better part of a decade on our PhDs in agricultural production and resource economics. A PhD teaches you to answer one question very thoroughly over several years. The job market, it turns out, would also like to know whether you can answer a useful question by Friday.\nMithril Metrics is our answer to that: reproducible case studies on agri-food, water, climate and rural policy, each answering one current policy question with public data. We do it because we enjoy it, because it makes our work visible, and because it is the most honest way we know to show what we can do."
-  },
-  {
-    "objectID": "about.html#people",
-    "href": "about.html#people",
-    "title": "About Mithril Metrics",
-    "section": "People",
-    "text": "People\n\n  \n    \n    Juan Pablo Henao\n    Applied environmental economist, TUM; formerly FAO. Water pricing and governance, sustainable productivity, optimisation and efficiency analysis.\n  \n  \n    \n    Pietro Sala\n    Applied economist, TUM. Production and efficiency analysis, eco-efficiency, climate risk, water and the WEFE nexus."
-  },
-  {
-    "objectID": "about.html#how-each-case-is-built",
-    "href": "about.html#how-each-case-is-built",
-    "title": "About Mithril Metrics",
-    "section": "How each case is built",
-    "text": "How each case is built\n\nPublic data only. Every number traces to a named dataset and access date.\nOne question, one answer. The bottom line comes first; caveats are stated plainly.\nMethods from production and resource economics: production frontiers, productivity and efficiency measurement, water economics and governance, risk and fat tails, panel and causal-ML econometrics.\nReproducible. All code is on GitHub and runs end to end in R.\nNeutral. Policy implications are written as trade-offs, not recommendations."
-  },
-  {
-    "objectID": "about.html#use-of-ai-tools",
-    "href": "about.html#use-of-ai-tools",
-    "title": "About Mithril Metrics",
-    "section": "Use of AI tools",
-    "text": "Use of AI tools\nWe use Claude, an AI assistant by Anthropic, as a working tool: to help with coding, data retrieval scripts and first drafts of text. Questions, methods, robustness checks and conclusions are our own, every number is reproducible from the published code, and we review all text before it goes online."
-  },
-  {
-    "objectID": "about.html#licence",
-    "href": "about.html#licence",
-    "title": "About Mithril Metrics",
-    "section": "Licence",
-    "text": "Licence\nText and figures: CC BY 4.0. Code: MIT. Views are the authors’ own and do not represent their institutions."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Mithril Metrics",
-    "section": "",
-    "text": "Mithril Metrics\nPublic data, policy-relevant answers, one question at a time.\nAbout the project Code on GitHub RSS"
-  },
-  {
-    "objectID": "index.html#case-studies",
-    "href": "index.html#case-studies",
-    "title": "Mithril Metrics",
-    "section": "Case Studies",
-    "text": "Case Studies\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nFarm research spending has not kept pace with farm output. What would catching up cost?\n\n19 min\n\n\nRegion: Global\n\nMethod: TFP\n\nTheme: Agricultural policy\n\n\n\nPublic spending on agricultural research and extension fell as a share of farm output in most of 29 economies since 2000-04. Catching up would cost about USD 13 bn a year;…\n\n\n\nPietro Sala\n\n\nNov 30, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nCan one EU benchmark rank irrigation water efficiency?\n\n20 min\n\n\nRegion: EU\n\nMethod: Descriptive\n\nTheme: Water\n\n\n\nMediterranean member states abstract 3.8 to 6.0 times more irrigation water per irrigated hectare than the rest. Compared across countries, a per-hectare benchmark mostly…\n\n\n\nJuan Pablo Henao\n\n\nNov 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nDo fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?\n\n22 min\n\n\nRegion: SSA\n\nMethod: Elasticities\n\nTheme: Food security\n\n\n\nIn 14 Sub-Saharan African countries since 1990, maize yields have been lower when world fertiliser was dear relative to maize, but the link weakens once prices after…\n\n\n\nPietro Sala\n\n\nNov 25, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nDoes El Niño bring unusually severe rice shortfalls in Southeast Asia?\n\n29 min\n\n\nRegion: SE Asia\n\nMethod: Tails and risk\n\nTheme: Food security\n\n\n\nNo detectable rise in deep shortfalls in the year it begins. An exploratory check points to lower production in Indonesia, the Philippines and Malaysia the year after…\n\n\n\nPietro Sala\n\n\nNov 23, 2026\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "questions.html",
-    "href": "questions.html",
-    "title": "Questions we could answer next",
-    "section": "",
-    "text": "Preview, not live. Nothing on this page is saved or sent: votes and\n  questions stay in your browser and disappear on reload. The reader questions are examples.\nEach case study starts from one narrow question that public data can answer well. Below are the questions we may take up next, ours and those suggested by readers. Vote for the ones you would like us to answer, or suggest a new one. Votes help us choose between questions of similar quality; they do not decide on their own whether a question is feasible. Reader questions are listed only after we have reviewed them, in our wording, and stay listed for up to 90 days."
-  },
-  {
-    "objectID": "questions.html#suggest-a-question",
-    "href": "questions.html#suggest-a-question",
-    "title": "Questions we could answer next",
-    "section": "Suggest a question",
-    "text": "Suggest a question\nWe take short, specific questions on agri-food, water, climate and rural policy, for example “Do El Niño years cut rice output in Southeast Asia more than an average bad year?” We read every question, but we cannot take up all of them. Those that fit our scope and that public data can answer well may be listed above, in our wording, and some may become case studies, tagged Reader questions.\nWe don’t reply individually, and we don’t collect contact details. To see every new case study, including any answer to your question, follow Mithril Metrics on LinkedIn and turn on notifications, or subscribe to our RSS feed.\n\n  Your question\n  \n  0/300 characters · no links\n  Region (optional)\n  \n    Any or several\n    EUSub-Saharan AfricaSouth Asia\n    Southeast AsiaLatin AmericaGlobal\n  \n  \n    Leave this empty\n    \n  \n  \n    \n    I agree that Mithril Metrics may edit, shorten or reword my question, use it for an\n    analysis, and publish it, in its own wording, on this site and its channels (such as\n    LinkedIn) together with any answer. My question contains no names, personal or confidential\n    information.\n  \n  Send question"
-  },
-  {
-    "objectID": "questions.html#recently-answered",
-    "href": "questions.html#recently-answered",
-    "title": "Questions we could answer next",
-    "section": "Recently answered",
-    "text": "Recently answered\nThe five most recent questions we have answered, ours and readers’.\n\n\nWe store only the question text, the region and vote counts; no names or emails. To limit spam, Cloudflare checks each request, and we keep codes derived from your network address that cannot be turned back into it, for at most 30 days. Details in our privacy policy."
-  },
-  {
-    "objectID": "people/juan-pablo-henao.html",
-    "href": "people/juan-pablo-henao.html",
-    "title": "Juan Pablo Henao",
-    "section": "",
-    "text": "CV (PDF)\n Email\nJuan Pablo Henao is an environmental economist working on water economics, water governance, and monitoring, evaluation and learning (MEL). He is a doctoral candidate and research associate at the Chair of Agricultural Production and Resource Economics, Technical University of Munich.\nIn the Horizon Europe project RETOUCH NEXUS he is lead author of the water governance monitoring indicator framework, which extends the OECD Principles on Water Governance into an indicator-based assessment, and he coordinates technical inputs across the 13-partner consortium. He has run workshops in the Netherlands, Slovakia and at international level on using these indicators, with his own training materials and an R Shiny data reporting tool. His research covers water pricing and cost recovery under the EU Water Framework Directive, environmentally sustainable productivity growth in EU agriculture, and the efficiency of irrigation water management. He combines optimisation, stochastic frontier analysis, data envelopment analysis and econometrics in R.\nHe also works with coffee producers in Colombia. He supervised two KoboToolbox surveys of smallholder coffee farmers, one on the adoption of biogas and wastewater treatment and one on the labour effects of climate-smart agriculture, and designed a choice experiment with coffee producers in Cesar, fielded by the Humboldt Institute.\nBefore TUM he worked for three years at FAO in Rome as a project development consultant in the Global Environment Facility (GEF) programme. He secured USD 15 million in GEF funding for eight projects on biodiversity, livestock, coffee and cocoa in Belize, Bolivia, Cuba, Jamaica and Turkey, and wrote the theory of change, M&E plan and indicator set for each project he developed. Earlier, at CEDE, Universidad de los Andes, he valued ecosystem services and coastal nature-based solutions and ran a monthly SurveyCTO survey of 250 artisanal fishers in Colombian marine protected areas for one year. He holds an M.Sc. in Applied Economics and a B.Sc. in Mathematics from Universidad de los Andes."
-  },
-  {
-    "objectID": "people/juan-pablo-henao.html#selected-publications",
-    "href": "people/juan-pablo-henao.html#selected-publications",
-    "title": "Juan Pablo Henao",
-    "section": "Selected publications",
-    "text": "Selected publications\n\nHenao, J. P., Vrachioli, M., Villalba, R., & Sauer, J. (2026). Optimal water pricing for sustainable agriculture and electricity cooling in the European Union. Journal of Environmental Management 417, 130804. doi:10.1016/j.jenvman.2026.130804\nBremer et al. (2026). Bridging the nexus: Policy and welfare dimensions in hydro-economic models. Water Resources Management 40, 501. doi:10.1007/s11269-026-04848-0\nDinov et al. (2026). Environmental Kuznets Curve applications for water pollution in the EU. Journal of Environmental Management 398, 127942. doi:10.1016/j.jenvman.2025.127942\nVelez et al. (2025). Small-scale gold miners’ preferences on formalization: First steps toward sustainable supply chains in Colombia. World Development 188, 106899. doi:10.1016/j.worlddev.2024.106899\nMaldonado et al. (2019). Does exclusion matter in conservation agreements? A case of mangrove users in the Ecuadorian coast using participatory choice experiments. World Development 123, 104619. doi:10.1016/j.worlddev.2019.104619\nMaldonado et al. (2020). Innovation in economic analysis and evaluation approaches for coastal protection and restoration investments in the Caribbean. IDB Technical Note IDB-TN-01861. doi:10.18235/0002184"
+    "text": "Data & code\n\nWorld Bank Commodity Price Data (The Pink Sheet), monthly (CMO-Historical-Data-Monthly.xlsx, sheet ‘Monthly Prices’: Urea; Maize ($/mt, nominal)), version Updated on November 03, 2026 (data to October 2026), accessed 2026-11-20. Link\nFAOSTAT Fertilizers by Nutrient (RFN) (RFN; item Nutrient nitrogen N (total); elements Agricultural Use, Use per area of cropland), version 2026-07-30 (bulk catalogue DateUpdate), data to 2024, accessed 2026-11-20. Link\nFAOSTAT Production: Crops and livestock products (QCL) (QCL; item Maize (corn); elements Yield, Area harvested, Production), version 2025-12-31 (bulk catalogue DateUpdate), data to 2024, accessed 2026-11-20. Link\nFAO MAFAP public expenditure on food and agriculture (bulk file) (public-expenditure-dataset_fao-mafap-programme_march2026rev.xlsx; B1. Variable inputs; III. Total expenditures in support of food and agriculture), version March 2026 revision, accessed 2026-11-20. Link\nNOAA CPC Oceanic Niño Index (ONI) (oni.ascii.txt), version monthly update, accessed 2026-11-20. Link\n\nChecks added after the first results (price split, Zimbabwe, spike years, official nitrogen data, 2008 subsidy spending) are listed in 00_meta.yml. Code to reproduce every number and figure: GitHub. Technical note with more detail (PDF, 2-3 pages): brief.pdf.\nUse of AI tools. We use Claude, an AI assistant by Anthropic, as a working tool: to help with coding, data retrieval scripts and first drafts of text. Questions, methods, robustness checks and conclusions are our own, every number is reproducible from the published code, and we review all text before it goes online."
   },
   {
     "objectID": "cases/2026-11-elnino-rice-tails/report.html",
@@ -252,52 +98,206 @@
     "text": "Data & code\n\nFAOSTAT Production: Crops and livestock products (QCL) (QCL; item Rice (27); elements Yield (5412), Area harvested (5312), Production (5510)), version 2025-12-31 (bulk catalogue DateUpdate), data 1961-2024, accessed 2026-11-20. Link\nNOAA CPC Oceanic Niño Index (ONI, ERSSTv5) (oni.ascii.txt (3-month running mean SST anomaly, Niño 3.4)), version monthly update; latest season at access is recorded in key_numbers.csv, accessed 2026-11-20. Link\nUCDP/PRIO Armed Conflict Dataset (ucdp-prio-acd-261 (country-years with intensity_level 2, via gwno_loc)), version 26.1 (1946-2025), accessed 2026-11-20. Link\n\nCode to reproduce every number and figure: GitHub. Technical note with more detail (PDF, 2-3 pages): brief.pdf.\nUse of AI tools. We use Claude, an AI assistant by Anthropic, as a working tool: to help with coding, data retrieval scripts and first drafts of text. Questions, methods, robustness checks and conclusions are our own, every number is reproducible from the published code, and we review all text before it goes online."
   },
   {
-    "objectID": "cases/2026-11-ssa-fertiliser-response/report.html",
-    "href": "cases/2026-11-ssa-fertiliser-response/report.html",
-    "title": "Do fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?",
+    "objectID": "people/juan-pablo-henao.html",
+    "href": "people/juan-pablo-henao.html",
+    "title": "Juan Pablo Henao",
     "section": "",
-    "text": "Short answer. Maize yields in these 14 countries have been lower in years when world fertiliser was dear relative to maize, but the link weakens once prices after planting are left out. A 10% higher world urea-to-maize price ratio goes with 1.2% lower yields in the same season (1990-2024), 0.7% lower with the ratio before planting and no clear change with the previous year’s ratio. We read this as the ratio tracking world market conditions at least as much as fertiliser costs. In high-subsidy countries, recorded nitrogen use did not fall in high-price years, but this does not hold on 2005-2024 alone, and harvests show no consistent difference between the groups."
+    "text": "CV (PDF)\n Email\nJuan Pablo Henao is an environmental economist working on water economics, water governance, and monitoring, evaluation and learning (MEL). He is a doctoral candidate and research associate at the Chair of Agricultural Production and Resource Economics, Technical University of Munich.\nIn the Horizon Europe project RETOUCH NEXUS he is lead author of the water governance monitoring indicator framework, which extends the OECD Principles on Water Governance into an indicator-based assessment, and he coordinates technical inputs across the 13-partner consortium. He has run workshops in the Netherlands, Slovakia and at international level on using these indicators, with his own training materials and an R Shiny data reporting tool. His research covers water pricing and cost recovery under the EU Water Framework Directive, environmentally sustainable productivity growth in EU agriculture, and the efficiency of irrigation water management. He combines optimisation, stochastic frontier analysis, data envelopment analysis and econometrics in R.\nHe also works with coffee producers in Colombia. He supervised two KoboToolbox surveys of smallholder coffee farmers, one on the adoption of biogas and wastewater treatment and one on the labour effects of climate-smart agriculture, and designed a choice experiment with coffee producers in Cesar, fielded by the Humboldt Institute.\nBefore TUM he worked for three years at FAO in Rome as a project development consultant in the Global Environment Facility (GEF) programme. He secured USD 15 million in GEF funding for eight projects on biodiversity, livestock, coffee and cocoa in Belize, Bolivia, Cuba, Jamaica and Turkey, and wrote the theory of change, M&E plan and indicator set for each project he developed. Earlier, at CEDE, Universidad de los Andes, he valued ecosystem services and coastal nature-based solutions and ran a monthly SurveyCTO survey of 250 artisanal fishers in Colombian marine protected areas for one year. He holds an M.Sc. in Applied Economics and a B.Sc. in Mathematics from Universidad de los Andes."
   },
   {
-    "objectID": "cases/2026-11-ssa-fertiliser-response/report.html#why-this-matters-now",
-    "href": "cases/2026-11-ssa-fertiliser-response/report.html#why-this-matters-now",
-    "title": "Do fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?",
+    "objectID": "people/juan-pablo-henao.html#selected-publications",
+    "href": "people/juan-pablo-henao.html#selected-publications",
+    "title": "Juan Pablo Henao",
+    "section": "Selected publications",
+    "text": "Selected publications\n\nHenao, J. P., Vrachioli, M., Villalba, R., & Sauer, J. (2026). Optimal water pricing for sustainable agriculture and electricity cooling in the European Union. Journal of Environmental Management 417, 130804. doi:10.1016/j.jenvman.2026.130804\nBremer et al. (2026). Bridging the nexus: Policy and welfare dimensions in hydro-economic models. Water Resources Management 40, 501. doi:10.1007/s11269-026-04848-0\nDinov et al. (2026). Environmental Kuznets Curve applications for water pollution in the EU. Journal of Environmental Management 398, 127942. doi:10.1016/j.jenvman.2025.127942\nVelez et al. (2025). Small-scale gold miners’ preferences on formalization: First steps toward sustainable supply chains in Colombia. World Development 188, 106899. doi:10.1016/j.worlddev.2024.106899\nMaldonado et al. (2019). Does exclusion matter in conservation agreements? A case of mangrove users in the Ecuadorian coast using participatory choice experiments. World Development 123, 104619. doi:10.1016/j.worlddev.2019.104619\nMaldonado et al. (2020). Innovation in economic analysis and evaluation approaches for coastal protection and restoration investments in the Caribbean. IDB Technical Note IDB-TN-01861. doi:10.18235/0002184"
+  },
+  {
+    "objectID": "questions.html",
+    "href": "questions.html",
+    "title": "Questions we could answer next",
+    "section": "",
+    "text": "Preview, not live. Nothing on this page is saved or sent: votes and\n  questions stay in your browser and disappear on reload. The reader questions are examples.\nEach case study starts from one narrow question that public data can answer well. Below are the questions we may take up next, ours and those suggested by readers. Vote for the ones you would like us to answer, or suggest a new one. Votes help us choose between questions of similar quality; they do not decide on their own whether a question is feasible. Reader questions are listed only after we have reviewed them, in our wording, and stay listed for up to 90 days."
+  },
+  {
+    "objectID": "questions.html#suggest-a-question",
+    "href": "questions.html#suggest-a-question",
+    "title": "Questions we could answer next",
+    "section": "Suggest a question",
+    "text": "Suggest a question\nWe take short, specific questions on agri-food, water, climate and rural policy, for example “Do El Niño years cut rice output in Southeast Asia more than an average bad year?” We read every question, but we cannot take up all of them. Those that fit our scope and that public data can answer well may be listed above, in our wording, and some may become case studies, tagged Reader questions.\nWe don’t reply individually, and we don’t collect contact details. To see every new case study, including any answer to your question, follow Mithril Metrics on LinkedIn and turn on notifications, or subscribe to our RSS feed.\n\n  Your question\n  \n  0/300 characters · no links\n  Region (optional)\n  \n    Any or several\n    EUSub-Saharan AfricaSouth Asia\n    Southeast AsiaLatin AmericaGlobal\n  \n  \n    Leave this empty\n    \n  \n  \n    \n    I agree that Mithril Metrics may edit, shorten or reword my question, use it for an\n    analysis, and publish it, in its own wording, on this site and its channels (such as\n    LinkedIn) together with any answer. My question contains no names, personal or confidential\n    information.\n  \n  Send question"
+  },
+  {
+    "objectID": "questions.html#recently-answered",
+    "href": "questions.html#recently-answered",
+    "title": "Questions we could answer next",
+    "section": "Recently answered",
+    "text": "Recently answered\nThe five most recent questions we have answered, ours and readers’.\n\n\nWe store only the question text, the region and vote counts; no names or emails. To limit spam, Cloudflare checks each request, and we keep codes derived from your network address that cannot be turned back into it, for at most 30 days. Details in our privacy policy."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Mithril Metrics",
+    "section": "",
+    "text": "Mithril Metrics\nPublic data, policy-relevant answers, one question at a time.\nAbout the project Code on GitHub RSS"
+  },
+  {
+    "objectID": "index.html#case-studies",
+    "href": "index.html#case-studies",
+    "title": "Mithril Metrics",
+    "section": "Case Studies",
+    "text": "Case Studies\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nFarm research spending has not kept pace with farm output. What would catching up cost?\n\n19 min\n\n\nRegion: Global\n\nMethod: TFP\n\nTheme: Agricultural policy\n\n\n\nPublic spending on agricultural research and extension fell as a share of farm output in most of 29 economies since 2000-04. Catching up would cost about USD 13 bn a year;…\n\n\n\nPietro Sala\n\n\nNov 30, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nCan one EU benchmark rank irrigation water efficiency?\n\n20 min\n\n\nRegion: EU\n\nMethod: Descriptive\n\nTheme: Water\n\n\n\nMediterranean member states abstract 3.8 to 6.0 times more irrigation water per irrigated hectare than the rest. Compared across countries, a per-hectare benchmark mostly…\n\n\n\nJuan Pablo Henao\n\n\nNov 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nDo fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?\n\n22 min\n\n\nRegion: SSA\n\nMethod: Elasticities\n\nTheme: Food security\n\n\n\nIn 14 Sub-Saharan African countries since 1990, maize yields have been lower when world fertiliser was dear relative to maize, but the link weakens once prices after…\n\n\n\nPietro Sala\n\n\nNov 25, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nDoes El Niño bring unusually severe rice shortfalls in Southeast Asia?\n\n29 min\n\n\nRegion: SE Asia\n\nMethod: Tails and risk\n\nTheme: Food security\n\n\n\nNo detectable rise in deep shortfalls in the year it begins. An exploratory check points to lower production in Indonesia, the Philippines and Malaysia the year after…\n\n\n\nPietro Sala\n\n\nNov 23, 2026\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About Mithril Metrics",
+    "section": "",
+    "text": "Between us, we have spent the better part of a decade on our PhDs in agricultural production and resource economics. A PhD teaches you to answer one question very thoroughly over several years. The job market, it turns out, would also like to know whether you can answer a useful question by Friday.\nMithril Metrics is our answer to that: reproducible case studies on agri-food, water, climate and rural policy, each answering one current policy question with public data. We do it because we enjoy it, because it makes our work visible, and because it is the most honest way we know to show what we can do."
+  },
+  {
+    "objectID": "about.html#life-after-the-phd-one-question-at-a-time",
+    "href": "about.html#life-after-the-phd-one-question-at-a-time",
+    "title": "About Mithril Metrics",
+    "section": "",
+    "text": "Between us, we have spent the better part of a decade on our PhDs in agricultural production and resource economics. A PhD teaches you to answer one question very thoroughly over several years. The job market, it turns out, would also like to know whether you can answer a useful question by Friday.\nMithril Metrics is our answer to that: reproducible case studies on agri-food, water, climate and rural policy, each answering one current policy question with public data. We do it because we enjoy it, because it makes our work visible, and because it is the most honest way we know to show what we can do."
+  },
+  {
+    "objectID": "about.html#people",
+    "href": "about.html#people",
+    "title": "About Mithril Metrics",
+    "section": "People",
+    "text": "People\n\n  \n    \n    Juan Pablo Henao\n    Applied environmental economist, TUM; formerly FAO. Water pricing and governance, sustainable productivity, optimisation and efficiency analysis.\n  \n  \n    \n    Pietro Sala\n    Applied economist, TUM. Production and efficiency analysis, eco-efficiency, climate risk, water and the WEFE nexus."
+  },
+  {
+    "objectID": "about.html#how-each-case-is-built",
+    "href": "about.html#how-each-case-is-built",
+    "title": "About Mithril Metrics",
+    "section": "How each case is built",
+    "text": "How each case is built\n\nPublic data only. Every number traces to a named dataset and access date.\nOne question, one answer. The bottom line comes first; caveats are stated plainly.\nMethods from production and resource economics: production frontiers, productivity and efficiency measurement, water economics and governance, risk and fat tails, panel and causal-ML econometrics.\nReproducible. All code is on GitHub and runs end to end in R.\nNeutral. Policy implications are written as trade-offs, not recommendations."
+  },
+  {
+    "objectID": "about.html#use-of-ai-tools",
+    "href": "about.html#use-of-ai-tools",
+    "title": "About Mithril Metrics",
+    "section": "Use of AI tools",
+    "text": "Use of AI tools\nWe use Claude, an AI assistant by Anthropic, as a working tool: to help with coding, data retrieval scripts and first drafts of text. Questions, methods, robustness checks and conclusions are our own, every number is reproducible from the published code, and we review all text before it goes online."
+  },
+  {
+    "objectID": "about.html#licence",
+    "href": "about.html#licence",
+    "title": "About Mithril Metrics",
+    "section": "Licence",
+    "text": "Licence\nText and figures: CC BY 4.0. Code: MIT. Views are the authors’ own and do not represent their institutions."
+  },
+  {
+    "objectID": "people/pietro-sala.html",
+    "href": "people/pietro-sala.html",
+    "title": "Pietro Sala",
+    "section": "",
+    "text": "CV (PDF)\n LinkedIn\n ORCID\n Email\n GitHub\nPietro Sala is an applied economist working on agricultural, water and resource economics. He is a PhD candidate (expected April 2027) and research associate at the Chair of Agricultural Production and Resource Economics, TUM School of Management, Technical University of Munich.\nHis research measures how efficiently farms and food systems use natural resources, and how to separate weather-driven losses from managerial shortfalls. Methodologically he works with stochastic frontier analysis, productivity and eco-efficiency measurement, panel econometrics and causal machine learning (double/debiased ML, LASSO). He has worked on two EU research projects: PONDERFUL (ponds as nature-based solutions) and RETOUCH NEXUS (water governance and the water–energy–food–ecosystems nexus), and coordinates the chair’s research partnerships in Southeast Asia (Vietnam, Malaysia, Indonesia, Cambodia)."
+  },
+  {
+    "objectID": "people/pietro-sala.html#selected-publications",
+    "href": "people/pietro-sala.html#selected-publications",
+    "title": "Pietro Sala",
+    "section": "Selected publications",
+    "text": "Selected publications\n\nSala, P. et al. (2025). Evaluating ponds as nature-based solutions: Effectiveness and eco-efficiency. Journal of Environmental Management 393, 126933. doi:10.1016/j.jenvman.2025.126933\nBremer et al. (2026). Bridging the nexus: Policy and welfare dimensions in hydro-economic models. Water Resources Management 40, 501. doi:10.1007/s11269-026-04848-0\nDinov et al. (2026). Environmental Kuznets Curve applications for water pollution in the EU. Journal of Environmental Management 398, 127942. doi:10.1016/j.jenvman.2025.127942\nBlicharska et al. (2026). Challenges for assessing and implementing nature-based solutions at landscape scale. Hydrobiologia. doi:10.1007/s10750-026-06212-0\nTwohig et al. (2026). Economic implications of water scarcity in the WEFE nexus: the Upper Main basin. SSRN 7307240.\n\nViews expressed on this site are the authors’ own and do not represent TUM or any project consortium."
+  },
+  {
+    "objectID": "cases/2026-11-eu-irrigation-water-productivity/report.html",
+    "href": "cases/2026-11-eu-irrigation-water-productivity/report.html",
+    "title": "Can one EU benchmark rank irrigation water efficiency?",
+    "section": "",
+    "text": "Short answer. Not on its own. In the 10 member states with Eurostat irrigation data, Mediterranean countries abstract 5.5 times more irrigation water per irrigated hectare than the rest (median 6,561 against 1,202 m³/ha, 2020–2022), and the gap stays between 3.8 and 6.0 times across samples and survey years. We cannot separate climate from crop mix and infrastructure in that gap, so we infer that a ranking across countries would mostly show where a country is, not how well it irrigates."
+  },
+  {
+    "objectID": "cases/2026-11-eu-irrigation-water-productivity/report.html#why-this-matters-now",
+    "href": "cases/2026-11-eu-irrigation-water-productivity/report.html#why-this-matters-now",
+    "title": "Can one EU benchmark rank irrigation water efficiency?",
     "section": "Why this matters now",
-    "text": "Why this matters now\nFertiliser prices jumped after the Strait of Hormuz, a key route for fertiliser trade, closed on 28 February 2026. The OECD’s October policy brief and its Agricultural Policy Monitoring and Evaluation 2026 (2 November) examine how fertiliser shocks reach food security, but their support estimates cover only one Sub-Saharan African country, South Africa. We ask, for 14 maize-growing countries in the region: how much smaller are harvests when fertiliser is dear relative to maize, and do input subsidies change that? Sources: OECD fertiliser brief, OECD Agricultural Policy Monitoring and Evaluation 2026 and ICC on the Hormuz closure."
+    "text": "Why this matters now\nOn 22 October 2026, France and Portugal, backed by Cyprus, Czechia, Hungary and Slovakia, asked EU agriculture ministers for action to reduce average water use per irrigated hectare and to ease EU funding of farm water infrastructure. Ministers discussed the note at the AGRIFISH Council on 26–27 October, and on 27 October the Commission proposed a European Climate Resilience Law that makes water security a mandatory part of national climate-risk plans. Both build on the 2025 Water Resilience Strategy and its target of 10% better water efficiency by 2030. Water per irrigated hectare is the obvious indicator for tracking this. We asked whether it can also be compared across countries. Primary source."
   },
   {
-    "objectID": "cases/2026-11-ssa-fertiliser-response/report.html#what-we-did",
-    "href": "cases/2026-11-ssa-fertiliser-response/report.html#what-we-did",
-    "title": "Do fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?",
+    "objectID": "cases/2026-11-eu-irrigation-water-productivity/report.html#what-we-did",
+    "href": "cases/2026-11-eu-irrigation-water-productivity/report.html#what-we-did",
+    "title": "Can one EU benchmark rank irrigation water efficiency?",
     "section": "What we did",
-    "text": "What we did\n\nWe convert the World Bank’s monthly world prices of urea and maize into one ratio per crop year (October to September): the tonnes of maize that buy a tonne of urea. We relate it to FAOSTAT maize yields and nitrogen use per hectare in 14 countries, 1990-2024 (487 country-years), comparing each country with its own trend and allowing for El Niño. The ratio is a single world series, so the estimate rests on 35 crop years, not on every country-year. Countries are split at the median of FAO MAFAP spending on variable inputs as a share of all public support to agriculture. Intervals are 90% and allow for shocks shared across countries in the same year."
+    "text": "What we did\n\nWe divided Eurostat’s irrigation abstraction (mean 2020–2022) by the irrigated area from the 2016 and 2023 farm surveys, for the 14 member states where at least 2% of farmland is irrigated, and compared countries with a Mediterranean climate with the rest. An exact rank test asks how likely a split this clean would be if the climate group made no difference. The headline uses the 10 countries with Eurostat irrigation data. We also tried a frontier model (data envelopment analysis) to adjust for land and crop value; with 10 countries it gives no stable answer, so it is in the technical note only. We set out to rank countries; after our first two model runs we changed the question and chose the climate grouping."
   },
   {
-    "objectID": "cases/2026-11-ssa-fertiliser-response/report.html#what-the-data-show",
-    "href": "cases/2026-11-ssa-fertiliser-response/report.html#what-the-data-show",
-    "title": "Do fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?",
+    "objectID": "cases/2026-11-eu-irrigation-water-productivity/report.html#what-the-data-show",
+    "href": "cases/2026-11-eu-irrigation-water-productivity/report.html#what-the-data-show",
+    "title": "Can one EU benchmark rank irrigation water efficiency?",
     "section": "What the data show",
-    "text": "What the data show\n\nFertiliser has not cost this much maize since at least 1990\n\nIn April 2026 a tonne of urea cost 4.00 tonnes of maize on world markets, the most since at least 1990. The 1990-2019 median was 1.29; earlier spikes reached 3.34 (August 2008) and 3.62 (November 2021). The average for the October 2025-September 2026 crop year was 2.40, 1.86 times the median. By October 2026 the ratio was 1.85.\n\n\nYields are lower when the ratio is high\n\nA 10% higher ratio goes with 1.2% lower maize yields in the same crop year (90% interval -1.7% to -0.6%). Leaving out one country at a time gives -1.4% to -0.7%; without the 2008-09 crop years it is -0.9%, without 2021-22 -1.2%, and without Zimbabwe’s 2000-09 collapse -0.9%. A regression on the 35 yearly averages gives -1.2% (interval -1.7% to -0.6%).\n\n\nThe link weakens once prices after planting are left out\nThe link is strongest when the ratio includes months after planting: -1.2% in the same crop year, which includes months after planting, -0.7% with the ratio in the six months before each region’s main planting (interval -1.2% to -0.2%; added after the first results), and -0.5% with the previous crop year’s ratio, not clear. If fertiliser costs drove the link, the before-planting ratio should matter most. We read the pattern as the ratio tracking world market conditions at least as much as fertiliser costs; which conditions, we do not test.\nNitrogen data do not settle this. Measured nitrogen use per hectare does not fall when the ratio is high (-0.9%, interval -2.8% to +1.1%), but 55% of the figures are FAO estimates, and in the 217 country-years with official figures nitrogen use rises (+2.2%) while yields fall (-1.5%).\n\n\nInput subsidies: nitrogen use held up, no consistent yield difference\nSeven countries (Malawi, Zambia, Mali, Zimbabwe, Rwanda, Burkina Faso and Ghana) spend on average 20% of public support to agriculture on input subsidies, against 3% in the other seven. When the ratio is 10% higher, nitrogen use falls 5.0% in the low-subsidy group and rises 3.4% in the high-subsidy group. The gap is clear with year effects (+5.2%, interval +0.3% to +10.4%) but does not hold on 2005-2024 with each group’s own trends and El Niño term (+2.4%, interval -5.1% to +10.4%). One possible explanation, untested here, is that programmes procured more in spike years.\nThe planned comparison shows no clear yield difference between the groups (+0.4% for a 10% higher ratio, interval -1.0% to +1.8%). Checks added after the first results give clear differences of opposite sign: -2.2% (interval -3.0% to -1.5%) with each group’s own trends on 2005-2024, and +1.7% (interval +0.2% to +3.2%) after dropping Zimbabwe entirely, the most extreme of 14 leave-one-out runs (dropping only Zimbabwe 2000-09: +0.8%, not clear). The sign flips across specifications, so the data do not show whether subsidies protect harvests.\n\n\nScale check: the 2026 crop year\nNot a forecast. If yields respond as in the past, a crop year at the 2026 ratio (2.40) implies maize yields 4.6% (with the before-planting estimate; interval 1.3% to 7.8%) to 7.4% (same-season estimate; interval 4.0% to 10.6%) below a year at the 1990-2019 median ratio: roughly 2.8 to 4.6 million tonnes on the 61.8 million t harvested in 2024. This assumes the same response at every price level, uses the crop-year average rather than the monthly peak, and rests largely on two price spikes; the before-planting estimate was added after the first results. Given the timing pattern, it measures exposure to world market conditions, not to fertiliser costs alone. Most southern African 2026 harvests were planted before the spike, and FAOSTAT has no maize data for 2025 or 2026 yet. The October 2026 ratio (1.85) is much closer to normal, so this is not a projection for 2026/27."
+    "text": "What the data show\n\nWhere Eurostat has the data, every Mediterranean country abstracts more per hectare than every other\n\nAmong the 10 countries with Eurostat irrigation data, all 4 Mediterranean ones abstract more water per irrigated hectare than all 6 others (exact rank-sum p = 0.010, the smallest possible with groups this size). Greece abstracts the most, 8,680 m³ per irrigated hectare, and Germany the least, 581. The ratio of the medians is 3.8 to 6.0, depending on the survey year used for irrigated area and on whether the 4 estimated countries are included.\nWe infer that a cross-country comparison on this indicator would mainly sort countries by where they are. How much of the gap is climate and how much is crop mix (vegetables, orchards and rice in the south), conveyance losses or reporting practice, we do not test.\n\n\nThe gap holds whichever sample or survey year we use\n\nThe ratio of the medians stays between 3.8 and 6.0, whether we use the 10 countries with Eurostat data or all 14, and whichever farm survey we take irrigated area from. Adding the 4 estimated countries lowers it slightly in each case.\nCould a frontier model adjust for climate and crop mix? We tried data envelopment analysis, which compares each country with the best observed mix of land, water and crop value. With 10 countries, two common versions put the “saving potential” at 6% or 93% of irrigation water, depending mainly on one modelling choice. The technical note explains why we use neither."
   },
   {
-    "objectID": "cases/2026-11-ssa-fertiliser-response/report.html#what-this-means-for-policy",
-    "href": "cases/2026-11-ssa-fertiliser-response/report.html#what-this-means-for-policy",
-    "title": "Do fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?",
+    "objectID": "cases/2026-11-eu-irrigation-water-productivity/report.html#what-this-means-for-policy",
+    "href": "cases/2026-11-eu-irrigation-water-productivity/report.html#what-this-means-for-policy",
+    "title": "Can one EU benchmark rank irrigation water efficiency?",
     "section": "What this means for policy",
-    "text": "What this means for policy\n\nIf the aim is to judge exposure to the 2026 spike, the world ratio is a rough signal only. Farm-gate prices can diverge from world prices and were not used here; national price monitoring (FAO GIEWS for maize, AfricaFertilizer.org for fertiliser) is the closer signal.\nIf input subsidies are meant to keep fertiliser flowing during spikes, recorded nitrogen use in high-subsidy countries held up over 1990-2024, though not on 2005-2024 alone. This may partly reflect programmes scaled up during spikes, which we did not test; for scale, Malawi’s variable-input spending went from 44% to 51% of all public support to agriculture between the 2007 and 2009 budget years (+76% in real terms). If the aim is to protect harvests, these data show no consistent yield difference. The trade-off is the budget share such programmes take against a yield gain the data cannot confirm.\nIf the aim is to plan food needs, the scale check is a guide for seasons planted at 2026 prices, not an estimate of 2026 losses: most southern African 2026 harvests were planted before the spike."
+    "text": "What this means for policy\n\nIf the aim is to track progress towards the 10% efficiency target, then measuring each country against its own baseline, as current EU texts do, sidesteps the climate gap. The trade-off is that it says nothing about where the room for improvement is largest.\nIf a per-hectare indicator were used to compare countries, set eligibility or allocate EU funds, then it would need to account for crop water requirements, crop mix and infrastructure, for example through climate-adjusted or river-basin benchmarks. The trade-off is more data and less simplicity.\nIf a common per-hectare threshold were applied, most of the adjustment would fall on Mediterranean irrigators. Whether that is justified depends on basin-level and seasonal scarcity, which national annual averages do not show.\n\nCurrent EU texts already lean towards the first option: the Commission’s recommendation leaves each member state to set its own efficiency target based on national circumstances (European Commission, June 2025), and the Council note asks for lower water use per hectare without a cross-country yardstick."
   },
   {
-    "objectID": "cases/2026-11-ssa-fertiliser-response/report.html#caveats",
-    "href": "cases/2026-11-ssa-fertiliser-response/report.html#caveats",
-    "title": "Do fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?",
+    "objectID": "cases/2026-11-eu-irrigation-water-productivity/report.html#caveats",
+    "href": "cases/2026-11-eu-irrigation-water-productivity/report.html#caveats",
+    "title": "Can one EU benchmark rank irrigation water efficiency?",
     "section": "Caveats",
-    "text": "Caveats\n\nAssociations, not effects. The ratio is one world series, and high-ratio years can differ in other ways (energy, freight, the dollar). Prices are US Gulf maize and Middle East urea; farm-gate ratios, which in landlocked countries can differ widely, are not observed.\nThe nitrogen data cannot settle why yields fall. Nitrogen is national use on all crops per hectare of cropland, 55% of the figures are FAO estimates, and on official figures alone nitrogen use rises with the ratio (+2.2%). The timing pattern, not the nitrogen result, is our main reason to doubt a pure fertiliser-cost channel.\nThe subsidy comparison is indicative only. Groups are fixed over time, based on MAFAP spending from 2004 (Ghana from 2016), and applied to earlier years; the median split separates countries with similar shares (Ghana and Benin). MAFAP counts only on-budget spending, and its variable-input category also covers seed, energy and credit. El Niño is measured in December-February, which fits southern Africa’s season better than West Africa’s. With one world price series and about 20 checks at 90%, results whose intervals barely exclude zero are suggestive."
+    "text": "Caveats\n\nWe do not separate climate from crop mix, irrigation infrastructure and national reporting practice. The Mediterranean grouping and this framing were chosen after our first two model runs, so the rank test is exploratory.\nThe data measure water abstracted, not water applied at the field, as national annual averages that hide basin and seasonal stress. Italy, Portugal, France and Austria have no Eurostat irrigation figures; their scaled AQUASTAT estimates are shown but not used (France’s national statistics give 1,902 m³/ha for 2020, well above our estimate).\nWith 10 countries and national averages, we cannot adjust the gap for climate. A frontier model on this sample does not help: two common versions put the ‘saving potential’ at 6% or 93% of irrigation water (see the technical note)."
   },
   {
-    "objectID": "cases/2026-11-ssa-fertiliser-response/report.html#data-code",
-    "href": "cases/2026-11-ssa-fertiliser-response/report.html#data-code",
-    "title": "Do fertiliser price spikes shrink maize harvests in Sub-Saharan Africa?",
+    "objectID": "cases/2026-11-eu-irrigation-water-productivity/report.html#data-code",
+    "href": "cases/2026-11-eu-irrigation-water-productivity/report.html#data-code",
+    "title": "Can one EU benchmark rank irrigation water efficiency?",
     "section": "Data & code",
-    "text": "Data & code\n\nWorld Bank Commodity Price Data (The Pink Sheet), monthly (CMO-Historical-Data-Monthly.xlsx, sheet ‘Monthly Prices’: Urea; Maize ($/mt, nominal)), version Updated on November 03, 2026 (data to October 2026), accessed 2026-11-20. Link\nFAOSTAT Fertilizers by Nutrient (RFN) (RFN; item Nutrient nitrogen N (total); elements Agricultural Use, Use per area of cropland), version 2026-07-30 (bulk catalogue DateUpdate), data to 2024, accessed 2026-11-20. Link\nFAOSTAT Production: Crops and livestock products (QCL) (QCL; item Maize (corn); elements Yield, Area harvested, Production), version 2025-12-31 (bulk catalogue DateUpdate), data to 2024, accessed 2026-11-20. Link\nFAO MAFAP public expenditure on food and agriculture (bulk file) (public-expenditure-dataset_fao-mafap-programme_march2026rev.xlsx; B1. Variable inputs; III. Total expenditures in support of food and agriculture), version March 2026 revision, accessed 2026-11-20. Link\nNOAA CPC Oceanic Niño Index (ONI) (oni.ascii.txt), version monthly update, accessed 2026-11-20. Link\n\nChecks added after the first results (price split, Zimbabwe, spike years, official nitrogen data, 2008 subsidy spending) are listed in 00_meta.yml. Code to reproduce every number and figure: GitHub. Technical note with more detail (PDF, 2-3 pages): brief.pdf.\nUse of AI tools. We use Claude, an AI assistant by Anthropic, as a working tool: to help with coding, data retrieval scripts and first drafts of text. Questions, methods, robustness checks and conclusions are our own, every number is reproducible from the published code, and we review all text before it goes online."
+    "text": "Data & code\n\nEurostat annual freshwater abstraction by source and sector (env_wat_abs; wat_proc ABS_AGR_IR (irrigation), ABS_AGR; wat_src FRW; unit MIO_M3), version 16.09.2026 (data to 2024), accessed 2026-11-26. Link\nFAOSTAT Value of Agricultural Production (QV), used for crop output (QV; item Crops; element Gross Production Value (constant 2014-2016 thousand I$)), version 2026-05-11 (bulk catalogue DateUpdate), data to 2024, accessed 2026-11-26. Link\nEurostat economic accounts for agriculture (downloaded, not used) (aact_eaa01; bulk dimensions am_item, indic_agr (PRD_BP, PRD_PP, SUB, TAX), unit (MIO_EUR, MIO_NAC, MIO_PPS); crop-output code not identified), version 24.11.2026, accessed 2026-11-26. Link\nEurostat irrigable and irrigated area (ef_fsi_irri; irr_area UAA_IT; unit PC), version 17.06.2026 (survey years to 2023), accessed 2026-11-26. Link\nEurostat water exploitation index plus (WEI+) (sdg_06_60; statinfo VAL_A; unit PC), version 28.04.2026 (data to 2023), accessed 2026-11-26. Link\nFAOSTAT Land use (RL) (RL; item Cropland; element Area (1000 ha)), version 2026-10-02 (bulk catalogue DateUpdate), data to 2024, accessed 2026-11-26. Link\nFAO AQUASTAT via World Bank WDI (gap fill) (ER.H2O.FWAG.ZS (agriculture, % of withdrawals); ER.H2O.FWTL.K3 (total, bn m3)), version data to 2022, accessed 2026-11-26. Link\n\nCode to reproduce every number and figure: GitHub. Technical note with more detail (PDF, 2-3 pages): brief.pdf.\nUse of AI tools. We use Claude, an AI assistant by Anthropic, as a working tool: to help with coding, data retrieval scripts and first drafts of text. Questions, methods, robustness checks and conclusions are our own, every number is reproducible from the published code, and we review all text before it goes online."
+  },
+  {
+    "objectID": "cases/2026-11-support-composition-tfp/report.html",
+    "href": "cases/2026-11-support-composition-tfp/report.html",
+    "title": "Farm research spending has not kept pace with farm output. What would catching up cost?",
+    "section": "",
+    "text": "Short answer. Public spending on agricultural research, extension and education has grown more slowly than farm output: its share of output value fell in 22 of 29 economies between 2000-04 and 2021-25, although in real terms it fell in only 10 of 28. Returning each economy to its 2000-04 share would cost about USD 12.7 bn a year (USD 6.8 bn without China), a median of 6% of what governments spend on budgetary support to agriculture. Across 28 economies, higher spending in the 2000s shows no clear association with productivity growth in 2009-23; the positive point estimate depends mainly on Iceland."
+  },
+  {
+    "objectID": "cases/2026-11-support-composition-tfp/report.html#why-this-matters-now",
+    "href": "cases/2026-11-support-composition-tfp/report.html#why-this-matters-now",
+    "title": "Farm research spending has not kept pace with farm output. What would catching up cost?",
+    "section": "Why this matters now",
+    "text": "Why this matters now\nThe OECD’s Agricultural Policy Monitoring and Evaluation 2026, released on 2 November, finds that government support to agriculture has risen to a record level while spending on general services, which includes research, extension and infrastructure, has fallen relative to the size of the sector, and agricultural productivity growth has slowed. It recommends shifting support toward knowledge and innovation. We ask three questions with the OECD’s own data: has public spending on agricultural knowledge and innovation kept pace with farm output, what would catching up cost, and did economies that spent more in the 2000s see faster productivity growth afterwards? Primary source."
+  },
+  {
+    "objectID": "cases/2026-11-support-composition-tfp/report.html#what-we-did",
+    "href": "cases/2026-11-support-composition-tfp/report.html#what-we-did",
+    "title": "Farm research spending has not kept pace with farm output. What would catching up cost?",
+    "section": "What we did",
+    "text": "What we did\n\nWe take public spending on the agricultural knowledge and innovation system (AKIS: research, extension and education) from the OECD support database for 29 economies, the EU counted as one, and express it as a share of the value of farm output. We compare 2000-04 with 2021-25 and cost the gap. We then compare economies: spending in 2000-09 against growth in total factor productivity (TFP, output per unit of all inputs, from USDA) in 2009-23, holding price support, infrastructure spending, income and past growth fixed. With 28 economies, we test the result by reshuffling the data 9,999 times rather than relying on textbook formulas."
+  },
+  {
+    "objectID": "cases/2026-11-support-composition-tfp/report.html#what-the-data-show",
+    "href": "cases/2026-11-support-composition-tfp/report.html#what-the-data-show",
+    "title": "Farm research spending has not kept pace with farm output. What would catching up cost?",
+    "section": "What the data show",
+    "text": "What the data show\n\nSpending has grown more slowly than farm output\n\nThe share of farm output value that governments spend on research, extension and education fell in 22 of 29 economies, from a median of 0.81% in 2000-04 to 0.59% in 2021-25. This is mostly slower growth, not cuts: in real terms spending fell in 10 of 28 economies and rose more slowly than output value in 11 more. Some national series change level abruptly, but among the 13 economies whose series show no jump, the share still fell in 10. Our total for general services, 2.45% of output value in 2023-25, matches the OECD’s figure.\n\n\nCatching up would cost about USD 12.7 bn a year\nReturning each economy to its own 2000-04 share would take about USD 12.7 bn a year, on top of the USD 26.1 bn spent in 2023-25. China accounts for USD 5.9 bn of it. Measured against what each government already spends, the gap is a median 6% of budgetary support to agriculture and 16% of general services. Against market price support it is a median 4%, but half or more in Brazil, Canada and South Africa. Canada’s figure depends partly on a one-year spike in 2003; without it, the gap falls from 68% to 53% of its price support.\n\n\nNo clear link with later productivity growth\n\nEconomies that spent more on research and extension in 2000-09 did not show clearly faster productivity growth in 2009-23. The estimate is positive, 0.56 points of annual growth for one standard deviation more spending, but the 95% range runs from -0.63 to 2.11 points per point of spending (p = 0.23). It depends mainly on Iceland, whose measured productivity growth is far above every other economy’s; without Iceland the coefficient falls from 0.74 to 0.29. Returns to research build up over decades, so 15 years of cross-country data are a weak test either way."
+  },
+  {
+    "objectID": "cases/2026-11-support-composition-tfp/report.html#what-this-means-for-policy",
+    "href": "cases/2026-11-support-composition-tfp/report.html#what-this-means-for-policy",
+    "title": "Farm research spending has not kept pace with farm output. What would catching up cost?",
+    "section": "What this means for policy",
+    "text": "What this means for policy\n\nIf the aim is to keep public research and extension in step with the sector, returning each economy to its 2000-04 share would take about USD 12.7 bn a year (USD 6.8 bn without China), a median 16% of current general services spending. In 3 economies (Brazil, South Africa and Iceland) it would exceed their whole general services budget; research and extension systems cannot absorb that quickly, so the trade-off is speed against how well the money is spent.\nIf the aim is to fund it by moving away from market price support, as the OECD recommends, the gap is a median 4% of each economy’s price support, but half or more in 3 economies (Brazil, Canada and South Africa). Price support is paid mostly by consumers through higher prices and research by taxpayers, so a shift moves the cost from one group to the other rather than freeing an existing budget line.\nIf the aim is to justify more spending by faster productivity growth, these cross-country data neither confirm nor rule out such gains over 15 years. The case rests on longer series and country studies of returns to research, which this comparison does not replace."
+  },
+  {
+    "objectID": "cases/2026-11-support-composition-tfp/report.html#caveats",
+    "href": "cases/2026-11-support-composition-tfp/report.html#caveats",
+    "title": "Farm research spending has not kept pace with farm output. What would catching up cost?",
+    "section": "Caveats",
+    "text": "Caveats\n\nRatios move with farm output value. The share fell mainly because output value grew faster than spending, partly with the 2022-23 price spike; real spending fell in only 10 of 28 economies.\nNo evidence of an effect, but no evidence against one either. The 95% range (-0.63 to 2.11 points of growth per point of spending) fits zero and very large returns alike. Theory links productivity to accumulated research, and a high spending share in 2000-09 can also reflect a weak farm sector that later recovered.\nOne economy drives the estimate. Iceland’s measured productivity growth is far above every other economy’s; without it the coefficient falls from 0.74 to 0.29.\nSome series change level abruptly. Iceland (2007), Switzerland (2006) and Kazakhstan (2014) show step changes in the research share of general services that OECD notes do not explain; for Switzerland the OECD reports a large real increase. Among the 13 economies whose series show no jump at all, the share still fell in 10.\nThe cost is a yardstick, not a target. It scales with today’s farm output value, which was unusually high in 2022-23, and it adds up national gaps that are decided country by country."
+  },
+  {
+    "objectID": "cases/2026-11-support-composition-tfp/report.html#data-code",
+    "href": "cases/2026-11-support-composition-tfp/report.html#data-code",
+    "title": "Farm research spending has not kept pace with farm output. What would catching up cost?",
+    "section": "Data & code",
+    "text": "Data & code\n\nOECD Producer and Consumer Support Estimates (PSE/CSE) database (SDMX agency OECD.TAD.ARP; DSD_AGR_POLIND@DF_TSE, DF_GSSE, DF_COMGSSE, DF_COMM, DF_PSE), version 2026 edition (Agricultural Policy Monitoring and Evaluation 2026), data to 2025. Link\nUSDA ERS International Agricultural Productivity (Machine-readable long-format file of TFP indices and components, 1961-2023 (TFP_Index)), version 1961-2023 release (updated 2026-01-27). Link\nWorld Bank World Development Indicators (NY.GDP.PCAP.PP.KD (GDP per capita, PPP, constant international $)), version API, accessed date in data_raw/_access_log.csv. Link\n\nCode to reproduce every number and figure: GitHub. Technical note with more detail (PDF, 2-3 pages): brief.pdf.\nUse of AI tools. We use Claude, an AI assistant by Anthropic, as a working tool: to help with coding, data retrieval scripts and first drafts of text. Questions, methods, robustness checks and conclusions are our own, every number is reproducible from the published code, and we review all text before it goes online."
   }
 ]

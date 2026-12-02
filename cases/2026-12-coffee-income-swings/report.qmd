@@ -52,7 +52,7 @@ suppressPackageStartupMessages({
 })
 meta    <- yaml::read_yaml("00_meta.yml", fileEncoding = "UTF-8")
 kn_file <- "output/key_numbers.csv"
-k <- function(key, ...) acutils::kn(key, file = kn_file, ...)   # formatted key number
+k <- function(key, ...) sub("^-", "\u2212", acutils::kn(key, file = kn_file, ...))   # formatted key number; true minus sign
 kn_tbl  <- acutils::kn_read(kn_file)
 `%||%` <- function(a, b) if (is.null(a) || identical(a, "")) b else a
 bold_first <- function(x) unname(vapply(x, function(s) {   # PDF: bold the first sentence, or its lead clause if long
@@ -361,6 +361,28 @@ cat('<div class="post-footer">',
 
 ::: {.content-visible when-format="typst"}
 
+```{=typst}
+// Figure placement: keep the figure under its heading when it fits on the page. If it does not,
+// let the text that follows fill the rest of the page and put the figure at the top of the next
+// one, instead of leaving a gap. In the top half of a page the figure always stays in place.
+// Use it for every figure in the note: #fig-here-or-next(image("output/fig1_hero.png", width: 80%))
+#let fig-here-or-next(img) = {
+  [#metadata("fig-anchor")<fig-anchor>]
+  context {
+    let abs(v, base) = if type(v) == relative { (v.ratio * base + v.length).to-absolute() } else { v.to-absolute() }
+    let m = page.margin
+    let y = query(selector(<fig-anchor>).before(here())).last().location().position().y
+    let bottom = page.height - abs(m.bottom, page.height)
+    let h = measure(img, width: page.width - abs(m.left, page.width) - abs(m.right, page.width)).height
+    if y + h + 1.5em.to-absolute() <= bottom or y < page.height / 2 {
+      block(width: 100%, align(center, img))
+    } else {
+      figure(img, placement: auto, supplement: none, numbering: none)
+    }
+  }
+}
+```
+
 **Question.** `r question`
 
 **Short answer.** `r bottom_line`
@@ -371,7 +393,9 @@ cat('<div class="post-footer">',
 
 **2. Results**
 
-![](output/fig1_hero.png){width="80%"}
+```{=typst}
+#fig-here-or-next(image("output/fig1_hero.png", width: 80%))
+```
 
 ```{r}
 #| results: asis

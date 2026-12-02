@@ -181,7 +181,7 @@ caveats_note:
   - "A fixed dollar price assumes exchange-rate changes reach farmers fully; the dollar and exchange-rate shares overlap by construction and are not read separately."
   - "Prices and harvests may not refer to the same twelve months: lagging yields one year moves the median 10th percentile from -31% to -22% and the median price-yield covariance share from -5% to -19%, so we do not interpret its size."
   - "No detrending: typical (median) changes include trends, e.g. rising revenue in Brazil."
-  - "Colombia's strong negative price-yield correlation (-0.55) was not expected for a country that does not move world prices; it rests on 15 windows and is not a hedge a farm can rely on."
+  - "Colombia's strong negative price-yield correlation (−0.55) was not expected for a country that does not move world prices; it rests on 15 windows and is not a hedge a farm can rely on."
   - "Honduras has no data for 2009-2021; Cote d'Ivoire for 2012-2020."
   - "Kenya's farmgate price runs at about the world Arabica price, which suggests auction values rather than payments to cooperative members."
   - "Farmgate data end in 2024 (2022 for El Salvador): FAOSTAT has 2025 only as monthly values."

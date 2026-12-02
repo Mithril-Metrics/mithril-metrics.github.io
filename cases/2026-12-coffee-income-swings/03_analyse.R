@@ -254,7 +254,7 @@ print(w26)
 # ---- Tables ----
 tab_out <- tab |>
   left_join(select(d$cover, iso3, first, last, share_imputed, cur), by = "iso3") |>
-  left_join(distinct(panel, iso3, country = fao_name, regime), by = "iso3") |>
+  left_join(distinct(panel, iso3, country = fao_name), by = "iso3") |>
   left_join(pivot_wider(ci_country, names_from = stat, values_from = c(lo, hi)), by = "iso3") |>
   mutate(in_split = iso3 %in% split_iso,
          across(starts_with("lo_") | starts_with("hi_"), ~ ifelse(n < min_win, NA, .x)),
@@ -265,11 +265,10 @@ tab_out <- tab |>
                          "lo_rr", "hi_rr", "lo_rr_usd", "hi_rr_usd")), ~ 100 * .x),
          across(any_of(c("lo_p10", "hi_p10")), pct),
          across(any_of(c("lo_share30", "hi_share30")), ~ 100 * .x)) |>
-  relocate(country, iso3, regime, cur, first, last, share_imputed, in_split)
+  relocate(country, iso3, cur, first, last, share_imputed, in_split)
 # Listed by region, never ranked: coffee types, quality and price stage differ across countries
 region_order <- c("BRA", "COL", "CRI", "HND", "MEX", "PER", "SLV", "CIV", "KEN", "IDN", "VNM")
 tab_out <- tab_out |>
-  select(-regime) |>
   arrange(match(iso3, region_order))
 readr::write_csv(tab_out, "output/tab_country.csv")
 saveRDS(list(w3 = w3, tab = tab_out, robust = robust, ci_median = ci_median,

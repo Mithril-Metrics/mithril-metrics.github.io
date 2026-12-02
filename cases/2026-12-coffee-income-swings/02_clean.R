@@ -91,7 +91,7 @@ panel <- price |>
   inner_join(wdi, by = c("iso3", "year")) |>
   left_join(price_usd_fao, by = c("iso3", "year")) |>
   filter(!is.na(cpi), !is.na(fx)) |>
-  left_join(select(countries, iso3, fao_name, type, regime), by = "iso3") |>
+  left_join(select(countries, iso3, fao_name, type), by = "iso3") |>
   arrange(iso3, year) |>
   mutate(p_usd = p_local / fx,
          ln_usd = log(p_usd),

@@ -25,20 +25,19 @@ dir.create("output/cache", recursive = TRUE, showWarnings = FALSE)
 # Fixed at P3: at least 15 years of farmgate price and yield, data to 2022 or later.
 # Areas are passed by FAO name: the ISO3 route in get_faostat() can match M49 codes by mistake.
 # type = main coffee in national output, used only for the farmgate-to-world price check.
-# regime = how the farmgate price is set; verify before publishing.
 countries <- tibble::tribble(
-  ~iso3, ~fao_name,        ~type,     ~regime,
-  "BRA", "Brazil",         "Arabica", "Market",
-  "VNM", "Viet Nam",       "Robusta", "Market",
-  "IDN", "Indonesia",      "Robusta", "Market",
-  "COL", "Colombia",       "Arabica", "Purchase guarantee",
-  "HND", "Honduras",       "Arabica", "Market",
-  "PER", "Peru",           "Arabica", "Market",
-  "MEX", "Mexico",         "Arabica", "Market",
-  "CRI", "Costa Rica",     "Arabica", "Regulated settlement",
-  "CIV", "Côte d'Ivoire",  "Robusta", "Administered",
-  "KEN", "Kenya",          "Arabica", "Market (auction)",
-  "SLV", "El Salvador",    "Arabica", "Market"
+  ~iso3, ~fao_name,        ~type,
+  "BRA", "Brazil",         "Arabica",
+  "VNM", "Viet Nam",       "Robusta",
+  "IDN", "Indonesia",      "Robusta",
+  "COL", "Colombia",       "Arabica",
+  "HND", "Honduras",       "Arabica",
+  "PER", "Peru",           "Arabica",
+  "MEX", "Mexico",         "Arabica",
+  "CRI", "Costa Rica",     "Arabica",
+  "CIV", "Côte d'Ivoire",  "Robusta",
+  "KEN", "Kenya",          "Arabica",
+  "SLV", "El Salvador",    "Arabica"
 )
 
 plan <- yaml::read_yaml("00_meta.yml", fileEncoding = "UTF-8")$plan

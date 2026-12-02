@@ -4,7 +4,7 @@ Coffee prices are falling again after the 2024-25 boom, and minimum prices and m
 
 What we found:
 → Most of the worst falls came in two episodes: the 2000-03 price crisis and 2011-14
-→ Within each country, prices accounted for most of the variance of the swings: a constant local price would have removed about 80% of it in the median country (Colombia is the exception)
+→ In 8 of 9 countries, prices accounted for most of the variance of the swings: a constant local price would have removed about 80% of it in the median country (Colombia is the exception)
 → A price fixed in dollars removes less (73%), because exchange rates move too
 
 What it means: a constant price would remove most national swings, but also the gains, and its cost falls on whoever guarantees it.
@@ -12,4 +12,4 @@ What it means: a constant price would remove most national swings, but also the 
 Method: three-year changes in real revenue per hectare split into price, exchange rate and yield, 11 countries, 2000-2024; FAOSTAT, World Bank
 Full analysis and code: link in the first comment
 
-#Coffee #AgriculturalEconomics #RiskManagement #LatinAmerica
+#Coffee #AgriculturalEconomics #RiskManagement

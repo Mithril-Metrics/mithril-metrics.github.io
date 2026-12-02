@@ -51,7 +51,7 @@ sources:
     provider: "FAO"
     table: "PP; item Coffee, green; elements Producer Price (SLC/tonne), (LCU/tonne), (USD/tonne); annual values"
     url: "https://www.fao.org/faostat/en/#data/PP"
-    version: "2026-10-09 (bulk catalogue DateUpdate), data to 2024 (2025 for BRA, COL, PER, VNM)"
+    version: "2026-10-09 (bulk catalogue DateUpdate), annual data to 2024 (2025 monthly only, for BRA, COL, PER, VNM)"
     accessed: null
     licence: "CC BY 4.0"
   - name: "FAOSTAT Production: Crops and livestock products (QCL)"
@@ -173,6 +173,7 @@ writing_notes:
 # Caveats after P7, ranked (top five go into the post, the rest into the technical note)
 caveats_post:
   - "National averages: individual farms face larger swings, so the falls shown are a lower bound; and because farm harvests vary more than national ones, the price shares overstate how much of a single farm's risk comes from price."
+  - "Swings, not levels: the shares describe how revenue per hectare moves, not how high it is; higher yields or lower costs can raise income even where prices account for most of the swings."
   - "Gross revenue before costs. A constant price is a benchmark, not a policy: it also removes gains in good years, and its cost falls on whoever guarantees it. Price floors, which only remove falls, are not measured here."
   - "Data quality: 12 country-years failed a check against world prices and were not used as window ends. Colombia's 2020 price (1.3 times the world price against about 0.7 in other years) and El Salvador's identical 2020-2022 prices pass the check but look doubtful. Yields for Cote d'Ivoire and Honduras are often FAO estimates."
   - "Few observations: 6 to 22 three-year windows per country; the country intervals are wide, so we draw conclusions only from the overall picture."

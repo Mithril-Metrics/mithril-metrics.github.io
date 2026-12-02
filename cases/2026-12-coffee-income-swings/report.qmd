@@ -5,7 +5,7 @@
 #   (3) technical note, 2-3 pages A4, brief.pdf (format: typst, section C): the place for more detail
 # Every number comes from output/key_numbers.csv through kn(); an unknown key stops the render.
 title: "How much can coffee revenue per hectare swing in three years, and how much of that is price?"
-description: "Since 2000, coffee revenue per hectare fell by more than 30% within three years at least once in 8 of 11 producing countries; within each country, prices accounted for more of the swings than harvests."
+description: "Since 2000, coffee revenue per hectare fell by more than 30% within three years at least once in 8 of 11 producing countries; in 8 of 9 countries with yield data, prices rather than harvests accounted for most of the swings."
 author: "Juan Pablo Henao"
 date: "2026-12-02"
 categories: ["Region: Global", "Region: Latin America", "Method: Descriptive", "Theme: IFAD"]
@@ -88,9 +88,10 @@ bottom_line <- paste0(
   "**Since 2000, real coffee revenue per hectare fell by more than 30% within three years at ",
   "least once in ", k("n_with_fall30_strict"), " of ", k("n_countries"), " producing countries** (",
   k("n_with_fall30"), " if a doubtful Colombian price is taken at face value), mostly in the ",
-  "2000-03 price crisis and in 2011-14. Within each country, prices rather than harvests accounted ",
-  "for most of the variance of these swings: holding the real local price constant would have removed ",
-  "about ", k("med_rr", unit = TRUE), " of the variance of three-year changes in the median country."
+  "2000-03 price crisis and in 2011-14. In ", k("n_rr_majority"), " of the ", k("n_split"),
+  " countries with reported yields, prices rather than harvests accounted for most of the variance ",
+  "of these swings: holding the real local price constant would have removed about ",
+  k("med_rr", unit = TRUE), " of it in the median country."
 )
 
 key_figures <- list(
@@ -143,7 +144,7 @@ sec1 <- paste0(
 )
 
 sec2 <- paste0(
-  "**Within each country, prices accounted for most of the variance of the swings.** Holding the real local price ",
+  "**In most countries, prices accounted for most of the variance of the swings.** Holding the real local price ",
   "constant would have removed more than half of the variance of three-year changes in ",
   k("n_rr_majority"), " of the ", k("n_split"), " countries with reported yields (the median is ",
   k("med_rr", unit = TRUE), ", 95% interval ", k("med_rr_lo"), "-", k("med_rr_hi", unit = TRUE),
@@ -166,7 +167,7 @@ sec3 <- paste0(
 
 findings <- c(
   paste0("Most of the worst falls came in two episodes: the 2000-03 price crisis and 2011-14"),
-  paste0("Within each country, prices accounted for most of the variance of the swings: a constant ",
+  paste0("In ", k("n_rr_majority"), " of ", k("n_split"), " countries, prices accounted for most of the variance of the swings: a constant ",
          "local price would have removed about ", k("med_rr", unit = TRUE), " of it in the median ",
          "country (Colombia is the exception)"),
   paste0("A price fixed in dollars removes less (", k("med_rr_usd", unit = TRUE), "), because exchange rates ",
@@ -181,8 +182,8 @@ implications <- c(
   paste0("If a price is set in dollars, exchange rates stay with the farmer. Where the local currency ",
          "tends to weaken when coffee prices fall, as in Brazil, a dollar price removes less ",
          "risk than a local-currency price; the trade-off is that the buyer then carries currency risk."),
-  paste0("If a farm programme is judged by income changes over two or three years, prices may drive most ",
-         "of the change in coffee revenue; reporting the price and yield parts separately keeps a price ",
+  paste0("If a farm programme is judged by income changes over two or three years, price changes may account ",
+         "for most of the change in coffee revenue; reporting the price and yield parts separately keeps a price ",
          "swing from being read as a programme effect, or hiding one.")
 )
 
@@ -190,6 +191,7 @@ cv <- unlist(meta$caveats_post)
 caveats <- c(
   "National averages: single farms face larger swings than shown, and because their harvests vary more, price explains less of a single farm's risk than these shares suggest.",
   "Gross revenue before costs, and a constant price is a benchmark, not a policy (see above).",
+  "Swings, not levels: the shares describe how revenue per hectare moves, not how high it is; higher yields or lower costs can raise income even where prices account for most of the swings.",
   paste0("Data quality: ", k("n_flagged_years"), " country-years failed a check against world prices; ",
          "Colombia's 2020 price and El Salvador's identical 2020-22 prices pass it but look doubtful; ",
          "yields for Côte d'Ivoire and Honduras are often FAO estimates. Without the check, the one-in-ten ",
@@ -202,7 +204,7 @@ author_slug <- gsub("[^a-z]+", "-", tolower(iconv(rmarkdown::metadata$author %||
 
 method_tag <- paste0("Method: three-year changes in real revenue per hectare split into price, exchange rate and ",
                      "yield, ", k("n_countries"), " countries, 2000-2024; FAOSTAT, World Bank")
-hashtags   <- "#Coffee #AgriculturalEconomics #RiskManagement #LatinAmerica"
+hashtags   <- "#Coffee #AgriculturalEconomics #RiskManagement"
 
 # ---- Technical note (PDF) only: more detail than the blog ----
 method_detail <- paste0(
@@ -228,7 +230,7 @@ results_note <- c(
          " with Colombia's doubtful 2020 price); median 10th percentile ", k("med_p10_pct", unit = TRUE),
          " (", k("med_p10_lo", unit = TRUE), " to ", k("med_p10_hi", unit = TRUE), "); median worst ",
          k("med_worst_pct", unit = TRUE), "."),
-  paste0("**Prices dominate within countries.** Median shares of the variance of three-year changes: ",
+  paste0("**Prices dominate in most countries.** Median shares of the variance of three-year changes: ",
          "real price ", k("med_price_share", unit = TRUE), ", yield ", k("med_yield_share", unit = TRUE),
          ", covariance ", k("med_cov_share", unit = TRUE), "; RR ", k("med_rr", unit = TRUE), " (",
          k("med_rr_lo"), "-", k("med_rr_hi", unit = TRUE), "); production-weighted median ",
@@ -236,7 +238,8 @@ results_note <- c(
   paste0("**A dollar price removes less.** RR_USD ", k("med_rr_usd", unit = TRUE), " (",
          k("med_rr_usd_lo"), "-", k("med_rr_usd_hi", unit = TRUE), "); Brazil ",
          k("rr_usd_bra", unit = TRUE), " vs ", k("rr_bra", unit = TRUE), "; Colombia ",
-         k("rr_usd_col", unit = TRUE), " vs ", k("rr_col", unit = TRUE), "."),
+         k("rr_usd_col", unit = TRUE), " vs ", k("rr_col", unit = TRUE),
+         " (negative: a fixed dollar price would have added variance)."),
   paste0("**Brazil shows the expected harvest-price offset.** Price-yield covariance share ",
          k("cov_share_bra", unit = TRUE), "; Colombia's strong negative correlation was not expected ",
          "and rests on 15 windows.")
@@ -300,7 +303,7 @@ cat('</div>\n')
 
 `r sec1`
 
-### Within each country, prices accounted for most of the swings
+### In most countries, prices accounted for most of the swings
 
 ![](output/fig2_fixed_price.png){fig-alt="Dot chart by country, grouped by region, of the share of the variance of three-year revenue changes that a constant local price or a constant dollar farmgate price would remove, with 95% intervals. The median is `r k("med_rr", unit = TRUE)` for a local price and `r k("med_rr_usd", unit = TRUE)` for a dollar price; Colombia is close to zero." width="100%"}
 

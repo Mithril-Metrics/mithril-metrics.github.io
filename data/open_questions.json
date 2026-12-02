@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "note": "Public list of our OPEN backlog questions (short neutral titles) and our published answers. Kept in step with project-docs/pending_questions by Claude at P0, P0b, P2 and P10.",
   "questions": [
     {
@@ -10,11 +10,6 @@
     {
       "id": "Q015",
       "title": "How far below full cost do EU farmers pay for water services?",
-      "region": "EU"
-    },
-    {
-      "id": "Q005",
-      "title": "Which EU countries get the least crop output per tonne of mineral nitrogen?",
       "region": "EU"
     },
     {
@@ -90,6 +85,56 @@
     {
       "id": "Q032",
       "title": "How fully and how fast do world coffee price swings reach farmers in Uganda?",
+      "region": "Sub-Saharan Africa"
+    },
+    {
+      "id": "Q037",
+      "title": "How far does nitrogen use on Indian wheat and rice farms exceed what would pay at the unsubsidised urea price?",
+      "region": "South Asia"
+    },
+    {
+      "id": "Q039",
+      "title": "How much did the 2017 coastal El Niño cut crop production in Peru, and how fast did it recover?",
+      "region": "Latin America"
+    },
+    {
+      "id": "Q033",
+      "title": "Which EU farm types lose the most margin from 2026's lower output prices and higher input costs?",
+      "region": "EU"
+    },
+    {
+      "id": "Q035",
+      "title": "How much would an 8% fall in cattle prices reduce income on EU specialist beef farms?",
+      "region": "EU"
+    },
+    {
+      "id": "Q036",
+      "title": "Which smallholder households in Malawi kept their harvest and food consumption in the 2015/16 drought?",
+      "region": "Sub-Saharan Africa"
+    },
+    {
+      "id": "Q034",
+      "title": "How strongly do EU farms cut fertiliser spending when fertiliser becomes expensive relative to crop prices?",
+      "region": "EU"
+    },
+    {
+      "id": "Q040",
+      "title": "Which typical Brazilian soybean farms would fall below breakeven after a strong El Niño yield loss?",
+      "region": "Latin America"
+    },
+    {
+      "id": "Q038",
+      "title": "Did the 2025 Philippine rice import ban reach farm-gate palay prices, or mainly retail prices?",
+      "region": "Southeast Asia"
+    },
+    {
+      "id": "Q042",
+      "title": "Does subsidised fertiliser in Malawi add to farmers' total use or replace what they would have bought?",
+      "region": "Sub-Saharan Africa"
+    },
+    {
+      "id": "Q041",
+      "title": "When maize prices rise, which rural households in Malawi gain and which lose?",
       "region": "Sub-Saharan Africa"
     }
   ],

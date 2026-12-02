@@ -4,7 +4,7 @@
 # Output: data_raw/eurostat_*.rds, data_raw/_access_log.csv, output/cache/raw.rds
 
 stopifnot("Run this script from the issue folder (AgEcon/Issue 9)" = file.exists("00_meta.yml"))
-options(acutils.data_dir = "data_raw", timeout = 600)
+options(acutils.data_dir = "data_raw", timeout = 600, vroom.show_progress = FALSE)
 
 if (!requireNamespace("acutils", quietly = TRUE)) {
   stop("Install acutils first: remotes::install_github('Mithril-Metrics/mithril-metrics.github.io', subdir = 'acutils')")
@@ -58,7 +58,7 @@ show_dims <- function(d) {
     lab <- paste0(v, "_label")
     u <- distinct(d[, intersect(c(v, lab), names(d))])
     cat("\n", attr(d, "id"), "-", v, "(", nrow(u), "codes )\n")
-    print(utils::head(as.data.frame(u), 40), row.names = FALSE)
+    print(as.data.frame(u), row.names = FALSE)
   }
 }
 show_dims(pi_inq)

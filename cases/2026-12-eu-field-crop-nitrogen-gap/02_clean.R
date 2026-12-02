@@ -82,16 +82,25 @@ print(count(field, year))
 
 # ---- Price indices ----
 # One series per table: nominal index (p_adj NI where the dimension exists), 2020 base if offered.
-pick_product <- function(d, pattern, label) {
-  hit <- distinct(d, product, product_label) |>
-    filter(grepl(pattern, product_label, ignore.case = TRUE))
-  if (nrow(hit) > 1) hit <- slice_min(hit, nchar(product_label), n = 1, with_ties = FALSE)
-  if (nrow(hit) != 1) stop("No product label matches '", pattern, "' (", label, ")")
-  cat(label, ": ", hit$product, " ", hit$product_label, "\n", sep = "")
-  hit$product
+# Item codes sit in 'product' (2020-based tables) or 'am_item' (older tables).
+item_dim <- function(d) intersect(c("product", "am_item"), names(d))[1]
+pick_product <- function(d, patterns, label) {
+  v <- item_dim(d)
+  items <- distinct(d, code = .data[[v]], lab = .data[[paste0(v, "_label")]])
+  for (pattern in patterns) {
+    hit <- filter(items, grepl(pattern, lab, ignore.case = TRUE))
+    if (nrow(hit) > 1) hit <- slice_min(hit, nchar(lab), n = 1, with_ties = FALSE)
+    if (nrow(hit) == 1) break
+  }
+  if (nrow(hit) != 1) {
+    print(as.data.frame(items), row.names = FALSE)
+    stop("No item label matches '", paste(patterns, collapse = "' or '"), "' (", label, ")")
+  }
+  cat(label, ": ", hit$code, " ", hit$lab, "\n", sep = "")
+  hit$code
 }
 one_series <- function(d, prod) {
-  d <- filter(d, product == prod)
+  d <- d[d[[item_dim(d)]] == prod, ]
   if ("p_adj" %in% names(d)) d <- filter(d, p_adj == "NI")
   u <- intersect(c("I20", "I15", "I10"), unique(d$unit))[1]
   if (is.na(u)) stop("No index unit found; units: ", paste(unique(d$unit), collapse = ", "))
@@ -100,10 +109,10 @@ one_series <- function(d, prod) {
     transmute(geo, time = round(time, 2), index = values, unit)
 }
 p_fert <- pick_product(raw$pi_inq, "^fertilisers and soil improvers", "Fertiliser index")
-p_n <- pick_product(raw$pi_inq, "nitrogen", "Nitrogen fertiliser index (check only)")
+p_n <- pick_product(raw$pi_inq, c("^nitrogen", "nitrogen"), "Nitrogen fertiliser index (check only)")
 p_in1 <- pick_product(raw$pi_ina, "currently consumed", "Current inputs index")
 p_inv <- pick_product(raw$pi_ina, "investment", "Investment goods index")
-p_crop <- pick_product(raw$pi_outa, "^crop (output|products)", "Crop output index")
+p_crop <- pick_product(raw$pi_outa, c("^crop (output|products)", "^crop"), "Crop output index")
 
 fert_q <- one_series(raw$pi_inq, p_fert)
 n_q <- one_series(raw$pi_inq, p_n)

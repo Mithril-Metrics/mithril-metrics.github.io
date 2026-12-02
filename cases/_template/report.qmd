@@ -231,6 +231,28 @@ cat('<div class="post-footer">',
      bullets with a bolded lead (no tables), references and data sources one per line. Same style rules: concise, every
      result from kn(), untested mechanisms labelled, one bolded key sentence per section. -->
 
+```{=typst}
+// Figure placement: keep the figure under its heading when it fits on the page. If it does not,
+// let the text that follows fill the rest of the page and put the figure at the top of the next
+// one, instead of leaving a gap. In the top half of a page the figure always stays in place.
+// Use it for every figure in the note: #fig-here-or-next(image("output/fig1_hero.png", width: 80%))
+#let fig-here-or-next(img) = {
+  [#metadata("fig-anchor")<fig-anchor>]
+  context {
+    let abs(v, base) = if type(v) == relative { (v.ratio * base + v.length).to-absolute() } else { v.to-absolute() }
+    let m = page.margin
+    let y = query(selector(<fig-anchor>).before(here())).last().location().position().y
+    let bottom = page.height - abs(m.bottom, page.height)
+    let h = measure(img, width: page.width - abs(m.left, page.width) - abs(m.right, page.width)).height
+    if y + h + 1.5em.to-absolute() <= bottom or y < page.height / 2 {
+      block(width: 100%, align(center, img))
+    } else {
+      figure(img, placement: auto, supplement: none, numbering: none)
+    }
+  }
+}
+```
+
 **Question.** `r question`
 
 **Short answer.** `r bottom_line`
@@ -241,7 +263,9 @@ cat('<div class="post-footer">',
 
 **2. Results**
 
-![](output/fig1_hero.png){width="80%"}
+```{=typst}
+#fig-here-or-next(image("output/fig1_hero.png", width: 80%))
+```
 
 ```{r}
 #| results: asis

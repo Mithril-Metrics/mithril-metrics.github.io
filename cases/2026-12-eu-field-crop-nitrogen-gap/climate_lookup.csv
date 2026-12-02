@@ -1,0 +1,46 @@
+geo,region_pattern,group,check,note
+AT,*,CON,FALSE,Alpine and Continental
+BG,*,CON,FALSE,Continental with Alpine and Black Sea
+CY,*,MED,FALSE,
+CZ,*,CON,FALSE,
+DK,*,ATL,FALSE,Jutland (Atlantic) is the larger part
+EE,*,ATL,FALSE,Boreal
+EL,*,MED,FALSE,Mediterranean covers most of each FADN region
+FI,*,ATL,FALSE,Boreal and Alpine
+HU,*,CON,FALSE,Pannonian
+IE,*,ATL,FALSE,
+LT,*,ATL,FALSE,Boreal
+LU,*,CON,FALSE,
+LV,*,ATL,FALSE,Boreal
+MT,*,MED,FALSE,
+NL,*,ATL,FALSE,
+PL,*,CON,FALSE,
+PT,*,MED,FALSE,Atlantic only in the far north-west; Azores and Madeira Macaronesian
+RO,*,CON,FALSE,Continental Pannonian Steppic Alpine Black Sea
+SE,*,ATL,FALSE,Boreal with Continental south and Alpine north
+SI,*,CON,FALSE,Alpine and Continental; small Mediterranean coast
+SK,*,CON,FALSE,
+BE,vlaanderen|flanders|flandre,ATL,FALSE,
+BE,wallon|wallonie|wallonia,CON,TRUE,Atlantic in the north and Continental in the south; check which is larger
+DE,schleswig|hamburg|niedersachsen|lower saxony|bremen,ATL,FALSE,
+DE,nordrhein|north rhine,ATL,TRUE,Atlantic lowlands; Continental in the south-east uplands
+DE,hessen|rheinland|baden|bayern|bavaria|saarland|brandenburg|berlin|mecklenburg|sachsen|saxony|th.ringen|thuringia,CON,FALSE,
+ES,galicia|asturias|cantabria|pa.s vasco|basque,ATL,FALSE,
+ES,navarr,MED,TRUE,Atlantic and Alpine in the north; Mediterranean in the south
+ES,canarias|canary,MED,FALSE,Macaronesian
+ES,castilla|le.n|arag|catalu|valencia|murcia|andaluc|extremadura|madrid|rioja|baleares|balears,MED,FALSE,
+FR,guadeloupe|martinique|r.union|guyane|mayotte,EXCLUDE,FALSE,Outermost regions are outside the EEA map
+FR,hauts-de-france|hauts de france|nouvelle-aquitaine|nouvelle aquitaine|bretagne|normandie|nord|pas-de-calais|picardie|pays de la loire|poitou|aquitaine|le-de-france|ile de france|centre|limousin,ATL,FALSE,
+FR,midi-pyr|midi pyr,ATL,TRUE,Atlantic with Alpine Pyrenees and some Mediterranean
+FR,occitanie,ATL,TRUE,Post-2021 region: Atlantic (former Midi-Pyrenees) likely larger than Mediterranean; check
+FR,champagne|lorraine|alsace|franche|grand est|grand-est,CON,FALSE,
+FR,bourgogne|burgundy,CON,TRUE,Continental with an Atlantic western fringe
+FR,auvergne,CON,TRUE,Continental and Atlantic
+FR,rh.nes?-alpes|rh.nes? alpes|auvergne-rh,CON,FALSE,Alpine and Continental
+FR,languedoc|provence|corse|corsica,MED,FALSE,
+HR,jadran|adriatic,MED,FALSE,
+HR,kontinent|continental|panon|pannon|sjever|north|zagreb,CON,FALSE,
+IT,valle|aosta|piemont|lombard|trent|bolzano|alto adige|veneto|friuli|emilia,CON,FALSE,Alpine and Continental
+IT,marche|umbria|abruzz|molise,CON,TRUE,Continental and Mediterranean along the Apennines; check which is larger
+IT,liguria|toscana|tuscany,MED,TRUE,Mediterranean coast with Continental or Alpine uplands
+IT,lazio|campania|calabria|puglia|apulia|basilicata|sicilia|sicily|sardegna|sardinia,MED,FALSE,

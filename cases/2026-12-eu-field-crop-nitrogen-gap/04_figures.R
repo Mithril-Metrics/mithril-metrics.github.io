@@ -1,0 +1,67 @@
+# 04_figures.R: two figures; titles take their numbers from key_numbers.csv.
+# Case: 2026-12-eu-field-crop-nitrogen-gap
+# Output: output/fig1_hero.png/.svg (cost burden by member state), output/fig2_gap_exposure.png/.svg
+
+stopifnot("Run this script from the issue folder (AgEcon/Issue 9)" = file.exists("00_meta.yml"))
+options(acutils.data_dir = "data_raw")
+suppressPackageStartupMessages({
+  library(acutils)
+  library(dplyr)
+  library(ggplot2)
+})
+kn_file <- "output/key_numbers.csv"
+k <- function(key, ...) kn(key, file = kn_file, ...)
+res <- readRDS("output/cache/results.rds")
+raw <- readRDS("output/cache/raw.rds")
+accessed <- max(as.Date(access_log()$accessed))
+src <- c("FSDN standard results (field crops, 2022-2024)", paste("Eurostat", raw$ids[["inq"]]))
+country <- function(geo) countrycode::countrycode(geo, "eurostat", "country.name", warn = FALSE)
+wrap <- function(x, width) paste(unlist(lapply(strsplit(x, "\n")[[1]], strwrap, width)), collapse = "\n")
+
+# ---- Figure 1: cost burden by member state ----
+ms <- res$ms_tab |>
+  filter(!is.na(burden)) |>
+  mutate(name = country(geo),
+         name = reorder(name, burden))
+p1 <- ggplot(ms, aes(y = name)) +
+  geom_segment(aes(x = burden_min, xend = burden_max, yend = name), colour = "grey70",
+               linewidth = 1.2, na.rm = TRUE) +
+  geom_point(aes(x = burden), size = 3, colour = ac_palette(1)) +
+  geom_vline(xintercept = res$threshold, linetype = "dashed", colour = "grey40") +
+  labs(
+    title = wrap(paste0("2026 fertiliser prices add about ", k("burden_median", unit = TRUE),
+                        " of farm net value added for the median EU field-crop group"), 60),
+    subtitle = wrap(paste0("First-round cost rise at 2024 quantities. Dot: member state; line: range ",
+                           "across its regions; dashed: EU median"), 85),
+    x = "Fertiliser cost rise, % of farm net value added",
+    y = "Member state",
+    caption = wrap(source_caption(src, accessed = accessed,
+                                  note = "Group averages of commercial farms, not individual farms. Nominal; all fertilisers."), 130)
+  ) +
+  theme_ac(base_size = 12, grid = "x")
+save_fig(p1, "fig1_hero", height_px = 1200)
+
+# ---- Figure 2: N gap against fertiliser cost intensity ----
+cells <- res$cells
+front_note <- if (res$pooled) "One EU frontier for all groups." else "Frontier of groups in the same EEA biogeographical zone."
+p2 <- ggplot(cells, aes(x = intensity, y = 100 * gap)) +
+  geom_vline(xintercept = median(cells$intensity), linetype = "dashed", colour = "grey60") +
+  geom_hline(yintercept = 100 * median(cells$gap), linetype = "dashed", colour = "grey60") +
+  geom_point(aes(size = farms, colour = frontier), alpha = 0.75) +
+  scale_colour_ac(name = "Climate group", guide = if (res$pooled) "none" else "legend",
+                  labels = c(ATL = "Atlantic and Boreal", CON = "Continental", MED = "Mediterranean",
+                             EU = "EU")) +
+  scale_size_area(name = "Farms represented", max_size = 7, labels = scales::label_comma()) +
+  labs(
+    title = wrap(paste0(k("n_quadrant"), " of ", k("n_cells"), " field-crop farm groups combine ",
+                        "above-median nitrogen gaps with above-median fertiliser cost intensity"), 60),
+    subtitle = paste0("Rank correlation net of N per hectare: ", k("rho_partial"),
+                      " (95% interval ", k("rho_partial_lo"), " to ", k("rho_partial_hi"), ")"),
+    x = "Fertiliser cost, % of crop output (latest year)",
+    y = "N use above best comparable groups, % of N",
+    caption = wrap(source_caption(src, accessed = accessed,
+                                  note = paste(front_note, "Group averages, not farms.")), 130)
+  ) +
+  theme_ac(base_size = 12)
+save_fig(p2, "fig2_gap_exposure")
+message("Figures written to output/.")

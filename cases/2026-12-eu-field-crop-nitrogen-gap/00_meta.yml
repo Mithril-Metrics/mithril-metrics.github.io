@@ -1,0 +1,148 @@
+# 00_meta.yml — single source of truth for this case's metadata.
+# report.qmd reads this file for the hook, the "Data & code" section and the footer.
+
+id: "2026-12-eu-field-crop-nitrogen-gap"
+issue: 9
+local_folder: "Issue 9"
+author: "Pietro Sala"
+title: "How much of the 2026 fertiliser cost rise do EU field-crop farms face, and how much comes with nitrogen use above best practice?"
+question: >
+  How large is the 2026 fertiliser cost rise for EU field-crop farm groups relative to their
+  income, and how much of it comes with nitrogen use above the best comparable groups in their
+  climate zone?
+bottom_line: null                 # written at the WRITE stage from key_numbers.csv
+status: draft                     # draft | red-teamed | published
+publish_at: null
+
+hook:
+  debate: >
+    The Commission's Fertiliser Action Plan (19 May 2026) kept CBAM on fertilisers and promised
+    to examine how ETS and CBAM costs pass through to farmers; EUR 540 million of CAP relief for
+    fertiliser costs was approved on 17 July 2026. Spring 2027 fertiliser purchases fall in
+    February-April.
+  date: "2026-05-19"
+  primary_source:
+    title: "European Commission (19 May 2026), Europe's plan to boost fertiliser supply and food security"
+    url: "https://commission.europa.eu/news-and-media/news/europes-plan-boost-fertiliser-supply-and-food-security-2026-05-19_en"
+  other_sources:
+    - title: "DG AGRI, Ensuring availability and affordability of fertilisers"
+      url: "https://agriculture.ec.europa.eu/common-agricultural-policy/agri-food-supply-chain/ensuring-availability-and-affordability-fertilisers_en"
+    - title: "Eurostat news (19 May 2026), agricultural price indices"
+      url: "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260519-1"
+
+tags:
+  region: ["EU"]
+  method: ["DEA"]
+  employer_theme: ["JRC", "OECD", "IFPRI"]
+  skills: ["Eco-efficiency and environmental frontiers"]
+
+dates:
+  created: "2026-12-02"
+  published: null
+
+hours:
+  planned: 4
+  actual: null
+
+sources:
+  - name: "FSDN Public Database, standard results by FADN region and type of farming (TF8)"
+    provider: "European Commission, DG AGRI (Farm Sustainability Data Network, ex-FADN)"
+    table: "SE010, SE025, SE135, SE275, SE295, SE296, SE360, SE415, SE420, SYS02; TF8 = field crops; 2018-2024 exported, 2022-2024 used"
+    url: "https://agridata.ec.europa.eu/"   # exact page link to add at P6
+    version: null                 # read the release note on the FSDN page at P6
+    accessed: "2026-12-02"
+    licence: "Commission reuse policy (CC BY 4.0)"
+  - name: "Eurostat price indices of the means of agricultural production (input), quarterly and annual"
+    provider: "Eurostat"
+    table: "apri_pi20_inq / apri_pi20_ina (fallback apri_pi_inq / apri_pi_ina): fertilisers and soil improvers; goods and services currently consumed; investment goods"
+    url: "https://ec.europa.eu/eurostat/databrowser/view/apri_pi20_inq"
+    version: null
+    accessed: null
+    licence: "Eurostat reuse policy (CC BY 4.0)"
+  - name: "Eurostat price indices of agricultural products (output), annual"
+    provider: "Eurostat"
+    table: "apri_pi20_outa (fallback apri_pi_outa): crop output"
+    url: "https://ec.europa.eu/eurostat/databrowser/view/apri_pi20_outa"
+    version: null
+    accessed: null
+    licence: "Eurostat reuse policy (CC BY 4.0)"
+  - name: "Eurostat consumption of inorganic fertilisers (cross-check only)"
+    provider: "Eurostat"
+    table: "aei_fm_usefert: nitrogen, tonnes"
+    url: "https://ec.europa.eu/eurostat/databrowser/view/aei_fm_usefert"
+    version: null
+    accessed: null
+    licence: "Eurostat reuse policy (CC BY 4.0)"
+  - name: "EEA Biogeographical regions, Europe 2016, ver. 1"
+    provider: "European Environment Agency"
+    table: "Assigned to FADN regions by largest area share; climate_lookup.csv"
+    url: "https://www.eea.europa.eu/data-and-maps/data/biogeographical-regions-europe-3"
+    version: "2016-01-26"
+    accessed: "2026-12-02"
+    licence: "CC BY 4.0"
+
+manual_steps:
+  - >
+    FSDN Public Database (standard results, SO) has no API. On the FSDN page, choose dimensions
+    Year, Member State, Region and Types of Farming (8 types), straight table, all years
+    2018-2024; tick SE010, SE025, SE135, SE275, SE295, SE296, SE360, SE415, SE420, SYS02 (and
+    SE441, SYS03); download icon -> .xlsx. Save as data_raw/fsdn_region_tf8_2026-12-02.xlsx
+    (re-export with SE415 and SE420 on 2026-12-02, same file name).
+  - >
+    climate_lookup.csv: rows with check = TRUE were assigned from the EEA map before any result;
+    confirm or change them in the EEA map viewer before the first full run, then leave them.
+
+identification: >
+  Descriptive benchmarking. The N gap is the distance of a group-average farm to the best
+  comparable groups in its climate zone; no causal claim.
+
+method_track:
+  choice: "E"
+  reason: >
+    About 100-120 field-crop cells and a frontier-distance estimand: too few units for
+    cross-fitting and no conditional-mean or heterogeneity question, so ML adds nothing
+    (P4, 2026-12-02). Budget option (a): full plan, about 200 coding minutes.
+  ml_settings: null
+
+# Choices fixed at P4 (after the pre-results review and the gap check, 2026-12-02). Read by 02 and 03.
+plan:
+  budget_option: "a"
+  fsdn_file: "data_raw/fsdn_region_tf8_2026-12-02.xlsx"
+  type_of_farming: "field ?crops"       # regex on the TF8 label
+  years: [2022, 2023, 2024]
+  min_years: 2                          # all DEA variables present in at least 2 of the 3 years
+  inputs: ["n_kg", "land", "labour", "other"]   # other = deflated SE360 + (SE275 - SE295)
+  output: "crop_real"                   # SE135 deflated with the crop output price index
+  rts: "vrs"
+  climate_groups:
+    source: "EEA Biogeographical regions 2016; largest area share per FADN region; climate_lookup.csv"
+    merge_into: "CON"
+    min_cells: 30
+    max_share_on_frontier: 0.40
+  inference:
+    method: "m-out-of-n subsampling of each group's reference set, common fraction m/n"
+    kappa: 0.3333333                    # 2 / (p + q + 1), p = 4 inputs, q = 1 output
+    fraction_grid: [0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85]
+    grid_draws: 200
+    volatility_window: 2                # neighbours on each side (minimum volatility rule)
+    draws: 1000
+    sensitivity: [0.8, 1.2]             # m times these factors
+    cluster_draws: 1000                 # country-cluster bootstrap for rank correlations
+    level: 0.95
+  seed: 9
+  exposure:
+    index: "fertilisers and soil improvers, nominal"
+    base: "2024 quarterly mean"
+    target: "mean of 2026 Q1 and Q2"
+    quantities: "latest FSDN year with data (2024 if available), flagged otherwise"
+    burden_unit: "% of FNVA (SE415); % of crop output where SE415 is missing or not positive, flagged"
+    burden_threshold: "EU farm-weighted median of the cost rise as % of FNVA"
+  tonnes_rule: "report tonnes of N only if sample field-crop N is 10-100% of Eurostat mineral N for the same countries"
+  robustness: ["R1 pooled EU frontier and technology-gap ratio", "R2 leave-one-out on frontier cells"]
+
+deviations: []
+
+links:
+  blog: "https://mithril-metrics.github.io/cases/2026-12-eu-field-crop-nitrogen-gap/report.html"
+  linkedin: null
+  code: "https://github.com/Mithril-Metrics/mithril-metrics.github.io/tree/main/cases/2026-12-eu-field-crop-nitrogen-gap"

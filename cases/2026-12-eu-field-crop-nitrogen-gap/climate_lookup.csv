@@ -29,7 +29,7 @@ ES,galicia|asturias|cantabria|pa.s vasco|basque,ATL,FALSE,
 ES,navarr,MED,TRUE,Atlantic and Alpine in the north; Mediterranean in the south
 ES,canarias|canary,MED,FALSE,Macaronesian
 ES,castilla|le.n|arag|catalu|valencia|murcia|andaluc|extremadura|madrid|rioja|baleares|balears,MED,FALSE,
-FR,guadeloupe|martinique|r.union|guyane|mayotte,EXCLUDE,FALSE,Outermost regions are outside the EEA map
+FR,guadeloupe|martinique|antilles|r.union|guyane|mayotte,EXCLUDE,FALSE,Outermost regions are outside the EEA map
 FR,hauts-de-france|hauts de france|nouvelle-aquitaine|nouvelle aquitaine|bretagne|normandie|nord|pas-de-calais|picardie|pays de la loire|poitou|aquitaine|le-de-france|ile de france|centre|limousin,ATL,FALSE,
 FR,midi-pyr|midi pyr,ATL,TRUE,Atlantic with Alpine Pyrenees and some Mediterranean
 FR,occitanie,ATL,TRUE,Post-2021 region: Atlantic (former Midi-Pyrenees) likely larger than Mediterranean; check

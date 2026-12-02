@@ -54,17 +54,17 @@ sources:
     licence: "Commission reuse policy (CC BY 4.0)"
   - name: "Eurostat price indices of the means of agricultural production (input), quarterly and annual"
     provider: "Eurostat"
-    table: "apri_pi20_inq / apri_pi20_ina (fallback apri_pi_inq / apri_pi_ina): fertilisers and soil improvers; goods and services currently consumed; investment goods"
-    url: "https://ec.europa.eu/eurostat/databrowser/view/apri_pi20_inq"
-    version: null
-    accessed: null
+    table: "apri_pi_inq and apri_pi_ina (2020-based ids failed on 2026-12-02), unit I20, p_adj NI: AM203000 fertilisers and soil improvers; AM203110 nitrogenous fertilisers (check); AM200000 input 1; AM210000 input 2 (investment)"
+    url: "https://ec.europa.eu/eurostat/databrowser/view/apri_pi_inq"
+    version: "10.09.2026"
+    accessed: "2026-12-02"
     licence: "Eurostat reuse policy (CC BY 4.0)"
   - name: "Eurostat price indices of agricultural products (output), annual"
     provider: "Eurostat"
-    table: "apri_pi20_outa (fallback apri_pi_outa): crop output"
-    url: "https://ec.europa.eu/eurostat/databrowser/view/apri_pi20_outa"
-    version: null
-    accessed: null
+    table: "apri_pi_outa (2020-based id failed on 2026-12-02), unit I20, p_adj NI: AM100000 total crop, including fruit and vegetables"
+    url: "https://ec.europa.eu/eurostat/databrowser/view/apri_pi_outa"
+    version: "10.09.2026"
+    accessed: "2026-12-02"
     licence: "Eurostat reuse policy (CC BY 4.0)"
   - name: "Eurostat consumption of inorganic fertilisers (cross-check only)"
     provider: "Eurostat"

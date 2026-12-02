@@ -112,7 +112,10 @@ p_fert <- pick_product(raw$pi_inq, "^fertilisers and soil improvers", "Fertilise
 p_n <- pick_product(raw$pi_inq, c("^nitrogen", "nitrogen"), "Nitrogen fertiliser index (check only)")
 p_in1 <- pick_product(raw$pi_ina, "currently consumed", "Current inputs index")
 p_inv <- pick_product(raw$pi_ina, "investment", "Investment goods index")
-p_crop <- pick_product(raw$pi_outa, c("^crop (output|products)", "^crop"), "Crop output index")
+# Older tables call crop output "Total crop, including fruit and vegetables" (AM100000),
+# the scope of FSDN SE135.
+p_crop <- pick_product(raw$pi_outa, c("^crop (output|products)", "^total crop, including fruit"),
+                       "Crop output index")
 
 fert_q <- one_series(raw$pi_inq, p_fert)
 n_q <- one_series(raw$pi_inq, p_n)

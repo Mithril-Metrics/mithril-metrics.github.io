@@ -363,10 +363,25 @@ add("burden_median_ffi", wmedian(ffi$burden_ffi, ffi$farms), "%", 1,
     "Sensitivity: farm-weighted median, % of mean 2022-2024 family farm income", fsdn_idx)
 add("burden_aggregate_ffi", 100 * sum(ffi$cost_rise * ffi$farms) / sum(ffi$ffi_mean * ffi$farms), "%", 1,
     "Sensitivity: aggregate, % of mean 2022-2024 family farm income", fsdn_idx)
+q2_change <- function(q, dp) {
+  q2 <- q$index[q$geo == an$eu_geo & q$time == 2026.25]
+  base <- dp$base[dp$geo == an$eu_geo]
+  100 * (q2 / base - 1)
+}
+add("dp_eu_q2", q2_change(an$fert_q, an$dp_fert), "%", 1,
+    "EU fertiliser index, Q2 2026 vs 2024 mean", src_idx)
+add("dp_eu_n_q2", q2_change(an$n_q, an$dp_n), "%", 1,
+    "EU nitrogen fertiliser index, Q2 2026 vs 2024 mean", src_idx)
+covered <- unique(allc$geo)
+dr <- an$dropped
+add("share_dropped_covered", 100 * sum(dr$farms_dropped[dr$geo %in% covered]) / sum(dr$farms_total[dr$geo %in% covered]),
+    "%", 1, "Farms in dropped groups, within the member states covered")
+add("ro_share_of_dropped", 100 * sum(dr$farms_dropped[dr$geo == "RO"]) / sum(dr$farms_dropped), "%", 0,
+    "Romania's share of all field-crop farms in dropped groups")
 add("burden_ms_min", min(ms_tab$burden, na.rm = TRUE), "%", 1, "Lowest member-state cost rise, % of FNVA", fsdn_idx)
 add("burden_ms_max", max(ms_tab$burden, na.rm = TRUE), "%", 1, "Highest member-state cost rise, % of FNVA", fsdn_idx)
 add("cost_rise_ha", sum(allc$cost_rise * allc$farms) / sum(allc$land_exp * allc$farms), "EUR/ha", 0,
-    "Farm-weighted first-round 2026 fertiliser cost rise per ha", fsdn_idx)
+    "First-round 2026 fertiliser cost rise per ha (total cost rise / total ha, farms represented)", fsdn_idx)
 arc <- filter(allc, arable_cell)
 add("linked_ha", sum(arc$linked_ha * arc$land_exp * arc$farms) / sum(arc$land_exp * arc$farms),
     "EUR/ha", 0, "Upper bound of the cost rise linked to the N gap, per ha", fsdn_idx)

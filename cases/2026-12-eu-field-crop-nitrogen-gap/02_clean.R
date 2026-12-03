@@ -273,7 +273,7 @@ cat("Cells:", nrow(cells), "| countries:", n_distinct(cells$geo), "| NA share:",
     round(mean(is.na(select(cells, n_kg, land, labour, crop_real, other))), 3), "\n")
 cat("Units: n_kg kg N per farm; land ha; labour AWU; crop_real and other EUR at 2020 prices per farm\n")
 
-saveRDS(list(cells = cells, dp_fert = dp_fert, dp_n = dp_n, fert_q = fert_q, eu_geo = eu_geo,
+saveRDS(list(cells = cells, dp_fert = dp_fert, dp_n = dp_n, fert_q = fert_q, n_q = n_q, eu_geo = eu_geo,
              excluded = excluded, dropped = dropped,
              products = c(fert = p_fert, n = p_n, in1 = p_in1, inv = p_inv, crop = p_crop),
              eu_filled = list(defl = attr(defl, "eu_filled"), dp = attr(dp_fert, "eu_filled"))),

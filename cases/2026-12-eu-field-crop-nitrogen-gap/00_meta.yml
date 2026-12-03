@@ -173,6 +173,45 @@ deviations:
       aggregate burden, unweighted and ex-Poland medians, and sensitivities (nitrogen index, 2024
       FNVA, family farm income); Poland/Bulgaria price check printed; figure titles revised.
     reason: "Both red-team reviewers; reporting and sensitivity only, headline specification unchanged."
+  - date: "2026-12-03"
+    change: >
+      Re-review (P7, second round): Fig 2 plots the efficiency score as a labelled diagnostic, not the
+      gap; Fig 1 title says "first half of 2026"; key numbers added for the Q2 2026 index change and
+      for coverage (dropped share within covered countries, Romania's share of dropped farms).
+    reason: "Both re-reviewers (PUBLISH WITH CAVEATS); reporting only."
+
+# Caveats agreed at P7 (2026-12-03); numbers in [] are filled from key_numbers.csv at WRITE.
+caveats_post:
+  - >
+    First-round cost change at 2024 quantities, using fertiliser prices in the first half of 2026
+    against 2024 ([dp_eu], all fertilisers). It overstates the cost where farms cut use and
+    understates it if prices keep rising: in Q2 2026 alone the EU index was [dp_eu_q2] above 2024
+    (nitrogen [dp_eu_n_q2]). If all fertiliser spending followed nitrogen prices ([dp_eu_n]), the
+    aggregate would be [burden_aggregate_n].
+  - >
+    The median farm group is lower ([burden_median]), partly because about one in three farms is in
+    Poland, where fertiliser prices have been flat since mid-2024, and partly because many small farm
+    groups in Italy, Greece and Portugal face low burdens; without Poland the median is
+    [burden_median_excl_pl].
+  - >
+    Relative to average 2022-2024 farm net value added, chosen after a first run because 2024 values
+    were near zero in some regions. Against 2024 alone (groups with positive 2024 values) the
+    aggregate is [burden_aggregate_fnva24]; against family farm income, [burden_aggregate_ffi].
+  - >
+    Averages for commercial field-crop farms by region (FSDN), [n_countries_all] member states.
+    Romania (no nitrogen data in the public tables) and Malta are not covered; Romania accounts for
+    [ro_share_of_dropped] of field-crop farms in dropped groups, and within covered countries
+    [share_dropped_covered] are dropped. Not an allocation key for relief.
+  - >
+    The nitrogen frontier was estimated twice, the second time on arable groups with pass/fail tests
+    fixed in advance; it failed them, so we report no nitrogen gap.
+caveats_technical_note:
+  - "Climate groups never applied: 29 arable cells, under the 30-cell minimum, so the merge rule pooled them."
+  - "Manure N and the no-causal-claim limitation apply to the diagnostic only."
+  - "No size-class split within regions."
+  - "Index apri_pi_inq (2020 = 100, version 10.09.2026); Eurostat news cites apri_pi20_inq, which did not resolve on 2026-12-02."
+  - "National-currency price indices applied to EUR values; exchange-rate effects not included."
+  - "DG AGRI nitrogen market price comparison (+71% vs 2024, April 2026): cite the exact DG AGRI page, or drop."
 
 links:
   blog: "https://mithril-metrics.github.io/cases/2026-12-eu-field-crop-nitrogen-gap/report.html"

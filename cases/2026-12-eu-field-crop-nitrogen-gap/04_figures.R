@@ -33,7 +33,7 @@ p1 <- ggplot(ms, aes(y = name)) +
   geom_point(aes(x = burden), size = 3, colour = ac_palette(1)) +
   geom_vline(xintercept = kn_value("burden_aggregate"), linetype = "dashed", colour = "grey40") +
   labs(
-    title = wrap(paste0("2026 fertiliser prices add about ", k("burden_aggregate", unit = TRUE),
+    title = wrap(paste0("Fertiliser prices in the first half of 2026 add about ", k("burden_aggregate", unit = TRUE),
                         " of farm net value added across EU field-crop farms, from ",
                         k("burden_ms_min", unit = TRUE), " to ", k("burden_ms_max", unit = TRUE),
                         " by member state"), 60),
@@ -75,22 +75,23 @@ if (all(res$gate)) {
     theme_ac(base_size = 12)
   save_fig(p2, "fig2_gap_exposure")
 } else {
-  p2 <- ggplot(cells, aes(x = n_ha, y = 100 * gap)) +
+  # Efficiency score, not a gap: the gap is not reported under fallback B.
+  p2 <- ggplot(cells, aes(x = n_ha, y = 1 - gap)) +
     geom_point(aes(size = farms), colour = ac_palette(1), alpha = 0.75) +
     scale_size_area(name = "Farms represented", max_size = 7, labels = scales::label_comma()) +
     labs(
-      title = wrap(paste0("With ", k("n_cells"), " arable-crop farm groups, ", k("share_on_frontier", unit = TRUE),
-                          " sit on the frontier and dropping one moves the EU gap by up to ",
-                          k("gate_loo_pp", unit = TRUE), ": too few for a reliable nitrogen benchmark"), 60),
-      subtitle = wrap(paste0("Rank correlation of efficiency with N per ha: ", k("gate_theta_n_ha"),
-                             " (", k("n_cells"), " groups). A benchmark that tracks nitrogen use ",
-                             "should show a clearly negative value."), 85),
+      title = "The nitrogen benchmark failed its pre-set checks",
+      subtitle = wrap(paste0("Efficiency does not fall with N per hectare (rank correlation ", k("gate_theta_n_ha"),
+                             "), and dropping one of ", k("n_cells"), " groups moves the result by up to ",
+                             k("gate_loo_pp", unit = TRUE), ". Scores (1 = on the frontier) illustrate the failed ",
+                             "check; they are not estimates of excess nitrogen."), 85),
       x = "Mineral N per hectare (kg, 2022-2024 mean)",
-      y = "N use above best comparable groups, % of N",
+      y = "Efficiency score (diagnostic)",
       caption = wrap(source_caption(src[1], accessed = accessed,
                                     note = paste(front_note, sample_note)), 130)
     ) +
-    theme_ac(base_size = 12)
+    theme_ac(base_size = 12) +
+    theme(legend.title = element_text(size = 10))
   save_fig(p2, "fig2_benchmark_check")
 }
 message("Figures written to output/.")

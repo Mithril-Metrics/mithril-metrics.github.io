@@ -7,10 +7,10 @@
 title: "How much can coffee revenue per hectare swing in three years, and how much of that comes from price changes?"
 description: "Since 2000, real coffee revenue per hectare fell by more than 30% within three years at least once in 8 of 11 producing countries; in 8 of the 9 countries with reported yields, prices rather than harvests accounted for most of the variance of these swings."
 author: "Juan Pablo Henao"
-date: "2026-12-02"
+date: "2026-12-03"
 categories: ["Region: Global", "Region: Latin America", "Method: Descriptive", "Theme: IFAD"]
 image: output/fig1_hero.png           # listing thumbnail + open-graph image
-draft: true                           # set to false to publish
+draft: false                           # set to false to publish
 title-block-banner: true
 params:
   linkedin_max_chars: 1300

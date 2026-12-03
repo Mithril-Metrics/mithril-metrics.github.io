@@ -11,8 +11,9 @@ question: >
   over three-year periods between 2000 and 2024, and how much of the variance of these changes
   came from the world dollar price, the exchange rate net of inflation, and yields?
 bottom_line: null                 # written at the WRITE stage from key_numbers.csv
-status: draft                     # plan | code | results | red-teamed | draft | published
+status: published                     # plan | code | results | red-teamed | draft | published
 publish_at: "2026-12-03T11:35+01:00"   # both authors approved 3 Dec; next scheduled check publishes it
+published_at: "2026-12-03T10:40Z"
 
 hook:
   debate: >

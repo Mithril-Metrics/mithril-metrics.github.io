@@ -1,6 +1,6 @@
 # 04_figures.R: two figures; titles take their numbers from key_numbers.csv.
 # Case: 2026-12-eu-field-crop-nitrogen-gap
-# Output: output/fig1_hero.png/.svg (cost burden by member state), output/fig2_gap_exposure.png/.svg
+# Output: output/fig1_hero.png/.svg (cost burden by member state), output/fig2_gap_exposure.png/.svg if the tests pass, else output/fig2_benchmark_check.png/.svg
 
 stopifnot("Run this script from the issue folder (AgEcon/Issue 9)" = file.exists("00_meta.yml"))
 options(acutils.data_dir = "data_raw")
@@ -18,7 +18,10 @@ kn_value <- function(key) {
 res <- readRDS("output/cache/results.rds")
 raw <- readRDS("output/cache/raw.rds")
 accessed <- max(as.Date(access_log()$accessed))
-src <- c("FSDN standard results (field crops, 2022-2024)", paste("Eurostat", raw$ids[["inq"]]))
+plan <- yaml::read_yaml("00_meta.yml", fileEncoding = "UTF-8")$plan
+fsdn_date <- as.Date(regmatches(plan$fsdn_file, regexpr("[0-9]{4}-[0-9]{2}-[0-9]{2}", plan$fsdn_file)))
+fsdn_src <- "FSDN standard results (field crops, 2022-2024)"
+src <- c(paste0("FSDN standard results (field crops, 2022-2024, exported ", fsdn_date, ")"), paste("Eurostat", raw$ids[["inq"]]))
 country <- function(geo) countrycode::countrycode(geo, "eurostat", "country.name", warn = FALSE)
 wrap <- function(x, width) paste(unlist(lapply(strsplit(x, "\n")[[1]], strwrap, width)), collapse = "\n")
 
@@ -87,7 +90,7 @@ if (all(res$gate)) {
                              "check; they are not estimates of excess nitrogen."), 85),
       x = "Mineral N per hectare (kg, 2022-2024 mean)",
       y = "Efficiency score (diagnostic)",
-      caption = wrap(source_caption(src[1], accessed = accessed,
+      caption = wrap(source_caption(fsdn_src, accessed = fsdn_date,
                                     note = paste(front_note, sample_note)), 130)
     ) +
     theme_ac(base_size = 12) +

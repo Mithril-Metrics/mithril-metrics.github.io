@@ -98,7 +98,7 @@ key_figures <- list(
   c(value = paste0(k("n_with_fall30_strict"), " of ", k("n_countries")),
     label = "countries with a three-year fall in revenue per hectare of more than 30% since 2000"),
   c(value = k("med_p10_pct", unit = TRUE),
-    label = "the fall reached in one three-year period in ten, median country"),
+    label = "a fall of this size or worse in about one three-year period in ten, median country"),
   c(value = k("med_rr", unit = TRUE),
     label = "of the variance of three-year changes removed by a constant local price, median country")
 )
@@ -136,11 +136,10 @@ sec1 <- paste0(
   wf("civ"), "; in Asia, Indonesia ", wf("idn"), " and Viet Nam ", wf("vnm"), ". ",
   "In ", k("n_worst_2000_03"), " countries the worst stretch ended in 2003, at the end of the ",
   "1999-2002 price crisis, and in ", k("n_worst_2011_14"), " it was 2011-14, when prices fell and ",
-  "leaf rust hit Central America. Most stretches are milder: as a one-line summary across ",
-  "countries, revenue fell by ", k("med_p10_pct", abs = TRUE, unit = TRUE), " or more in one stretch ",
-  "in ten in the median country (95% interval ", k("med_p10_lo", unit = TRUE), " to ",
-  k("med_p10_hi", unit = TRUE), "), about ", k("med_p10_usd", abs = TRUE), " US dollars per hectare ",
-  "at 2024 prices."
+  "leaf rust hit Central America. Most stretches are milder. In the median country, a fall of ",
+  k("med_p10_pct", abs = TRUE, unit = TRUE), " or worse happened in about one three-year period in ten ",
+  "(95% interval ", k("med_p10_lo", unit = TRUE), " to ", k("med_p10_hi", unit = TRUE), "), a loss of about ",
+  k("med_p10_usd", abs = TRUE), " US dollars per hectare at 2024 prices."
 )
 
 sec2 <- paste0(
@@ -194,8 +193,8 @@ caveats <- c(
   "Swings, not levels: the shares describe how revenue per hectare moves, not how high it is; higher yields or lower costs can raise income even where prices account for most of the swings.",
   paste0("Data quality: ", k("n_flagged_years"), " country-years failed a check against world prices; ",
          "Colombia's 2020 price and El Salvador's identical 2020-22 prices pass it but look doubtful; ",
-         "yields for Côte d'Ivoire and Honduras are often FAO estimates. Without the check, the one-in-ten ",
-         "fall is ", k("unscreened_p10_pct", unit = TRUE), "."),
+         "yields for Côte d'Ivoire and Honduras are often FAO estimates. Without the check, the fall seen in about one ",
+         "three-year period in ten is ", k("unscreened_p10_pct", unit = TRUE), "."),
   "Few observations: 6 to 22 three-year stretches per country, so country intervals are wide and we draw conclusions only from the overall picture.",
   "Most of the worst falls come from two episodes, 2000-03 and 2011-14, so the counts describe those episodes, not how often such falls recur."
 )

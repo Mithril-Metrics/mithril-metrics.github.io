@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "note": "Public list of our OPEN backlog questions (short neutral titles) and our published answers. Kept in step with project-docs/pending_questions by Claude at P0, P0b, P2 and P10.",
   "questions": [
     {
@@ -136,6 +136,41 @@
       "id": "Q041",
       "title": "When maize prices rise, which rural households in Malawi gain and which lose?",
       "region": "Sub-Saharan Africa"
+    },
+    {
+      "id": "Q021",
+      "title": "When eastern and southern African countries banned maize exports, did domestic maize prices fall, and for how long?",
+      "region": "Sub-Saharan Africa"
+    },
+    {
+      "id": "Q022",
+      "title": "Do governments cut staple import tariffs more readily when world prices spike than they raise them when prices fall?",
+      "region": "Global"
+    },
+    {
+      "id": "Q024",
+      "title": "How often do FAPDA, IFPRI and OECD record the same food export restriction, and with what date lags?",
+      "region": "Global"
+    },
+    {
+      "id": "Q025",
+      "title": "How much do staple export restrictions lower domestic prices relative to world prices, and for how long?",
+      "region": "Global"
+    },
+    {
+      "id": "Q026",
+      "title": "Do export restrictions make domestic staple prices more stable, or mainly cut the extreme jumps?",
+      "region": "Global"
+    },
+    {
+      "id": "Q027",
+      "title": "Do export restrictions spread from one exporter to others?",
+      "region": "Global"
+    },
+    {
+      "id": "Q028",
+      "title": "Do cuts to staple import tariffs reach consumer prices, and how fully?",
+      "region": "Global"
     }
   ],
   "closed": [

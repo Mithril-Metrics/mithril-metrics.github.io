@@ -182,9 +182,13 @@ sec3 <- paste0(
 )
 
 findings <- c(
-  paste0("The extra cost equals ", k("burden_aggregate", unit = TRUE), " of farm net value added across EU field-crop farms"),
-  paste0("From ", k("burden_ms_min", unit = TRUE), " (Poland) to ", k("burden_ms_max", unit = TRUE), " (Lithuania) by member state"),
-  "Highest where fertiliser bills are large relative to value added"
+  paste0("About ", k("cost_rise_ha"), " euros per hectare, or ", k("burden_aggregate", unit = TRUE),
+         " of farm net value added; the farm-weighted median group faces ", k("burden_median", unit = TRUE)),
+  paste0("From ", k("burden_ms_min", unit = TRUE), " in Poland (prices below 2024) to ",
+         k("burden_ms_max", unit = TRUE), " in Lithuania"),
+  paste0("The burden tracks the fertiliser bill relative to value added (rank correlation ",
+         k("rho_burden_bill_ms"), " across member states) more than the price rise (", k("rho_burden_dp_ms"), ")"),
+  "A nitrogen benchmark failed its pre-set checks, so we report no estimate of nitrogen use above best practice"
 )
 
 implications <- c(
@@ -222,15 +226,73 @@ caveats <- c(
 )
 
 # P9: technical note and LinkedIn
-method_detail <- "PLACEHOLDER (P9)."
-results_note <- c("PLACEHOLDER (P9).")
-robustness <- c("PLACEHOLDER (P9).")
-references <- c("PLACEHOLDER (P9).")
+fi_latest <- sum(cells$geo == "FI" & cells$exp_year < 2024)
+fnva24_max <- cells[which.max(cells$burden_fnva24), ]
+method_detail <- paste0(
+  "**We compute the first-round cost of fertiliser prices in the first half of 2026 for regional groups of ",
+  "field-crop farms and relate it to their value added.** *Data.* FSDN standard results by FADN region, ",
+  "type of farming field crops, 2022-2024: fertiliser costs (SE295), farm net value added (SE415), family ",
+  "farm income (SE420), utilised area (SE025) and farms represented (SYS02); Eurostat quarterly index of ",
+  "prices paid for fertilisers and soil improvers (apri_pi_inq, AM203000, nominal, 2020 = 100), with ",
+  "nitrogenous fertilisers (AM203110) as a sensitivity. *Measure.* For group g in country c, cost rise = ",
+  "F~g,2024~ × Δp~c~, where Δp~c~ is the mean index of 2026 Q1-Q2 over its 2024 mean, minus one; ",
+  "the burden is the cost rise over mean 2022-2024 farm net value added. Quantities are those of 2024 ",
+  "(2023 for ", fi_latest, " Finnish groups without 2024 data). The EU figure sums cost rises and value added ",
+  "over farms represented; medians are farm-weighted unless stated. ", k("n_cells_all"), " groups in ",
+  k("n_countries_all", unit = TRUE), " have all variables. *Nitrogen benchmark.* Input-oriented sub-vector ",
+  "DEA on mineral nitrogen, variable returns to scale; inputs nitrogen, land, labour and other costs, output ",
+  "deflated crop output; ", k("n_cells"), " groups where cereals, oilseeds, protein crops and sugar beet are ",
+  "at least 70% of crop output. Three pass/fail tests were set in 00_meta.yml before this run; if any failed, ",
+  "the cost burden is the only result. *Identification.* Descriptive; no causal claim."
+)
+results_note <- c(
+  paste0("**The extra cost is ", k("burden_aggregate", unit = TRUE), " of farm net value added across EU ",
+         "field-crop farms**, about ", k("cost_rise_ha"), " euros per hectare, for about ", farms_m,
+         " million farms represented; the EU index rose ", k("dp_eu", unit = TRUE), " between 2024 and the first half of 2026."),
+  paste0("**The typical group faces less.** Farm-weighted median ", k("burden_median", unit = TRUE),
+         ", unweighted ", k("burden_median_unweighted", unit = TRUE), ", ", k("burden_median_excl_pl", unit = TRUE),
+         " without Poland, which has ", k("pl_farm_share", unit = TRUE), " of farms and a price change of ",
+         pct_s(msv("PL", "price_change_pct")), "."),
+  paste0("**By member state the burden ranges from ", k("burden_ms_min", unit = TRUE), " (Poland) to ",
+         k("burden_ms_max", unit = TRUE), " (Lithuania)**; French regions range from ", pct(min(fr$burden)),
+         " to ", pct(max(fr$burden)), "."),
+  paste0("**The burden ranks with the fertiliser bill relative to value added more than with the price rise:** ",
+         "rank correlations ", k("rho_burden_bill_ms"), " and ", k("rho_burden_dp_ms"), " across the ",
+         k("n_ms_price_rose"), " member states where prices rose; ", k("rho_burden_bill_cells"), " and ",
+         k("rho_burden_dp_cells"), " across groups."),
+  paste0("**The nitrogen benchmark failed two of its three tests.** Efficiency against nitrogen per hectare: ",
+         k("gate_theta_n_ha"), " (required ", gates$theta_vs_n_ha_max, " or lower); against land: ",
+         k("gate_theta_land"), " (required below ", gates$theta_vs_land_abs_max, " in absolute value); largest ",
+         "change when one group is dropped: ", k("gate_loo_pp", unit = TRUE), " (required below ",
+         gates$loo_eu_gap_max_pp, " pp). ", k("share_on_frontier", unit = TRUE), " of the groups are on the frontier.")
+)
+robustness <- c(
+  paste0("**With the nitrogen index instead of all fertilisers, the aggregate is ", k("burden_aggregate_n", unit = TRUE),
+         "** (median ", k("burden_median_n", unit = TRUE), "; index ", k("dp_eu_n", unit = TRUE, sign = TRUE), ")."),
+  paste0("**Against 2024 value added only, the aggregate is ", k("burden_aggregate_fnva24", unit = TRUE),
+         "** (median ", k("burden_median_fnva24", unit = TRUE), "); one group with 2024 value added close to zero, ",
+         sub("^\\([0-9]+\\) ", "", fnva24_max$region), ", reaches ", pct(fnva24_max$burden_fnva24), "."),
+  paste0("**Against family farm income, the aggregate is ", k("burden_aggregate_ffi", unit = TRUE),
+         "** (median ", k("burden_median_ffi", unit = TRUE), ")."),
+  paste0("**Our price series match Eurostat's release:** the EU index for Q4 2025 is ",
+         k("yoy_q4_2025_eu", unit = TRUE, sign = TRUE), " on Q4 2024, as published on 19 May 2026."),
+  paste0("**Sample nitrogen reconciles with national totals:** field-crop groups use ", k("t_ratio", unit = TRUE),
+         " of the mineral nitrogen Eurostat reports for the same countries.")
+)
+references <- c(
+  paste0("European Commission (2026). Fertiliser Action Plan: Partnership for ensuring the availability, affordability ",
+         "and strategic autonomy in home-grown EU fertilisers. COM(2026) 310 final, 19 May 2026. [consilium.europa.eu](", plan_url, ")"),
+  paste0("European Commission, DG AGRI (2026). Ensuring availability and affordability of fertilisers. [agriculture.ec.europa.eu](", dg_agri_url, ")"),
+  paste0("Eurostat (2026). Fertilisers price went up 8.0% in Q4 2025. Eurostat news, 19 May 2026. [ec.europa.eu](", estat_news_url, ")"),
+  "Färe, R., Grosskopf, S. and Lovell, C.A.K. (1994). *Production Frontiers*. Cambridge University Press.",
+  "Reinhard, S., Lovell, C.A.K. and Thijssen, G. (1999). Econometric estimation of technical and environmental efficiency: an application to Dutch dairy farms. *American Journal of Agricultural Economics* 81(1), 44-60."
+)
 
 author_slug <- gsub("[^a-z]+", "-", tolower(iconv(rmarkdown::metadata$author %||% "", to = "ASCII//TRANSLIT")))
 
-method_tag <- "Method: PLACEHOLDER (P9)"
-hashtags   <- "#AgriculturalEconomics #FoodPolicy #[Topic] #[Region]"
+method_tag <- paste0("Method: 2026 fertiliser prices at 2024 quantities, ", k("n_cells_all"),
+                     " regional farm groups, ", k("n_countries_all", unit = TRUE), "; FSDN, Eurostat")
+hashtags   <- "#AgriculturalEconomics #Fertilisers #CAP"
 ```
 
 ::: {.content-visible when-format="html"}
@@ -395,7 +457,7 @@ bullets(bold_first(implications))
 
 ```{r}
 #| results: asis
-bullets(bold_first(caveats))
+bullets(bold_first(c(caveats, unlist(meta$caveats_note))))
 ```
 
 **References**
@@ -434,12 +496,15 @@ bullets(c(src_brief, paste0("Code: [GitHub, Mithril-Metrics](", code_url, ")")))
 #| label: linkedin
 #| include: false
 # Section B: LinkedIn post, built from the same strings and key numbers.
-hook <- "Placeholder hook (P9)."
+hook <- paste0("At fertiliser prices of the first half of 2026, EU field-crop farms would pay an extra ",
+               k("burden_aggregate", unit = TRUE), " of their farm net value added for the fertiliser they bought in 2024.")
 li <- paste0(
   hook, "\n\n",
-  why_now, "\n\n",
+  "The EU's Fertiliser Action Plan (May 2026) will assess how CBAM and ETS costs reach farm prices, and ",
+  "EUR 540 million of relief was approved in July. We set the 2026 price rise against what farms earn.\n\n",
   "What we found:\n", paste0("→ ", findings, collapse = "\n"), "\n\n",
-  "What it means: ", implications[1], "\n\n",
+  "What it means: if relief is meant to follow the burden, the size of the fertiliser bill relative to income ",
+  "is the better guide; the trade-off is that it directs more support to the most fertiliser-intensive farms.\n\n",
   method_tag, "\n",
   "Full analysis and code: link in the first comment\n\n",
   hashtags

@@ -219,6 +219,14 @@ caveats_technical_note:
   - "DG AGRI: nitrogen fertiliser prices in April 2026 71% above the 2024 average (checked on the DG AGRI fertiliser page, 2026-12-03); cited in the post."
   - "Post caveat 2 (median and Poland) is in the results text of the post; caveat 5 (frontier estimated twice) is in its own results section."
 
+# Technical-note caveats after the post's caveats (P9, 2026-12-03), ranked.
+caveats_note:
+  - "National price indices: regional differences in what farms pay are not captured, and national-currency indices are applied to euro values, so exchange-rate effects after 2024 are left out."
+  - "Group averages hide differences by farm size within a region; the public tables used here are not split by size class."
+  - "Older Eurostat table id. We use apri_pi_inq (2020 = 100, version 10.09.2026) because the 2020-based id cited in Eurostat's news release did not resolve on 2026-12-02; the Q4 2025 change is the same."
+  - "The nitrogen benchmark uses mineral nitrogen only (no manure), on 29 arable groups, below the 30-group minimum for separate climate groups, so a single EU frontier was used; these limits apply to the diagnostic only."
+  - "DG AGRI's 71% refers to nitrogen fertiliser prices in April 2026 against the 2024 average; the post compares it with Eurostat's index of prices paid by farmers and does not test why the two differ."
+
 links:
   blog: "https://mithril-metrics.github.io/cases/2026-12-eu-field-crop-nitrogen-gap/report.html"
   linkedin: null

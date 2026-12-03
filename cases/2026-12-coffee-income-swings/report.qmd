@@ -86,8 +86,7 @@ wb_blog_url <- meta$hook$other_sources[[2]]$url
 
 bottom_line <- paste0(
   "**Since 2000, real coffee revenue per hectare fell by more than 30% within three years at ",
-  "least once in ", k("n_with_fall30_strict"), " of ", k("n_countries"), " producing countries** (",
-  k("n_with_fall30"), " if a doubtful Colombian price is taken at face value), mostly in the ",
+  "least once in ", k("n_with_fall30_strict"), " of ", k("n_countries"), " producing countries**, mostly in the ",
   "2000-03 price crisis and in 2011-14. In ", k("n_rr_majority"), " of the ", k("n_split"),
   " countries with reported yields, prices rather than harvests accounted for most of the variance ",
   "of these swings: holding the real local price constant would have removed about ",
@@ -122,7 +121,8 @@ method_plain <- paste0(
   "record the change: ", k("n_windows"), " periods in ", k("n_countries"), " countries. ",
   "**Step 3:** split each change into the farmgate price in dollars, the exchange rate after ",
   "inflation, and the yield. **Step 4:** ask what share of a country's swings would disappear if its ",
-  "price stayed constant. Data: FAOSTAT farmgate prices and yields, World Bank inflation and exchange ",
+  "price stayed constant. Where we give one number for all countries, it is the median: the middle ",
+  "value when countries are ranked, so half are above and half below. Data: FAOSTAT farmgate prices and yields, World Bank inflation and exchange ",
   "rates; ", k("n_flagged_years"), " country-years with prices far out of line with world prices are ",
   "not used as a start or end."
 )

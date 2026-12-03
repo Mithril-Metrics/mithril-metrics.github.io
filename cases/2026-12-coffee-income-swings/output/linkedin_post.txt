@@ -1,13 +1,13 @@
 In 8 of 11 coffee-producing countries, revenue per hectare fell by more than 30% within three years at least once since 2000.
 
-Coffee prices are falling again after the 2024-25 boom, and minimum prices and multi-year contracts are back in discussion. We looked at how much coffee revenue per hectare moved over three-year periods, country by country, and how much of that was price.
+Coffee prices are falling again after the 2024-25 boom, and minimum prices and multi-year contracts are back in discussion. We looked at how much coffee revenue per hectare moved over three-year periods, country by country, and how much of that came from price changes.
 
 What we found:
 → Most of the worst falls came in two episodes: the 2000-03 price crisis and 2011-14
 → In 8 of 9 countries, prices accounted for most of the variance of the swings: a constant local price would have removed about 80% of it in the median country (Colombia is the exception)
 → A price fixed in dollars removes less (73%), because exchange rates move too
 
-What it means: a constant price would remove most national swings, but also the gains, and its cost falls on whoever guarantees it.
+What it means: price is where most national swings come from. Price floors keep the gains of good years but remove less than a constant price; how much less depends on how often the market falls below them.
 
 Method: three-year changes in real revenue per hectare split into price, exchange rate and yield, 11 countries, 2000-2024; FAOSTAT, World Bank
 Full analysis and code: link in the first comment

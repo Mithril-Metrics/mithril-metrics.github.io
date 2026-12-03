@@ -5,7 +5,7 @@
 #   (3) technical note, 2-3 pages A4, brief.pdf (format: typst, section C): the place for more detail
 # Every number comes from output/key_numbers.csv through kn(); an unknown key stops the render.
 title: "How much can coffee revenue per hectare swing in three years, and how much of that comes from price changes?"
-description: "Since 2000, real coffee revenue per hectare fell by more than 30% within three years at least once in 8 of 11 producing countries; in 8 of the 9 countries with reported yields, prices rather than harvests accounted for most of the variance in these swings."
+description: "Since 2000, real coffee revenue per hectare fell by more than 30% within three years at least once in 8 of 11 producing countries; in 8 of the 9 countries with reported yields, prices rather than harvests accounted for most of the variance of these swings."
 author: "Juan Pablo Henao"
 date: "2026-12-02"
 categories: ["Region: Global", "Region: Latin America", "Method: Descriptive", "Theme: IFAD"]
@@ -175,9 +175,13 @@ findings <- c(
 
 implications <- c(
   paste0("If the aim of a multi-year contract or reference price is to steady farm revenue, the price ",
-         "is where most of the national swings come from. The trade-off: a constant price also removes ",
-         "gains in good years, and its cost falls on whoever guarantees it. A floor, which removes only ",
-         "falls, costs less and removes less; we do not measure floors here."),
+         "is where most of the national swings come from. Our ", k("med_rr", unit = TRUE), " is a benchmark ",
+         "for a price that never moves in real terms. In practice such schemes set a floor: the farmer gets ",
+         "the market price, or the floor when the market is lower. A floor keeps the gains of good years and ",
+         "costs the buyer only in years when the market is below it. The trade-off is that it removes less of ",
+         "the swings than a constant price, and how much less depends on how often and how far the market ",
+         "falls below the floor. We do not measure this here, because it requires converting each floor into ",
+         "a farmgate price in local currency, country by country."),
   paste0("If a price is set in dollars, exchange rates stay with the farmer. Where the local currency ",
          "tends to weaken when coffee prices fall, as in Brazil, a dollar price removes less ",
          "risk than a local-currency price; the trade-off is that the buyer then carries currency risk."),
@@ -467,10 +471,11 @@ li <- paste0(
   hook, "\n\n",
   "Coffee prices are falling again after the 2024-25 boom, and minimum prices and multi-year ",
   "contracts are back in discussion. We looked at how much coffee revenue per hectare moved over ",
-  "three-year periods, country by country, and how much of that was price.\n\n",
+  "three-year periods, country by country, and how much of that came from price changes.\n\n",
   "What we found:\n", paste0("→ ", findings, collapse = "\n"), "\n\n",
-  "What it means: a constant price would remove most national swings, but also the gains, and its ",
-  "cost falls on whoever guarantees it.\n\n",
+  "What it means: price is where most national swings come from. Price floors keep the gains of ",
+  "good years but remove less than a constant price; how much less depends on how often the market ",
+  "falls below them.\n\n",
   method_tag, "\n",
   "Full analysis and code: link in the first comment\n\n",
   hashtags

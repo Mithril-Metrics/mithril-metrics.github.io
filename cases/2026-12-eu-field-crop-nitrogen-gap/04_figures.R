@@ -41,27 +41,54 @@ p1 <- ggplot(ms, aes(y = name)) +
   theme_ac(base_size = 12, grid = "x")
 save_fig(p1, "fig1_hero", height_px = 1200)
 
-# ---- Figure 2: N gap against fertiliser cost intensity ----
+# ---- Figure 2 ----
+# gate_pass = 1: N gap against fertiliser cost intensity (planned result).
+# gate_pass = 0: fallback B fixed on 2026-12-03, the benchmark shown as a diagnostic.
 cells <- res$cells
 front_note <- if (res$pooled) "One EU frontier for all groups." else "Frontier of groups in the same EEA biogeographical zone."
-p2 <- ggplot(cells, aes(x = intensity, y = 100 * gap)) +
-  geom_vline(xintercept = median(cells$intensity), linetype = "dashed", colour = "grey60") +
-  geom_hline(yintercept = 100 * median(cells$gap), linetype = "dashed", colour = "grey60") +
-  geom_point(aes(size = farms, colour = frontier), alpha = 0.75) +
-  scale_colour_ac(name = "Climate group", guide = if (res$pooled) "none" else "legend",
-                  labels = c(ATL = "Atlantic and Boreal", CON = "Continental", MED = "Mediterranean",
-                             EU = "EU")) +
-  scale_size_area(name = "Farms represented", max_size = 7, labels = scales::label_comma()) +
-  labs(
-    title = wrap(paste0(k("n_quadrant"), " of ", k("n_cells"), " arable-crop farm groups combine ",
-                        "above-median nitrogen gaps with above-median fertiliser cost intensity"), 60),
-    subtitle = paste0("Rank correlation net of N per hectare: ", k("rho_partial"),
-                      " (95% interval ", k("rho_partial_lo"), " to ", k("rho_partial_hi"), ")"),
-    x = "Fertiliser cost, % of crop output (latest year)",
-    y = "N use above best comparable groups, % of N",
-    caption = wrap(source_caption(src, accessed = accessed,
-                                  note = paste(front_note, "Groups where cereals, oilseeds, protein crops and sugar beet are at least 70% of crop output. Group averages, not farms.")), 130)
-  ) +
-  theme_ac(base_size = 12)
-save_fig(p2, "fig2_gap_exposure")
+sample_note <- "Groups where cereals, oilseeds, protein crops and sugar beet are at least 70% of crop output. Group averages, not farms."
+if (all(res$gate)) {
+  p2 <- ggplot(cells, aes(x = intensity, y = 100 * gap)) +
+    geom_vline(xintercept = median(cells$intensity), linetype = "dashed", colour = "grey60") +
+    geom_hline(yintercept = 100 * median(cells$gap), linetype = "dashed", colour = "grey60") +
+    geom_point(aes(size = farms, colour = frontier), alpha = 0.75) +
+    scale_colour_ac(name = "Climate group", guide = if (res$pooled) "none" else "legend",
+                    labels = c(ATL = "Atlantic and Boreal", CON = "Continental", MED = "Mediterranean",
+                               EU = "EU")) +
+    scale_size_area(name = "Farms represented", max_size = 7, labels = scales::label_comma()) +
+    labs(
+      title = wrap(paste0(k("n_quadrant"), " of ", k("n_cells"), " arable-crop farm groups combine ",
+                          "above-median nitrogen gaps with above-median fertiliser cost intensity"), 60),
+      subtitle = paste0("Rank correlation net of N per hectare: ", k("rho_partial"),
+                        " (95% interval ", k("rho_partial_lo"), " to ", k("rho_partial_hi"), ")"),
+      x = "Fertiliser cost, % of crop output (latest year)",
+      y = "N use above best comparable groups, % of N",
+      caption = wrap(source_caption(src, accessed = accessed,
+                                    note = paste(front_note, sample_note)), 130)
+    ) +
+    theme_ac(base_size = 12)
+  save_fig(p2, "fig2_gap_exposure")
+} else {
+  p2 <- ggplot(cells, aes(x = n_ha, y = 100 * gap)) +
+    geom_point(aes(size = farms), colour = ac_palette(1), alpha = 0.75) +
+    scale_size_area(name = "Farms represented", max_size = 7, labels = scales::label_comma()) +
+    labs(
+      title = wrap(if (!res$gate[["n_ha"]]) {
+        paste0("Among ", k("n_cells"), " arable-crop farm groups, the measured nitrogen gap ",
+               "does not rise with nitrogen use per hectare")
+      } else {
+        paste0("Among ", k("n_cells"), " arable-crop farm groups, the measured nitrogen gap ",
+               "rests on a few benchmark groups")
+      }, 60),
+      subtitle = wrap(paste0("Rank correlation of efficiency with N per ha: ", k("gate_theta_n_ha"),
+                             " (a working benchmark needs clearly negative). Dropping one frontier group ",
+                             "moves the EU gap by up to ", k("gate_loo_pp", unit = TRUE), "."), 85),
+      x = "Mineral N per hectare (kg, 2022-2024 mean)",
+      y = "N use above best comparable groups, % of N",
+      caption = wrap(source_caption(src, accessed = accessed,
+                                    note = paste(front_note, sample_note)), 130)
+    ) +
+    theme_ac(base_size = 12)
+  save_fig(p2, "fig2_benchmark_check")
+}
 message("Figures written to output/.")

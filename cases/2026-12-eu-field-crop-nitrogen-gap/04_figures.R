@@ -31,8 +31,8 @@ p1 <- ggplot(ms, aes(y = name)) +
   labs(
     title = wrap(paste0("2026 fertiliser prices add about ", k("burden_median", unit = TRUE),
                         " of farm net value added for the median EU field-crop group"), 60),
-    subtitle = wrap(paste0("First-round cost rise at 2024 quantities. Dot: member state; line: range ",
-                           "across its regions; dashed: EU median"), 85),
+    subtitle = wrap(paste0("First-round cost rise at 2024 quantities, as % of mean 2022-2024 farm net value added. ",
+                           "Dot: member state; line: range across its regions; dashed: EU median"), 85),
     x = "Fertiliser cost rise, % of farm net value added",
     y = "Member state",
     caption = wrap(source_caption(src, accessed = accessed,
@@ -53,14 +53,14 @@ p2 <- ggplot(cells, aes(x = intensity, y = 100 * gap)) +
                              EU = "EU")) +
   scale_size_area(name = "Farms represented", max_size = 7, labels = scales::label_comma()) +
   labs(
-    title = wrap(paste0(k("n_quadrant"), " of ", k("n_cells"), " field-crop farm groups combine ",
+    title = wrap(paste0(k("n_quadrant"), " of ", k("n_cells"), " arable-crop farm groups combine ",
                         "above-median nitrogen gaps with above-median fertiliser cost intensity"), 60),
     subtitle = paste0("Rank correlation net of N per hectare: ", k("rho_partial"),
                       " (95% interval ", k("rho_partial_lo"), " to ", k("rho_partial_hi"), ")"),
     x = "Fertiliser cost, % of crop output (latest year)",
     y = "N use above best comparable groups, % of N",
     caption = wrap(source_caption(src, accessed = accessed,
-                                  note = paste(front_note, "Group averages, not farms.")), 130)
+                                  note = paste(front_note, "Groups where cereals, oilseeds, protein crops and sugar beet are at least 70% of crop output. Group averages, not farms.")), 130)
   ) +
   theme_ac(base_size = 12)
 save_fig(p2, "fig2_gap_exposure")

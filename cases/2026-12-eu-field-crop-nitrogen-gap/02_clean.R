@@ -40,7 +40,8 @@ col_ms <- find_col("member state")
 col_reg <- find_col("^region")
 col_tf <- find_col("type.*farm|^tf")
 codes <- c(labour = "SE010", land = "SE025", crop = "SE135", ic = "SE275", fert = "SE295",
-           n_q = "SE296", dep = "SE360", fnva = "SE415", ffi = "SE420", farms = "SYS02")
+           n_q = "SE296", dep = "SE360", fnva = "SE415", ffi = "SE420", farms = "SYS02",
+           cereals = "SE140", protein = "SE145", sugar_beet = "SE150", oilseeds = "SE155")
 code_cols <- vapply(codes, function(cd) find_col(paste0("\\b", cd, "\\b")), character(1))
 
 num <- function(x) suppressWarnings(readr::parse_number(x, na = c("-", "", "NA", "..", ":")))
@@ -175,17 +176,31 @@ yr <- field |>
   mutate(n_kg = n_q * 100,                       # SE296 is in quintals (100 kg) per farm
          crop_real = crop / d_crop,
          other = dep / d_inv + (ic - fert) / d_in1,
-         dea_ok = if_all(c(n_kg, land, labour, crop_real, other), ~ !is.na(.x) & .x > 0))
+         dea_ok = if_all(c(n_kg, land, labour, crop_real, other), ~ !is.na(.x) & .x > 0),
+         arable = rowSums(cbind(cereals, protein, sugar_beet, oilseeds), na.rm = TRUE))
 cat("\nShare of field-crop region-years usable for the DEA:", round(mean(yr$dea_ok), 3), "\n")
 cat("Median N per ha (kg):", round(median(yr$n_kg / yr$land, na.rm = TRUE)), "\n")
 
+cat("Arable component values missing in usable region-years:",
+    sum(is.na(as.matrix(yr[yr$dea_ok, c("cereals", "protein", "sugar_beet", "oilseeds")]))), "\n")
+
+# Arable share: cereals, protein crops, sugar beet and oilseeds in nominal crop output, summed
+# over the usable years (a crop not reported counts as zero).
 cells <- yr |>
   filter(dea_ok) |>
   group_by(geo, region) |>
   summarise(n_years = n(),
+            arable_share = sum(arable) / sum(crop),
             across(c(n_kg, land, labour, crop_real, other, farms), ~ mean(.x, na.rm = TRUE)),
             .groups = "drop") |>
   filter(n_years >= plan$min_years)
+
+# Burden denominator: mean nominal FNVA over the years observed (one weak year does not set it).
+fnva_mean <- yr |>
+  filter(!is.na(fnva)) |>
+  group_by(geo, region) |>
+  summarise(fnva_mean = mean(fnva), fnva_years = n(), .groups = "drop")
+cells <- left_join(cells, fnva_mean, by = c("geo", "region"))
 
 # Exposure uses the latest year with fertiliser cost, land and crop output.
 latest <- yr |>
@@ -243,8 +258,8 @@ readr::write_csv(dropped, "output/tab_dropped.csv")
 cat("\nFarms represented in field-crop cells dropped (missing variables):",
     round(100 * sum(dropped$farms_dropped) / sum(dropped$farms_total), 1), "%\n")
 
-cat("\nCells by climate group:\n")
-print(count(cells, group))
+cat("\nCells by climate group (all field-crop cells, and arable-commodity cells):\n")
+print(count(cells, group, arable = arable_share >= plan$arable$min_share))
 cat("Cells:", nrow(cells), "| countries:", n_distinct(cells$geo), "| NA share:",
     round(mean(is.na(select(cells, n_kg, land, labour, crop_real, other))), 3), "\n")
 cat("Units: n_kg kg N per farm; land ha; labour AWU; crop_real and other EUR at 2020 prices per farm\n")

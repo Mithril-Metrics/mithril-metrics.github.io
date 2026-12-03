@@ -47,7 +47,7 @@ hours:
 sources:
   - name: "FSDN Public Database, standard results by FADN region and type of farming (TF8)"
     provider: "European Commission, DG AGRI (Farm Sustainability Data Network, ex-FADN)"
-    table: "SE010, SE025, SE135, SE275, SE295, SE296, SE360, SE415, SE420, SYS02; TF8 = field crops; 2018-2024 exported, 2022-2024 used"
+    table: "SE010, SE025, SE135, SE140, SE145, SE150, SE155, SE275, SE295, SE296, SE360, SE415, SE420, SYS02; TF8 = field crops; 2018-2024 exported, 2022-2024 used"
     url: "https://agridata.ec.europa.eu/"   # exact page link to add at P6
     version: null                 # read the release note on the FSDN page at P6
     accessed: "2026-12-02"
@@ -86,8 +86,9 @@ manual_steps:
     FSDN Public Database (standard results, SO) has no API. On the FSDN page, choose dimensions
     Year, Member State, Region and Types of Farming (8 types), straight table, all years
     2018-2024; tick SE010, SE025, SE135, SE275, SE295, SE296, SE360, SE415, SE420, SYS02 (and
-    SE441, SYS03); download icon -> .xlsx. Save as data_raw/fsdn_region_tf8_2026-12-02.xlsx
-    (re-export with SE415 and SE420 on 2026-12-02, same file name).
+    SE441, SYS03) and the crop output components SE140, SE145, SE150, SE155; download icon -> .xlsx.
+    Save as data_raw/fsdn_region_tf8_crops_2026-12-03.xlsx (first export 2026-12-02 without the
+    crop components).
   - >
     climate_lookup.csv: rows with check = TRUE were assigned from the EEA map before any result;
     confirm or change them in the EEA map viewer before the first full run, then leave them.
@@ -107,7 +108,7 @@ method_track:
 # Choices fixed at P4 (after the pre-results review and the gap check, 2026-12-02). Read by 02 and 03.
 plan:
   budget_option: "a"
-  fsdn_file: "data_raw/fsdn_region_tf8_2026-12-02.xlsx"
+  fsdn_file: "data_raw/fsdn_region_tf8_crops_2026-12-03.xlsx"
   type_of_farming: "field ?crops"       # regex on the TF8 label
   years: [2022, 2023, 2024]
   min_years: 2                          # all DEA variables present in at least 2 of the 3 years
@@ -139,8 +140,33 @@ plan:
     burden_threshold: "EU farm-weighted median of the cost rise as % of FNVA"
   tonnes_rule: "report tonnes of N only if sample field-crop N is 10-100% of Eurostat mineral N for the same countries"
   robustness: ["R1 pooled EU frontier and technology-gap ratio", "R2 leave-one-out on frontier cells"]
+  # Added 2026-12-03 (see deviations), fixed before the second run.
+  arable:
+    components: ["SE140 cereals", "SE145 protein crops", "SE150 sugar beet", "SE155 oilseeds"]
+    min_share: 0.70                     # share of nominal crop output (SE135), 2022-2024 usable years
+    scope: "frontier, N gap and its links; the cost burden covers all field-crop cells"
+  burden_denominator: "mean nominal FNVA over 2022-2024 (years observed)"
+  gates:                                # all three must pass for the N gap to be reported as a result
+    theta_vs_n_ha_max: -0.2             # Spearman of theta with N per ha
+    theta_vs_land_abs_max: 0.2          # |Spearman| of theta with land
+    loo_eu_gap_max_pp: 5                # largest leave-one-out change in eu_gap
+  fallback: >
+    If any test fails, the cost burden is the headline and the frontier is reported as a
+    diagnostic of what a value-based benchmark measures (option B, 2026-12-03). No further
+    specification changes.
 
-deviations: []
+deviations:
+  - date: "2026-12-03"
+    change: "Burden denominator: mean 2022-2024 FNVA instead of the latest year."
+    reason: "Latest-year FNVA was close to zero in some regions after the 2024 harvest, which made the ratio unstable."
+  - date: "2026-12-03"
+    change: >
+      Frontier sample restricted to arable-commodity groups (cereals, oilseeds, protein crops and
+      sugar beet at least 70% of crop output); pass/fail tests and fallback added.
+    reason: >
+      With crop output in value, groups growing fruit, vegetables or other high-value crops spanned
+      the frontier, so the gap tracked crop mix rather than nitrogen use (efficiency did not fall
+      with N per ha). A common technology needs a comparable crop mix.
 
 links:
   blog: "https://mithril-metrics.github.io/cases/2026-12-eu-field-crop-nitrogen-gap/report.html"

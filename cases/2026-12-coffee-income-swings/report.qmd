@@ -4,8 +4,8 @@
 #   (2) LinkedIn post        output/linkedin_post.txt + output/linkedin_check.txt (section B)
 #   (3) technical note, 2-3 pages A4, brief.pdf (format: typst, section C): the place for more detail
 # Every number comes from output/key_numbers.csv through kn(); an unknown key stops the render.
-title: "How much can coffee revenue per hectare swing in three years, and how much of that is price?"
-description: "Since 2000, coffee revenue per hectare fell by more than 30% within three years at least once in 8 of 11 producing countries; in 8 of 9 countries with yield data, prices rather than harvests accounted for most of the swings."
+title: "How much can coffee revenue per hectare swing in three years, and how much of that comes from price changes?"
+description: "Since 2000, real coffee revenue per hectare fell by more than 30% within three years at least once in 8 of 11 producing countries; in 8 of the 9 countries with reported yields, prices rather than harvests accounted for most of the variance in these swings."
 author: "Juan Pablo Henao"
 date: "2026-12-02"
 categories: ["Region: Global", "Region: Latin America", "Method: Descriptive", "Theme: IFAD"]
@@ -110,7 +110,7 @@ why_now <- paste0(
   " and ", k("world_robusta_2026_vs_2025", abs = TRUE, unit = TRUE), " below 2025. Certification ",
   "schemes raised their minimum coffee prices from 1 December 2026, and buyers and farm programmes ",
   "discuss contracts of about three years with reference prices. All such tools face the same ",
-  "question: how much does coffee revenue move over a few years, and how much of that is price? ",
+  "question: how much does coffee revenue move over a few years, and how much of that comes from price changes? ",
   "Farmgate data end in 2024, so we look at 2000-2024."
 )
 

@@ -23,7 +23,7 @@ dir.create("output/cache", recursive = TRUE, showWarnings = FALSE)
 
 # ---- Countries ----
 # Fixed at P3: at least 15 years of farmgate price and yield, data to 2022 or later.
-# Areas are passed by FAO name: the ISO3 route in get_faostat() can match M49 codes by mistake.
+# Areas are passed by FAO name, which the check below compares one to one.
 # type = main coffee in national output, used only for the farmgate-to-world price check.
 countries <- tibble::tribble(
   ~iso3, ~fao_name,        ~type,

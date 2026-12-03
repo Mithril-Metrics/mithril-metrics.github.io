@@ -82,9 +82,32 @@ test_that("FAOSTAT tidy + filter handles names, codes and aggregates", {
   expect_equal(df$is_aggregate, c(FALSE, FALSE, TRUE, FALSE))
   f1 <- acutils:::.filter_faostat(df, items = "wheat", years = 2021)
   expect_equal(nrow(f1), 2)
-  f2 <- acutils:::.filter_faostat(df, areas = c("404", "Ethiopia"))
+  f2 <- acutils:::.filter_faostat(df, areas = c("M49:404", "Ethiopia"))
   expect_equal(sort(unique(f2$area)), c("Ethiopia", "Kenya"))
+  f3 <- acutils:::.filter_faostat(df, areas = c("114", "238"))
+  expect_equal(sort(unique(f3$area)), c("Ethiopia", "Kenya"))
   expect_warning(acutils:::.filter_faostat(df, items = "Rice"), "not found")
+})
+
+test_that("FAOSTAT area filter never mixes FAO and M49 numbers", {
+  # FAO 226 = Uganda but M49 226 = Equatorial Guinea; FAO 41 = China, mainland (M49 156),
+  # FAO 351 = China incl. Taiwan, Hong Kong and Macao (M49 159).
+  raw <- data.frame(
+    `Area Code` = c("226", "61", "41", "351", "120", "32"),
+    `Area Code (M49)` = c("'800", "'226", "'156", "'159", "'418", "'120"),
+    Area = c("Uganda", "Equatorial Guinea", "China, mainland", "China", "Lao People's Democratic Republic", "Cameroon"),
+    `Item Code` = "656", Item = "Coffee, green", `Element Code` = "5419", Element = "Yield",
+    Year = "2020", Unit = "kg/ha", Value = "700", Flag = "A",
+    check.names = FALSE, stringsAsFactors = FALSE
+  )
+  df <- acutils:::.tidy_faostat(raw)
+  expect_equal(acutils:::.filter_faostat(df, areas = c("226", "120"))$area,
+               c("Uganda", "Lao People's Democratic Republic"))
+  expect_equal(acutils:::.filter_faostat(df, areas = "M49:226")$area, "Equatorial Guinea")
+  expect_warning(acutils:::.filter_faostat(df, areas = "Rwanda"), "not found")
+  skip_if_not_installed("countrycode")
+  f <- acutils:::.filter_faostat(df, areas = c("UGA", "LAO", "CHN"))
+  expect_equal(sort(f$area), c("China, mainland", "Lao People's Democratic Republic", "Uganda"))
 })
 
 test_that("ERA5 request converts bbox to N/W/S/E and is not sent on dry run", {

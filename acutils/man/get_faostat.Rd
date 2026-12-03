@@ -21,8 +21,10 @@ See \code{\link[=faostat_catalog]{faostat_catalog()}}.}
 
 \item{items}{Item names (case-insensitive) or item codes; \code{NULL} keeps all.}
 
-\item{areas}{Area names, FAO area codes, M49 codes, or ISO3 codes (ISO3 needs the
-\code{countrycode} package); \code{NULL} keeps all.}
+\item{areas}{Area names, FAO area codes (numbers), M49 codes written as \code{"M49:404"}, or
+ISO3 codes (matched through M49; needs the \code{countrycode} package); \code{NULL} keeps all.
+Each kind is matched against its own column only, and a warning names any entry that
+matches no area or several.}
 
 \item{years}{Integer vector of years; \code{NULL} keeps all.}
 

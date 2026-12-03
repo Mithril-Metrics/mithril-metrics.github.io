@@ -31,8 +31,10 @@ faostat_catalog <- function(dir = NULL, refresh = FALSE) {
 #'   (fertilisers by nutrient), `"RL"` (land use), `"PP"` (producer prices), `"FBS"`.
 #'   See [faostat_catalog()].
 #' @param items Item names (case-insensitive) or item codes; `NULL` keeps all.
-#' @param areas Area names, FAO area codes, M49 codes, or ISO3 codes (ISO3 needs the
-#'   `countrycode` package); `NULL` keeps all.
+#' @param areas Area names, FAO area codes (numbers), M49 codes written as `"M49:404"`, or
+#'   ISO3 codes (matched through M49; needs the `countrycode` package); `NULL` keeps all.
+#'   Each kind is matched against its own column only, and a warning names any entry that
+#'   matches no area or several.
 #' @param years Integer vector of years; `NULL` keeps all.
 #' @param elements Element names (e.g. `"Yield"`, `"Area harvested"`) or codes; `NULL` keeps all.
 #' @inheritParams cached_fetch
@@ -121,18 +123,46 @@ get_faostat <- function(domain, items = NULL, areas = NULL, years = NULL,
     df <- df[match_any(df$element, df$element_code, elements), , drop = FALSE]
   }
   if (!is.null(areas)) {
-    areas <- as.character(areas)
-    iso <- grepl("^[A-Z]{3}$", areas)
-    if (any(iso)) {
-      .need("countrycode", "to translate ISO3 codes to FAO area codes")
-      fao <- suppressWarnings(countrycode::countrycode(areas[iso], "iso3c", "fao"))
-      if (anyNA(fao)) warning("No FAO code for: ", paste(areas[iso][is.na(fao)], collapse = ", "),
-                              call. = FALSE)
-      areas <- c(areas[!iso], as.character(fao[!is.na(fao)]))
+    # Each kind of input is matched against its own column only. ISO3 codes go through M49,
+    # which the bulk files carry: FAO and M49 numbers overlap (FAO 226 = Uganda, M49 226 =
+    # Equatorial Guinea), so a number is never matched against both.
+    areas <- unique(as.character(areas))
+    kind <- ifelse(grepl("^[A-Z]{3}$", areas), "iso3",
+            ifelse(grepl("^M49:[0-9]+$", areas, ignore.case = TRUE), "m49",
+            ifelse(grepl("^[0-9]+$", areas), "fao", "name")))
+    m49_col <- if ("area_code_m49" %in% names(df)) suppressWarnings(as.integer(df$area_code_m49)) else NULL
+    target <- areas
+    if (any(kind == "iso3")) {
+      .need("countrycode", "to translate ISO3 codes to M49 codes")
+      to <- if (is.null(m49_col)) "fao" else "iso3n"
+      code <- suppressWarnings(countrycode::countrycode(areas[kind == "iso3"], "iso3c", to))
+      if (anyNA(code)) warning("No ", if (to == "fao") "FAO" else "M49", " code for: ",
+                               paste(areas[kind == "iso3"][is.na(code)], collapse = ", "), call. = FALSE)
+      target[kind == "iso3"] <- as.character(code)
+      if (to == "fao") kind[kind == "iso3"] <- "fao" else kind[kind == "iso3"] <- "m49"
     }
-    m49 <- if ("area_code_m49" %in% names(df)) df$area_code_m49 else NULL
-    keep <- tolower(df$area) %in% tolower(areas) | as.character(df$area_code) %in% areas
-    if (!is.null(m49)) keep <- keep | m49 %in% areas
+    target[kind == "m49"] <- sub("^M49:", "", target[kind == "m49"], ignore.case = TRUE)
+    hit <- function(i) {
+      t <- target[i]
+      if (is.na(t)) return(rep(FALSE, nrow(df)))
+      switch(kind[i],
+             name = tolower(df$area) == tolower(t),
+             fao  = df$area_code == as.numeric(t),
+             m49  = if (is.null(m49_col)) rep(FALSE, nrow(df)) else m49_col %in% as.integer(t))
+    }
+    keep <- rep(FALSE, nrow(df))
+    for (i in seq_along(areas)) {
+      h <- hit(i)
+      n_found <- length(unique(df$area[h]))
+      if (n_found == 0 && !is.na(target[i])) {
+        warning("FAOSTAT: area not found: ", areas[i], call. = FALSE)
+      }
+      if (n_found > 1) {
+        warning("FAOSTAT: ", areas[i], " matches several areas: ",
+                paste(sort(unique(df$area[h])), collapse = ", "), call. = FALSE)
+      }
+      keep <- keep | h
+    }
     df <- df[keep, , drop = FALSE]
   }
   if (!is.null(years)) df <- df[df$year %in% years, , drop = FALSE]

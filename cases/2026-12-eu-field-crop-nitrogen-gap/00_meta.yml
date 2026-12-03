@@ -167,6 +167,12 @@ deviations:
       With crop output in value, groups growing fruit, vegetables or other high-value crops spanned
       the frontier, so the gap tracked crop mix rather than nitrogen use (efficiency did not fall
       with N per ha). A common technology needs a comparable crop mix.
+  - date: "2026-12-03"
+    change: >
+      Red team (P7): N-gap estimates removed from published outputs under fallback B; added the
+      aggregate burden, unweighted and ex-Poland medians, and sensitivities (nitrogen index, 2024
+      FNVA, family farm income); Poland/Bulgaria price check printed; figure titles revised.
+    reason: "Both red-team reviewers; reporting and sensitivity only, headline specification unchanged."
 
 links:
   blog: "https://mithril-metrics.github.io/cases/2026-12-eu-field-crop-nitrogen-gap/report.html"

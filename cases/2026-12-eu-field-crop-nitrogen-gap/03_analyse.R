@@ -139,7 +139,7 @@ interval <- function(ss, stat) {
   if (!stat %in% rownames(ss$draws)) return(c(NA_real_, NA_real_))
   dev <- ss$draws[stat, ] - est[[stat]]
   q <- quantile(dev, c(1 - (1 - inf$level) / 2, (1 - inf$level) / 2), na.rm = TRUE)
-  unname(est[[stat]] - ss$r^inf$kappa * q)
+  pmin(pmax(unname(est[[stat]] - ss$r^inf$kappa * q), 0), 1)   # gaps lie in [0, 1]
 }
 
 # Minimum volatility rule (Politis, Romano and Wolf 1999) on the EU gap interval.
@@ -173,6 +173,16 @@ fn <- filter(allc, basis == "FNVA")
 threshold <- wmedian(fn$burden, fn$farms)
 allc$above <- allc$basis == "FNVA" & allc$burden > threshold
 
+# Sensitivities (red team, 2026-12-03): nitrogen index, 2024 FNVA, family farm income.
+allc <- allc |>
+  left_join(select(an$dp_n, geo, dp_n = dp), by = "geo") |>
+  mutate(burden_n = burden * dp_n / dp,
+         burden_fnva24 = if_else(!is.na(fnva) & fnva > 0, 100 * cost_rise / fnva, NA_real_),
+         burden_ffi = if_else(!is.na(ffi_mean) & ffi_mean > 0, 100 * cost_rise / ffi_mean, NA_real_))
+fn <- filter(allc, basis == "FNVA")
+agg <- function(num, den, keep = rep(TRUE, length(num))) 100 * sum((num * fn$farms)[keep]) / sum((den * fn$farms)[keep])
+pl_share <- sum(allc$farms[allc$geo == "PL"]) / sum(allc$farms)
+
 ms_tab <- allc |>
   group_by(geo) |>
   summarise(cells = n(),
@@ -185,6 +195,10 @@ ms_tab <- allc |>
             burden_max = suppressWarnings(max(burden[basis == "FNVA"])),
             burden = sum(cost_rise[basis == "FNVA"] * farms[basis == "FNVA"]) /
               sum(fnva_mean[basis == "FNVA"] * farms[basis == "FNVA"]) * 100,
+            burden_n = sum((cost_rise * dp_n / dp * farms)[basis == "FNVA"]) /
+              sum((fnva_mean * farms)[basis == "FNVA"]) * 100,
+            burden_ffi = sum((cost_rise * farms)[!is.na(burden_ffi)]) /
+              sum((ffi_mean * farms)[!is.na(burden_ffi)]) * 100,
             cells_crop_basis = sum(basis != "FNVA"),
             farms_above = sum(farms[above]),
             dp = first(dp),
@@ -281,7 +295,15 @@ eu_dp <- filter(an$dp_fert, geo == an$eu_geo)
 eu_dp_n <- filter(an$dp_n, geo == an$eu_geo)
 
 # ---- Key numbers ----
+# Under fallback B (any test failed) the N-gap estimates and their links are not reported.
+gap_keys <- c("eu_gap", "eu_gap_lo", "eu_gap_hi", "med_gap", "med_gap_lo", "med_gap_hi",
+              "eu_gap_lo_m08", "eu_gap_hi_m08", "eu_gap_lo_m12", "eu_gap_hi_m12",
+              "subsample_fraction", "share_infeasible", "linked_ha", "n_quadrant",
+              "rho_partial", "rho_partial_lo", "rho_partial_hi", "rho_raw", "rho_price",
+              "rho_price_lo", "rho_price_hi", "r1_eu_gap", "r1_tgr_median",
+              "r2_max_change_partial", "t_gap")
 add <- function(key, value, unit, digits, description, source = src_fsdn) {
+  if (!all(gate) && key %in% gap_keys) return(invisible(NULL))
   kn_add(key, value = value, unit = unit, digits = digits, description = description,
          source = source, file = kn_file)
 }
@@ -303,7 +325,7 @@ add("share_farms_dropped", 100 * sum(an$dropped$farms_dropped) / sum(an$dropped$
     "Farms represented in field-crop cells dropped for missing variables")
 add("median_n_ha", median(cells$n_ha), "kg N/ha", 0, "Median mineral N per ha across cells")
 add("share_on_frontier", 100 * mean(on_frontier(cells$gap)), "%", 0, "Cells on their frontier (gap = 0)")
-add("eu_gap", 100 * est[["eu_gap"]], "%", 1, "Farm-weighted share of N use above the climate-group frontier")
+add("eu_gap", 100 * est[["eu_gap"]], "%", 1, "Farm-weighted share of N use above the headline frontier (pooled or climate groups, see pooled_headline)")
 add("eu_gap_lo", 100 * interval(ss, "eu_gap")[1], "%", 1, "Lower 95% bound, eu_gap (subsampling)")
 add("eu_gap_hi", 100 * interval(ss, "eu_gap")[2], "%", 1, "Upper 95% bound, eu_gap (subsampling)")
 add("med_gap", 100 * est[["med_gap"]], "%", 1, "Median cell N gap")
@@ -320,6 +342,27 @@ add("dp_eu_n", 100 * eu_dp_n$dp, "%", 1, "EU nitrogen fertiliser index, same com
 add("yoy_q4_2025_eu", 100 * eu_dp$yoy_q4_2025, "%", 1, "EU fertiliser index, Q4 2025 vs Q4 2024 (check against Eurostat news)", src_idx)
 add("burden_median", wmedian(fn$burden, fn$farms), "%", 1,
     "Farm-weighted median first-round 2026 cost rise, % of FNVA", fsdn_idx)
+add("burden_aggregate", agg(fn$cost_rise, fn$fnva_mean), "%", 1,
+    "Aggregate first-round cost rise, % of FNVA (sums over farms represented)", fsdn_idx)
+add("burden_median_unweighted", median(fn$burden), "%", 1,
+    "Unweighted median across field-crop groups, % of FNVA", fsdn_idx)
+add("burden_median_excl_pl", with(filter(fn, geo != "PL"), wmedian(burden, farms)), "%", 1,
+    "Farm-weighted median excluding Poland, % of FNVA", fsdn_idx)
+add("pl_farm_share", 100 * pl_share, "%", 0, "Poland's share of field-crop farms represented")
+add("burden_aggregate_n", agg(fn$cost_rise * fn$dp_n / fn$dp, fn$fnva_mean), "%", 1,
+    "Sensitivity: aggregate cost rise with the nitrogen index, % of FNVA", fsdn_idx)
+add("burden_median_n", wmedian(fn$burden_n, fn$farms), "%", 1,
+    "Sensitivity: farm-weighted median with the nitrogen index, % of FNVA", fsdn_idx)
+f24 <- filter(allc, !is.na(burden_fnva24))
+add("burden_median_fnva24", wmedian(f24$burden_fnva24, f24$farms), "%", 1,
+    "Sensitivity: farm-weighted median, % of latest-year (2024) FNVA, groups with positive FNVA", fsdn_idx)
+add("burden_aggregate_fnva24", 100 * sum(f24$cost_rise * f24$farms) / sum(f24$fnva * f24$farms), "%", 1,
+    "Sensitivity: aggregate, % of latest-year (2024) FNVA", fsdn_idx)
+ffi <- filter(allc, !is.na(burden_ffi))
+add("burden_median_ffi", wmedian(ffi$burden_ffi, ffi$farms), "%", 1,
+    "Sensitivity: farm-weighted median, % of mean 2022-2024 family farm income", fsdn_idx)
+add("burden_aggregate_ffi", 100 * sum(ffi$cost_rise * ffi$farms) / sum(ffi$ffi_mean * ffi$farms), "%", 1,
+    "Sensitivity: aggregate, % of mean 2022-2024 family farm income", fsdn_idx)
 add("burden_ms_min", min(ms_tab$burden, na.rm = TRUE), "%", 1, "Lowest member-state cost rise, % of FNVA", fsdn_idx)
 add("burden_ms_max", max(ms_tab$burden, na.rm = TRUE), "%", 1, "Highest member-state cost rise, % of FNVA", fsdn_idx)
 add("cost_rise_ha", sum(allc$cost_rise * allc$farms) / sum(allc$land_exp * allc$farms), "EUR/ha", 0,
@@ -352,17 +395,21 @@ ms_out <- ms_tab |>
             n_kg_ha = round(n_kg_ha), output_eur2020_per_kg_n = round(out_per_n, 1),
             arable_groups = arable_cells, n_gap_pct = round(100 * gap, 1), n_gap_lo = round(100 * gap_lo, 1), n_gap_hi = round(100 * gap_hi, 1),
             price_change_pct = round(100 * dp, 1), cost_rise_eur_ha = round(cost_rise_ha),
-            cost_rise_pct_fnva = round(burden, 1), linked_eur_ha_upper = round(linked_ha),
+            cost_rise_pct_fnva = round(burden, 1), cost_rise_pct_fnva_n_index = round(burden_n, 1),
+            cost_rise_pct_ffi = round(burden_ffi, 1), linked_eur_ha_upper = round(linked_ha),
             farms_above_median_burden = round(farms_above), groups_crop_output_basis = cells_crop_basis,
             share_farms_dropped_pct = round(100 * share_dropped, 1))
+gap_cols <- c("n_gap_pct", "n_gap_lo", "n_gap_hi", "linked_eur_ha_upper")
+if (!all(gate)) ms_out <- select(ms_out, -all_of(gap_cols))
 readr::write_csv(ms_out, "output/tab_member_state.csv")
 writeLines(knitr::kable(ms_out, format = "html"), "output/tab_member_state.html")
 allc <- left_join(allc, select(cells, geo, region, gap_r1), by = c("geo", "region"))
-readr::write_csv(select(allc, geo, region, group, arable_share, arable_cell, frontier, n_years,
-                        exp_year, n_kg, land, labour, other, crop_real, farms, n_ha, out_per_n,
-                        gap, gap_lo, gap_hi, gap_r1, dp, cost_rise_ha, fnva_mean, fnva_years,
-                        basis, burden, intensity, linked_ha),
-                 "output/tab_cells.csv")
+cells_out <- select(allc, geo, region, group, arable_share, arable_cell, frontier, n_years,
+                    exp_year, n_kg, land, labour, other, crop_real, farms, n_ha, out_per_n,
+                    gap, gap_lo, gap_hi, gap_r1, dp, dp_n, cost_rise_ha, fnva_mean, fnva_years,
+                    basis, burden, burden_n, burden_fnva24, burden_ffi, intensity, linked_ha)
+if (!all(gate)) cells_out <- select(cells_out, -gap, -gap_lo, -gap_hi, -gap_r1, -linked_ha)
+readr::write_csv(cells_out, "output/tab_cells.csv")
 readr::write_csv(checks, "output/tab_checks.csv")
 readr::write_csv(tibble::tibble(merge = if (length(merges)) merges else "none"), "output/tab_merges.csv")
 

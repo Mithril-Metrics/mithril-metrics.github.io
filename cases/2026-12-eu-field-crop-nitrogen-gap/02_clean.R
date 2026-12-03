@@ -138,6 +138,14 @@ print(dp_fert |>
         select(geo, dp, n_target, yoy_q4_2025) |>
         as.data.frame(), row.names = FALSE)
 
+# Price check for countries whose index fell (Poland, Bulgaria) against the EU index.
+price_check <- bind_rows(mutate(fert_q, index_item = "fertilisers"), mutate(n_q, index_item = "nitrogen")) |>
+  filter(geo %in% c("PL", "BG", "EU27_2020"), time >= 2024) |>
+  arrange(index_item, geo, time)
+cat("\nQuarterly index, PL, BG and EU, 2024 Q1 onwards (time 2024.25 = Q2):\n")
+print(as.data.frame(price_check), row.names = FALSE)
+readr::write_csv(price_check, "output/tab_price_check.csv")
+
 deflator <- function(d) {
   d |>
     group_by(geo) |>
@@ -199,7 +207,8 @@ cells <- yr |>
 fnva_mean <- yr |>
   filter(!is.na(fnva)) |>
   group_by(geo, region) |>
-  summarise(fnva_mean = mean(fnva), fnva_years = n(), .groups = "drop")
+  summarise(fnva_mean = mean(fnva), fnva_years = n(),
+            ffi_mean = mean(ffi, na.rm = TRUE), .groups = "drop")
 cells <- left_join(cells, fnva_mean, by = c("geo", "region"))
 
 # Exposure uses the latest year with fertiliser cost, land and crop output.

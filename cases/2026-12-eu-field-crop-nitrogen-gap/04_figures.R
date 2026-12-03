@@ -11,6 +11,10 @@ suppressPackageStartupMessages({
 })
 kn_file <- "output/key_numbers.csv"
 k <- function(key, ...) kn(key, file = kn_file, ...)
+kn_value <- function(key) {
+  d <- kn_read(kn_file)
+  d$value[d$key == key]
+}
 res <- readRDS("output/cache/results.rds")
 raw <- readRDS("output/cache/raw.rds")
 accessed <- max(as.Date(access_log()$accessed))
@@ -27,12 +31,14 @@ p1 <- ggplot(ms, aes(y = name)) +
   geom_segment(aes(x = burden_min, xend = burden_max, yend = name), colour = "grey70",
                linewidth = 1.2, na.rm = TRUE) +
   geom_point(aes(x = burden), size = 3, colour = ac_palette(1)) +
-  geom_vline(xintercept = res$threshold, linetype = "dashed", colour = "grey40") +
+  geom_vline(xintercept = kn_value("burden_aggregate"), linetype = "dashed", colour = "grey40") +
   labs(
-    title = wrap(paste0("2026 fertiliser prices add about ", k("burden_median", unit = TRUE),
-                        " of farm net value added for the median EU field-crop group"), 60),
+    title = wrap(paste0("2026 fertiliser prices add about ", k("burden_aggregate", unit = TRUE),
+                        " of farm net value added across EU field-crop farms, from ",
+                        k("burden_ms_min", unit = TRUE), " to ", k("burden_ms_max", unit = TRUE),
+                        " by member state"), 60),
     subtitle = wrap(paste0("First-round cost rise at 2024 quantities, as % of mean 2022-2024 farm net value added. ",
-                           "Dot: member state; line: range across its regions; dashed: EU median"), 85),
+                           "Dot: member state; line: range across its regions; dashed: EU aggregate"), 85),
     x = "Fertiliser cost rise, % of farm net value added",
     y = "Member state",
     caption = wrap(source_caption(src, accessed = accessed,
@@ -73,19 +79,15 @@ if (all(res$gate)) {
     geom_point(aes(size = farms), colour = ac_palette(1), alpha = 0.75) +
     scale_size_area(name = "Farms represented", max_size = 7, labels = scales::label_comma()) +
     labs(
-      title = wrap(if (!res$gate[["n_ha"]]) {
-        paste0("Among ", k("n_cells"), " arable-crop farm groups, the measured nitrogen gap ",
-               "does not rise with nitrogen use per hectare")
-      } else {
-        paste0("Among ", k("n_cells"), " arable-crop farm groups, the measured nitrogen gap ",
-               "rests on a few benchmark groups")
-      }, 60),
+      title = wrap(paste0("With ", k("n_cells"), " arable-crop farm groups, ", k("share_on_frontier", unit = TRUE),
+                          " sit on the frontier and dropping one moves the EU gap by up to ",
+                          k("gate_loo_pp", unit = TRUE), ": too few for a reliable nitrogen benchmark"), 60),
       subtitle = wrap(paste0("Rank correlation of efficiency with N per ha: ", k("gate_theta_n_ha"),
-                             " (a working benchmark needs clearly negative). Dropping one frontier group ",
-                             "moves the EU gap by up to ", k("gate_loo_pp", unit = TRUE), "."), 85),
+                             " (", k("n_cells"), " groups). A benchmark that tracks nitrogen use ",
+                             "should show a clearly negative value."), 85),
       x = "Mineral N per hectare (kg, 2022-2024 mean)",
       y = "N use above best comparable groups, % of N",
-      caption = wrap(source_caption(src, accessed = accessed,
+      caption = wrap(source_caption(src[1], accessed = accessed,
                                     note = paste(front_note, sample_note)), 130)
     ) +
     theme_ac(base_size = 12)

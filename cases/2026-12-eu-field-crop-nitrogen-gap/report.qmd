@@ -8,7 +8,7 @@ title: "How much do higher fertiliser prices in 2026 cost EU field-crop farms?"
 description: "At fertiliser prices of the first half of 2026, the 2024 fertiliser bill of EU field-crop farms would cost an extra 3.5% of their farm net value added, from -0.8% in Poland to 11.9% in Lithuania."
 author: "Pietro Sala"
 date: "2026-12-03"
-categories: ["Region: EU", "Method: Descriptive", "Method: DEA", "Theme: JRC"]
+categories: ["Region: EU", "Method: DEA", "Theme: JRC"]
 image: output/fig1_hero.png           # listing thumbnail + open-graph image
 draft: true                           # set to false to publish
 title-block-banner: true
@@ -157,9 +157,14 @@ sec2 <- paste0(
   "extra cost is ", pct(msv("NL", "cost_rise_pct_fnva")), ". In Lithuania, prices rose by ",
   pct(msv("LT", "price_change_pct")), " and the bill equals about ", bill("LT"), " of value added, ",
   "which gives ", pct(msv("LT", "cost_rise_pct_fnva")), ". Finland (", pct(msv("FI", "cost_rise_pct_fnva")),
-  "), Sweden (", pct(msv("SE", "cost_rise_pct_fnva")), ") and France (", pct(msv("FR", "cost_rise_pct_fnva")),
-  ") follow. Within countries the spread is also wide: French regions range from ",
-  pct(min(fr$burden)), " to ", pct(max(fr$burden)), "."
+  "), Sweden (", pct(msv("SE", "cost_rise_pct_fnva")), "), France (", pct(msv("FR", "cost_rise_pct_fnva")),
+  ") and Latvia (", pct(msv("LV", "cost_rise_pct_fnva")), ") come next; French regions range from ",
+  pct(min(fr$burden)), " to ", pct(max(fr$burden)), ".",
+  if ("rho_burden_bill_ms" %in% kn_tbl$key) paste0(
+    " In an exploratory check over the ", k("n_ms_price_rose"), " member states where prices rose, the ",
+    "burden's rank correlation is ", k("rho_burden_bill_ms"), " with the bill and ", k("rho_burden_dp_ms"),
+    " with the price rise (", k("rho_burden_bill_cells"), " and ", k("rho_burden_dp_cells"),
+    " across farm groups).") else ""
 )
 
 sec3 <- paste0(
@@ -173,8 +178,7 @@ sec3 <- paste0(
   "Efficiency did not fall with nitrogen per hectare (", k("gate_theta_n_ha"), "), and dropping one group ",
   "moved the result by up to ", k("gate_loo_pp"), " points; the farm-size test passed (",
   k("gate_theta_land"), "). We expected a benchmark built on output value to pick up nitrogen use; with ",
-  "these data it does not. Remaining differences in crop mix and soils between regions are a possible ",
-  "reason, not tested here."
+  "these data it does not; differences in crop mix and soils are a possible reason, not tested here."
 )
 
 findings <- c(
@@ -185,8 +189,8 @@ findings <- c(
 
 implications <- c(
   paste0("If relief aims to offset the cost where it is largest relative to farm income, national price ",
-         "changes are a poor guide on their own: the burden also depends on the fertiliser bill relative to ",
-         "value added. The trade-off is that targeting large fertiliser bills directs more support ",
+         "changes are a poor guide: the burden follows the fertiliser bill relative to value added more ",
+         "closely. The trade-off is that targeting large fertiliser bills directs more support ",
          "to the most fertiliser-intensive farms, which pulls against the Action Plan's aim of more efficient ",
          "nutrient use."),
   paste0("If the planned assessment of CBAM and ETS costs is meant to show what farmers pay, national indices of ",

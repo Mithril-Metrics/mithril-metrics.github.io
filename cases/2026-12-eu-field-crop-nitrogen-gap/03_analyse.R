@@ -380,6 +380,19 @@ add("ro_share_of_dropped", 100 * sum(dr$farms_dropped[dr$geo == "RO"]) / sum(dr$
     "Romania's share of all field-crop farms in dropped groups")
 add("burden_ms_min", min(ms_tab$burden, na.rm = TRUE), "%", 1, "Lowest member-state cost rise, % of FNVA", fsdn_idx)
 add("burden_ms_max", max(ms_tab$burden, na.rm = TRUE), "%", 1, "Highest member-state cost rise, % of FNVA", fsdn_idx)
+# Exploratory (added at WRITE): does the burden follow the price rise or the size of the fertiliser bill?
+# Bill relative to value added = burden / price change, so only where prices rose.
+rise_ms <- filter(ms_tab, !is.na(burden), dp > 0)
+rise_cells <- filter(fn, dp > 0)
+add("rho_burden_dp_ms", cor(rise_ms$burden, rise_ms$dp, method = "spearman"), "", 2,
+    "Exploratory: rank correlation of member-state burden with price change (price rose)", fsdn_idx)
+add("rho_burden_bill_ms", cor(rise_ms$burden, rise_ms$burden / rise_ms$dp, method = "spearman"), "", 2,
+    "Exploratory: rank correlation of member-state burden with fertiliser bill / FNVA (price rose)", fsdn_idx)
+add("n_ms_price_rose", nrow(rise_ms), "member states", 0, "Member states where the fertiliser index rose", fsdn_idx)
+add("rho_burden_dp_cells", cor(rise_cells$burden, rise_cells$dp, method = "spearman"), "", 2,
+    "Exploratory: rank correlation of group burden with price change (price rose)", fsdn_idx)
+add("rho_burden_bill_cells", cor(rise_cells$burden, rise_cells$burden / rise_cells$dp, method = "spearman"), "", 2,
+    "Exploratory: rank correlation of group burden with fertiliser bill / FNVA (price rose)", fsdn_idx)
 add("cost_rise_ha", sum(allc$cost_rise * allc$farms) / sum(allc$land_exp * allc$farms), "EUR/ha", 0,
     "First-round 2026 fertiliser cost rise per ha (total cost rise / total ha, farms represented)", fsdn_idx)
 arc <- filter(allc, arable_cell)

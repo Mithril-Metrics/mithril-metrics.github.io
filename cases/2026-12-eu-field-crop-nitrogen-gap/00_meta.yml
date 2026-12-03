@@ -179,6 +179,11 @@ deviations:
       gap; Fig 1 title says "first half of 2026"; key numbers added for the Q2 2026 index change and
       for coverage (dropped share within covered countries, Romania's share of dropped farms).
     reason: "Both re-reviewers (PUBLISH WITH CAVEATS); reporting only."
+  - date: "2026-12-03"
+    change: >
+      Exploratory check added at WRITE: rank correlations of the burden with the price change and with
+      the fertiliser bill relative to FNVA (member states and groups where prices rose).
+    reason: "Supports the post's point on what drives the burden; labelled exploratory in the post."
 
 # Caveats agreed at P7 (2026-12-03); numbers in [] are filled from key_numbers.csv at WRITE.
 caveats_post:

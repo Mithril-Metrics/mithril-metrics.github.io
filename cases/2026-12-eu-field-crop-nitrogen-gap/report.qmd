@@ -186,7 +186,7 @@ findings <- c(
          " of farm net value added; the farm-weighted median group faces ", k("burden_median", unit = TRUE)),
   paste0("From ", k("burden_ms_min", unit = TRUE), " in Poland (prices below 2024) to ",
          k("burden_ms_max", unit = TRUE), " in Lithuania"),
-  paste0("The burden tracks the fertiliser bill relative to value added (rank correlation ",
+  paste0("The burden tracks the fertiliser bill relative to value added (exploratory rank correlation ",
          k("rho_burden_bill_ms"), " across member states) more than the price rise (", k("rho_burden_dp_ms"), ")"),
   "A nitrogen benchmark failed its pre-set checks, so we report no estimate of nitrogen use above best practice"
 )
@@ -256,8 +256,8 @@ results_note <- c(
   paste0("**By member state the burden ranges from ", k("burden_ms_min", unit = TRUE), " (Poland) to ",
          k("burden_ms_max", unit = TRUE), " (Lithuania)**; French regions range from ", pct(min(fr$burden)),
          " to ", pct(max(fr$burden)), "."),
-  paste0("**The burden ranks with the fertiliser bill relative to value added more than with the price rise:** ",
-         "rank correlations ", k("rho_burden_bill_ms"), " and ", k("rho_burden_dp_ms"), " across the ",
+  paste0("**The burden ranks with the fertiliser bill relative to value added more than with the price rise** ",
+         "(exploratory check): rank correlations ", k("rho_burden_bill_ms"), " and ", k("rho_burden_dp_ms"), " across the ",
          k("n_ms_price_rose"), " member states where prices rose; ", k("rho_burden_bill_cells"), " and ",
          k("rho_burden_dp_cells"), " across groups."),
   paste0("**The nitrogen benchmark failed two of its three tests.** Efficiency against nitrogen per hectare: ",

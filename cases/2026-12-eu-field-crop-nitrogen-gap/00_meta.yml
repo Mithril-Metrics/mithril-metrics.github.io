@@ -48,8 +48,8 @@ sources:
   - name: "FSDN Public Database, standard results by FADN region and type of farming (TF8)"
     provider: "European Commission, DG AGRI (Farm Sustainability Data Network, ex-FADN)"
     table: "SE010, SE025, SE135, SE140, SE145, SE150, SE155, SE275, SE295, SE296, SE360, SE415, SE420, SYS02; TF8 = field crops; 2018-2024 exported, 2022-2024 used"
-    url: "https://agridata.ec.europa.eu/"   # exact page link to add at P6
-    version: null                 # read the release note on the FSDN page at P6
+    url: "https://agridata.ec.europa.eu/extensions/FarmEconomyFocus/FarmEconomyFocus.html"
+    version: null                 # no release note on the DG AGRI FSDN page; the export date (accessed) identifies the vintage
     accessed: "2026-12-03"            # re-exported with SE140-SE155
     licence: "Commission reuse policy (CC BY 4.0)"
   - name: "Eurostat price indices of the means of agricultural production (input), quarterly and annual"

@@ -5,7 +5,7 @@ The EU's Fertiliser Action Plan (May 2026) will assess how CBAM and ETS costs re
 What we found:
 → About 27 euros per hectare, or 3.5% of farm net value added; the farm-weighted median group faces 1.6%
 → From -0.8% in Poland (prices below 2024) to 11.9% in Lithuania
-→ The burden tracks the fertiliser bill relative to value added (rank correlation 0.83 across member states) more than the price rise (0.49)
+→ The burden tracks the fertiliser bill relative to value added (exploratory rank correlation 0.83 across member states) more than the price rise (0.49)
 → A nitrogen benchmark failed its pre-set checks, so we report no estimate of nitrogen use above best practice
 
 What it means: if relief is meant to follow the burden, the size of the fertiliser bill relative to income is the better guide; the trade-off is that it directs more support to the most fertiliser-intensive farms.

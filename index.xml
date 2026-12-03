@@ -17,7 +17,118 @@
 <width>144</width>
 </image>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Mon, 30 Nov 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>How much can coffee revenue per hectare swing in three years, and how much of that comes from price changes?</title>
+  <dc:creator>Juan Pablo Henao</dc:creator>
+  <link>https://mithril-metrics.github.io/cases/2026-12-coffee-income-swings/report.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<div class="bottom-line">
+<p><strong>Short answer.</strong> <strong>Since 2000, real coffee revenue per hectare fell by more than 30% within three years at least once in 8 of 11 producing countries</strong>, mostly in the 2000-03 price crisis and in 2011-14. In 8 of the 9 countries with reported yields, prices rather than harvests accounted for most of the variance of these swings: holding the real local price constant would have removed about 80% of it in the median country.</p>
+</div>
+<div class="key-figures">
+<div class="kf">
+<div class="kf-value">
+8 of 11
+</div>
+<div class="kf-label">
+countries with a three-year fall in revenue per hectare of more than 30% since 2000
+</div>
+</div>
+<div class="kf">
+<div class="kf-value">
+−31%
+</div>
+<div class="kf-label">
+a fall of this size or worse in about one three-year period in ten, median country
+</div>
+</div>
+<div class="kf">
+<div class="kf-value">
+80%
+</div>
+<div class="kf-label">
+of the variance of three-year changes removed by a constant local price, median country
+</div>
+</div>
+</div>
+<section id="why-this-matters-now" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-matters-now">Why this matters now</h2>
+<p>World coffee prices in 2025 were 87% (Arabica) and 85% (Robusta) above their 2023 average and have fallen since: January to October 2026 averaged 13% and 21% below 2025. Certification schemes raised their minimum coffee prices from 1 December 2026, and buyers and farm programmes discuss contracts of about three years with reference prices. All such tools face the same question: how much does coffee revenue move over a few years, and how much of that comes from price changes? Farmgate data end in 2024, so we look at 2000-2024. Sources: <a href="https://www.worldbank.org/en/research/commodity-markets">World Bank Pink Sheet</a>, <a href="https://www.fairtrade.net/en/get-involved/Press-centre/fairtrade-international-secures-a-stronger-safety-net-for-coffee.html">minimum-price change</a> and <a href="https://blogs.worldbank.org/en/opendata/beverage-prices-retreat-as-supplies-recover">World Bank price outlook</a>.</p>
+</section>
+<section id="what-we-did" class="level2">
+<h2 class="anchored" data-anchor-id="what-we-did">What we did</h2>
+<div class="method-note">
+<p>We read each country against its own history, because coffee types, quality and the stage at which prices are reported (cherry, parchment or green) differ. <strong>Step 1:</strong> multiply the national farmgate price by the national yield to get gross revenue per hectare before costs, and remove inflation. <strong>Step 2:</strong> take every three-year period since 2000 (2000-03, 2001-04, and so on) and record the change: 173 periods in 11 countries. <strong>Step 3:</strong> split each change into the farmgate price in dollars, the exchange rate after inflation, and the yield. <strong>Step 4:</strong> ask what share of a country’s swings would disappear if its price stayed constant. Where we give one number for all countries, it is the median: the middle value when countries are ranked, so half are above and half below. Data: FAOSTAT farmgate prices and yields, World Bank inflation and exchange rates; 12 country-years with prices far out of line with world prices are not used as a start or end.</p>
+</div>
+</section>
+<section id="what-the-data-show" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-data-show">What the data show</h2>
+<section id="every-country-had-large-falls-mostly-in-two-episodes" class="level3">
+<h3 class="anchored" data-anchor-id="every-country-had-large-falls-mostly-in-two-episodes">Every country had large falls, mostly in two episodes</h3>
+<p><img src="https://mithril-metrics.github.io/cases/2026-12-coffee-income-swings/output/fig1_hero.png" class="img-fluid" style="width:100.0%" alt="Eleven small line charts, one per country, of real coffee revenue per hectare against the country's own 2000-2024 average, with an arrow on each country's worst three-year fall. Falls of more than 30% appear in 8 of 11 countries, mostly ending in 2003 or 2014."></p>
+<p><strong>Compared with its own history, every country had a three-year fall of a quarter or more, and 8 had one of more than 30%.</strong> In Latin America the worst falls were Mexico −53% (2000-03), Honduras −51% (2000-03), Costa Rica −49% (2000-03), Peru −52% (2011-14), El Salvador −69% (2011-14) and Brazil −26% (2016-19); Colombia’s −48% (2020-23) starts from a doubtful 2020 price. In Africa, Kenya −61% (2000-03) and Côte d’Ivoire −51% (2000-03); in Asia, Indonesia −40% (2000-03) and Viet Nam −28% (2017-20). In 6 countries the worst period ended in 2003, at the end of the 1999-2002 price crisis, and in 2 it was 2011-14, when prices fell and leaf rust hit Central America. Most periods are milder. In the median country, a fall of 31% or worse happened in about one three-year period in ten (95% interval −56% to −11%), a loss of about 637 US dollars per hectare at 2024 prices.</p>
+</section>
+<section id="in-most-countries-prices-accounted-for-most-of-the-swings" class="level3">
+<h3 class="anchored" data-anchor-id="in-most-countries-prices-accounted-for-most-of-the-swings">In most countries, prices accounted for most of the swings</h3>
+<p><img src="https://mithril-metrics.github.io/cases/2026-12-coffee-income-swings/output/fig2_fixed_price.png" class="img-fluid" style="width:100.0%" alt="Dot chart by country, grouped by region, of the share of the variance of three-year revenue changes that a constant local price or a constant dollar farmgate price would remove, with 95% intervals. The median is 80% for a local price and 73% for a dollar price; Colombia is close to zero."></p>
+<p><strong>In most countries, prices accounted for most of the variance of the swings.</strong> Holding the real local price constant would have removed more than half of the variance of three-year changes in 8 of the 9 countries with reported yields (the median is 80%, 95% interval 63-89%), which roughly cuts a typical swing by 55%. Country estimates are imprecise; only Indonesia’s and Viet Nam’s intervals exclude one half. Colombia is the exception (8%): there, yields tended to move against prices, for reasons we do not test. In Brazil, the largest producer, bad harvests partly coincided with higher prices and offset some swings, consistent with (but not a test of) Brazil’s crop moving the world price.</p>
+<p><strong>A price fixed in dollars removes less, because exchange rates move too.</strong> If only the farmgate price in dollars had been constant, the median share removed falls to 73% (39-83%). In Brazil it is 48% against 80% for a local price: there the exchange rate often moved against the dollar price and softened its swings in local currency, so a fixed dollar price would have left farmers with the currency swings alone.</p>
+</section>
+</section>
+<section id="what-this-means-for-policy" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-means-for-policy">What this means for policy</h2>
+<ul>
+<li>If the aim of a multi-year contract or reference price is to steady farm revenue, the price is where most of the national swings come from. Our 80% is a benchmark for a price that never moves in real terms. In practice such schemes set a floor: the farmer gets the market price, or the floor when the market is lower. A floor keeps the gains of good years and costs the buyer only in years when the market is below it. The trade-off is that it removes less of the swings than a constant price, and how much less depends on how often and how far the market falls below the floor. We do not measure this here, because it requires converting each floor into a farmgate price in local currency, country by country.</li>
+<li>If a price is set in dollars, exchange rates stay with the farmer. Where the local currency tends to weaken when coffee prices fall, as in Brazil, a dollar price removes less risk than a local-currency price; the trade-off is that the buyer then carries currency risk.</li>
+<li>If a farm programme is judged by income changes over two or three years, price changes may account for most of the change in coffee revenue; reporting the price and yield parts separately keeps a price swing from being read as a programme effect, or hiding one.</li>
+</ul>
+</section>
+<section id="caveats" class="level2 caveats">
+<h2 class="anchored" data-anchor-id="caveats">Caveats</h2>
+<ul>
+<li>National averages: single farms face larger swings than shown, and because their harvests vary more, price explains less of a single farm’s risk than these shares suggest.</li>
+<li>Gross revenue before costs, and a constant price is a benchmark, not a policy (see above).</li>
+<li>Swings, not levels: the shares describe how revenue per hectare moves, not how high it is; higher yields or lower costs can raise income even where prices account for most of the swings.</li>
+<li>Data quality: 12 country-years failed a check against world prices; Colombia’s 2020 price and El Salvador’s identical 2020-22 prices pass it but look doubtful; yields for Côte d’Ivoire and Honduras are often FAO estimates. Without the check, the fall seen in about one three-year period in ten is −35%.</li>
+<li>Few observations: 6 to 22 three-year periods per country, so country intervals are wide and we draw conclusions only from the overall picture.</li>
+<li>Most of the worst falls come from two episodes, 2000-03 and 2011-14, so the counts describe those episodes, not how often such falls recur.</li>
+</ul>
+</section>
+<section id="data-code" class="level2 data-code">
+<h2 class="anchored" data-anchor-id="data-code">Data &amp; code</h2>
+<ul>
+<li><strong>FAOSTAT Producer Prices (PP)</strong> (PP; item Coffee, green; elements Producer Price (SLC/tonne), (LCU/tonne), (USD/tonne); annual values), version 2026-10-09 (bulk catalogue DateUpdate), annual data to 2024 (2025 monthly only, for BRA, COL, PER, VNM). <a href="https://www.fao.org/faostat/en/#data/PP">Link</a></li>
+<li><strong>FAOSTAT Production: Crops and livestock products (QCL)</strong> (QCL; item Coffee, green; elements Yield, Area harvested, Production), version 2025-12-31 (bulk catalogue DateUpdate), data to 2024. <a href="https://www.fao.org/faostat/en/#data/QCL">Link</a></li>
+<li><strong>World Bank World Development Indicators</strong> (FP.CPI.TOTL (CPI, 2010 = 100); PA.NUS.FCRF (official exchange rate, LCU per USD)). <a href="https://data.worldbank.org/">Link</a></li>
+<li><strong>World Bank Commodity Price Data (The Pink Sheet), monthly</strong> (CMO-Historical-Data-Monthly.xlsx, sheet ‘Monthly Prices’: Coffee, Arabica; Coffee, Robusta ($/kg, nominal)), version Updated on November 03, 2026 (data to October 2026). <a href="https://www.worldbank.org/en/research/commodity-markets">Link</a></li>
+</ul>
+<p>Code to reproduce every number and figure: <a href="https://github.com/Mithril-Metrics/mithril-metrics.github.io/tree/main/cases/2026-12-coffee-income-swings">GitHub</a>. Technical note with more detail (PDF, 2-3 pages): <a href="brief.pdf">brief.pdf</a>.</p>
+<p><strong>Use of AI tools.</strong> We use Claude, an AI assistant by Anthropic, as a working tool: to help with coding, data retrieval scripts and first drafts of text. Questions, methods, robustness checks and conclusions are our own, every number is reproducible from the published code, and we review all text before it goes online.</p>
+</section>
+<div class="post-footer">
+<img src="https://mithril-metrics.github.io/images/people/juan-pablo-henao.jpg" alt="">
+<p>
+Written by <a href="../../people/juan-pablo-henao.html">Juan Pablo Henao</a>. Views are the authors’ own. Part of <em>Mithril Metrics</em>: reproducible analyses of current agri-food, water and climate policy questions.
+</p>
+</div>
+
+
+
+ ]]></description>
+  <category>Region: Global</category>
+  <category>Region: Latin America</category>
+  <category>Method: Descriptive</category>
+  <category>Theme: IFAD</category>
+  <guid>https://mithril-metrics.github.io/cases/2026-12-coffee-income-swings/report.html</guid>
+  <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://mithril-metrics.github.io/cases/2026-12-coffee-income-swings/output/fig1_hero.png" medium="image" type="image/png" height="126" width="144"/>
+</item>
 <item>
   <title>Farm research spending has not kept pace with farm output. What would catching up cost?</title>
   <dc:creator>Pietro Sala</dc:creator>

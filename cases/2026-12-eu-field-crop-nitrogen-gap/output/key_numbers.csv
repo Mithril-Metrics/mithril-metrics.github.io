@@ -1,0 +1,42 @@
+key,value,unit,digits,big_mark,description,source,updated
+n_cells_all,110,groups,0,",","Field-crop farm groups (FADN region cells), cost burden","FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+n_countries_all,25,member states,0,",","Member states covered, cost burden","FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+n_cells,29,groups,0,",",Arable-commodity farm groups in the frontier,"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+n_countries,13,member states,0,",",Member states in the frontier,"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+share_farms_arable,24.85506449478937,%,0,",",Field-crop farms represented in arable-commodity groups,"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+gate_theta_n_ha,0.03763975958217643,,2,",",Test: Spearman theta vs N per ha (pass if <= threshold),"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+gate_theta_land,0.11657869981701868,,2,",",Test: Spearman theta vs land (pass if |rho| < threshold),"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+gate_loo_pp,23.360031625634303,pp,1,",",Test: largest leave-one-out change in eu_gap (pass if < threshold),"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+gate_pass,0,,0,",",1 if all three tests pass; 0 means fallback B,"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+n_frontiers,1,,0,",",Frontiers used in the headline after merge rules,"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+pooled_headline,1,,0,",",1 if the pooled EU frontier is the headline (rule 3),"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+farms_represented,1046397.035465982,farms,0,",","Field-crop farms represented (SYS02, 2022-2024 mean)","FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+share_farms_dropped,13.186721274718222,%,1,",",Farms represented in field-crop cells dropped for missing variables,"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+median_n_ha,98.72642716955372,kg N/ha,0,",",Median mineral N per ha across cells,"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+share_on_frontier,48.27586206896552,%,0,",",Cells on their frontier (gap = 0),"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+dp_eu,15.56249999999999,%,1,",","EU fertiliser price index, mean Q1-Q2 2026 vs 2024 mean",Eurostat apri_pi_inq (fertilisers and soil improvers),2026-12-03 11:23
+dp_eu_n,21.65741272576425,%,1,",","EU nitrogen fertiliser index, same comparison (check)",Eurostat apri_pi_inq (fertilisers and soil improvers),2026-12-03 11:23
+yoy_q4_2025_eu,8.031191682218086,%,1,",","EU fertiliser index, Q4 2025 vs Q4 2024 (check against Eurostat news)",Eurostat apri_pi_inq (fertilisers and soil improvers),2026-12-03 11:23
+burden_median,1.572555887796098,%,1,",","Farm-weighted median first-round 2026 cost rise, % of FNVA","FSDN standard results, field crops, FADN regions, 2022-2024 and Eurostat apri_pi_inq (fertilisers and soil improvers)",2026-12-03 11:23
+burden_aggregate,3.5268520697000145,%,1,",","Aggregate first-round cost rise, % of FNVA (sums over farms represented)","FSDN standard results, field crops, FADN regions, 2022-2024 and Eurostat apri_pi_inq (fertilisers and soil improvers)",2026-12-03 11:23
+burden_median_unweighted,3.0979155476530873,%,1,",","Unweighted median across field-crop groups, % of FNVA","FSDN standard results, field crops, FADN regions, 2022-2024 and Eurostat apri_pi_inq (fertilisers and soil improvers)",2026-12-03 11:23
+burden_median_excl_pl,2.5077411432568204,%,1,",","Farm-weighted median excluding Poland, % of FNVA","FSDN standard results, field crops, FADN regions, 2022-2024 and Eurostat apri_pi_inq (fertilisers and soil improvers)",2026-12-03 11:23
+pl_farm_share,31.918668409765203,%,0,",",Poland's share of field-crop farms represented,"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+burden_aggregate_n,5.271458721174302,%,1,",","Sensitivity: aggregate cost rise with the nitrogen index, % of FNVA","FSDN standard results, field crops, FADN regions, 2022-2024 and Eurostat apri_pi_inq (fertilisers and soil improvers)",2026-12-03 11:23
+burden_median_n,2.844487057393554,%,1,",","Sensitivity: farm-weighted median with the nitrogen index, % of FNVA","FSDN standard results, field crops, FADN regions, 2022-2024 and Eurostat apri_pi_inq (fertilisers and soil improvers)",2026-12-03 11:23
+burden_median_fnva24,1.5247232294428374,%,1,",","Sensitivity: farm-weighted median, % of latest-year (2024) FNVA, groups with positive FNVA","FSDN standard results, field crops, FADN regions, 2022-2024 and Eurostat apri_pi_inq (fertilisers and soil improvers)",2026-12-03 11:23
+burden_aggregate_fnva24,3.9874789059598545,%,1,",","Sensitivity: aggregate, % of latest-year (2024) FNVA","FSDN standard results, field crops, FADN regions, 2022-2024 and Eurostat apri_pi_inq (fertilisers and soil improvers)",2026-12-03 11:23
+burden_median_ffi,1.958009713537562,%,1,",","Sensitivity: farm-weighted median, % of mean 2022-2024 family farm income","FSDN standard results, field crops, FADN regions, 2022-2024 and Eurostat apri_pi_inq (fertilisers and soil improvers)",2026-12-03 11:23
+burden_aggregate_ffi,5.678188433574773,%,1,",","Sensitivity: aggregate, % of mean 2022-2024 family farm income","FSDN standard results, field crops, FADN regions, 2022-2024 and Eurostat apri_pi_inq (fertilisers and soil improvers)",2026-12-03 11:23
+dp_eu_q2,19.98026315789474,%,1,",","EU fertiliser index, Q2 2026 vs 2024 mean",Eurostat apri_pi_inq (fertilisers and soil improvers),2026-12-03 11:23
+dp_eu_n_q2,28.00433977918182,%,1,",","EU nitrogen fertiliser index, Q2 2026 vs 2024 mean",Eurostat apri_pi_inq (fertilisers and soil improvers),2026-12-03 11:23
+share_dropped_covered,0.41716608293054414,%,1,",","Farms in dropped groups, within the member states covered","FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+ro_share_of_dropped,97.24212967126824,%,0,",",Romania's share of all field-crop farms in dropped groups,"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+burden_ms_min,-0.7904283995161429,%,1,",","Lowest member-state cost rise, % of FNVA","FSDN standard results, field crops, FADN regions, 2022-2024 and Eurostat apri_pi_inq (fertilisers and soil improvers)",2026-12-03 11:23
+burden_ms_max,11.87207875668807,%,1,",","Highest member-state cost rise, % of FNVA","FSDN standard results, field crops, FADN regions, 2022-2024 and Eurostat apri_pi_inq (fertilisers and soil improvers)",2026-12-03 11:23
+cost_rise_ha,27.478165318275533,EUR/ha,0,",","First-round 2026 fertiliser cost rise per ha (total cost rise / total ha, farms represented)","FSDN standard results, field crops, FADN regions, 2022-2024 and Eurostat apri_pi_inq (fertilisers and soil improvers)",2026-12-03 11:23
+cells_crop_basis,0,groups,0,",",Cells with burden in % of crop output (FNVA missing or not positive),"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+farms_above,516781.73049895145,farms,0,",",Farms in groups above the median burden,"FSDN standard results, field crops, FADN regions, 2022-2024 and Eurostat apri_pi_inq (fertilisers and soil improvers)",2026-12-03 11:23
+r2_max_change_eu_gap,23.360031625634303,pp,1,",","R2: largest change in eu_gap, leave one frontier cell out","FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+tonnes_reported,1,,0,",",1 if sample N reconciles with Eurostat (10-100%),"FSDN standard results, field crops, FADN regions, 2022-2024",2026-12-03 11:23
+t_ratio,63.11646480482395,%,0,",","Sample field-crop N as % of Eurostat mineral N, same countries",FSDN and Eurostat aei_fm_usefert,2026-12-03 11:23

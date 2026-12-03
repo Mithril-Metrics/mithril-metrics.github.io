@@ -1,0 +1,4 @@
+check,spearman
+theta vs N per ha (expect negative),0.037639759582176434
+theta vs land (expect near zero),0.11657869981701868
+theta vs crop output per kg N (expect positive),0.6100777698944431

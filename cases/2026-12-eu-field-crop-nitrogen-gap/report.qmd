@@ -4,11 +4,11 @@
 #   (2) LinkedIn post        output/linkedin_post.txt + output/linkedin_check.txt (section B)
 #   (3) technical note, 2-3 pages A4, brief.pdf (format: typst, section C): the place for more detail
 # Every number comes from output/key_numbers.csv through kn(); an unknown key stops the render.
-title: "How much of the 2026 fertiliser cost rise do EU field-crop farms face, and how much comes with nitrogen use above best practice?"
-description: "One-sentence teaser shown in the listing and in LinkedIn link previews."
+title: "How much do higher fertiliser prices in 2026 cost EU field-crop farms?"
+description: "At fertiliser prices of the first half of 2026, the 2024 fertiliser bill of EU field-crop farms would cost an extra 3.5% of their farm net value added, from -0.8% in Poland to 11.9% in Lithuania."
 author: "Pietro Sala"
-date: "2026-12-02"
-categories: ["Region: EU", "Method: DEA", "Theme: JRC"]
+date: "2026-12-03"
+categories: ["Region: EU", "Method: Descriptive", "Method: DEA", "Theme: JRC"]
 image: output/fig1_hero.png           # listing thumbnail + open-graph image
 draft: true                           # set to false to publish
 title-block-banner: true
@@ -74,60 +74,158 @@ code_url <- meta$links$code %||% paste0("https://github.com/Mithril-Metrics/mith
 ```{r}
 #| label: shared-text
 #| include: false
-# ---------------------------------------------------------------------------------
-# WRITE HERE ONCE. These strings feed the blog, the technical note (PDF) and the LinkedIn post.
-# Note-only strings (more detail than the blog): method_detail, robustness, references.
-method_detail <- "PLACEHOLDER: **one bolded sentence on what we compare.** Then *Data.*, *Model.*, *Inference.*, *Identification.* as short italic-labelled parts. 120-200 words."
-results_note <- c("PLACEHOLDER: **bolded key finding.** Then the estimate and its interval from kn(), in one or two short sentences.")
-robustness <- c("PLACEHOLDER: **bolded lead: what the check shows.** Then each check with its estimate and interval from kn().")
-references <- c("PLACEHOLDER: Author, A. (year). Title. *Outlet*. [link text](https://...)",
-                "PLACEHOLDER: one reference per element; each prints on its own line.")
-# Use k("key") for every number (k("key", unit = TRUE) adds the unit, abs = TRUE drops sign).
-# ---------------------------------------------------------------------------------
 question <- meta$question
+gates <- meta$plan$gates
+ms <- read.csv("output/tab_member_state.csv")
+cells <- read.csv("output/tab_cells.csv")
+msv <- function(geo, col) ms[[col]][ms$member_state == geo]
+pct <- function(x) paste0(formatC(x, format = "f", digits = 1), "%")
+pct_s <- function(x) paste0(ifelse(x > 0, "+", ""), formatC(x, format = "f", digits = 1), "%")
+# 2024 fertiliser bill as % of value added = cost rise (% of FNVA) / price change
+bill <- function(geo) paste0(round(100 * msv(geo, "cost_rise_pct_fnva") / msv(geo, "price_change_pct")), "%")
+fr <- cells[cells$geo == "FR" & !is.na(cells$burden), ]
+dp_min <- ms[which.min(ms$price_change_pct), ]
+farms_m <- formatC(kn_tbl$value[kn_tbl$key == "farms_represented"] / 1e6, format = "f", digits = 2)
+dp_max <- ms[which.max(ms$price_change_pct), ]
+eu_names <- c(AT = "Austria", BE = "Belgium", BG = "Bulgaria", CY = "Cyprus", CZ = "Czechia", DE = "Germany",
+              DK = "Denmark", EE = "Estonia", EL = "Greece", ES = "Spain", FI = "Finland", FR = "France",
+              HR = "Croatia", HU = "Hungary", IE = "Ireland", IT = "Italy", LT = "Lithuania", LU = "Luxembourg",
+              LV = "Latvia", MT = "Malta", NL = "Netherlands", PL = "Poland", PT = "Portugal", RO = "Romania",
+              SE = "Sweden", SI = "Slovenia", SK = "Slovakia")
+country <- function(geo) unname(eu_names[geo])
+dg_agri_url <- meta$hook$other_sources[[1]]$url
+estat_news_url <- meta$hook$other_sources[[2]]$url
+relief_url <- dg_agri_url
+plan_url <- "https://data.consilium.europa.eu/doc/document/ST-9437-2026-INIT/en/pdf"
 
 bottom_line <- paste0(
-  "Placeholder answer: X changed by ", k("example_change_pct", unit = TRUE),
-  " between ", k("example_period_start"), " and ", k("example_period_end"),
-  " across ", k("example_n_units", unit = TRUE), ". ",
-  "Second sentence: who is most affected, or how large this is in interpretable units."
+  "**At fertiliser prices of the first half of 2026, the 2024 fertiliser bill of EU field-crop farms ",
+  "would cost an extra ", k("burden_aggregate", unit = TRUE), " of their farm net value added**, ",
+  "about ", k("cost_rise_ha"), " euros per hectare. By member state the figure ranges from ",
+  k("burden_ms_min", unit = TRUE), " in Poland, where prices are below their 2024 average, to ",
+  k("burden_ms_max", unit = TRUE), " in Lithuania, and it is highest where fertiliser bills are large ",
+  "relative to value added. A nitrogen benchmark we also estimated failed its pre-set checks, so we ",
+  "report no estimate of nitrogen use above best practice."
+)
+
+key_figures <- list(
+  c(value = k("burden_aggregate", unit = TRUE),
+    label = "extra fertiliser cost, first half of 2026 vs 2024, as a share of farm net value added (EU field-crop farms)"),
+  c(value = paste0(k("burden_ms_min", unit = TRUE), " to ", k("burden_ms_max", unit = TRUE)),
+    label = "range across member states, Poland to Lithuania"),
+  c(value = paste0(k("cost_rise_ha"), " €/ha"),
+    label = "extra cost per hectare at 2024 quantities")
 )
 
 why_now <- paste0(
-  "Placeholder: the debate in one paragraph, with the date and the primary source ",
-  "(", meta$hook$primary_source$title %||% "primary source", ")."
+  "Eurostat's index of the prices EU farmers pay for fertilisers was ", k("yoy_q4_2025_eu", unit = TRUE),
+  " higher in the last quarter of 2025 than a year earlier, ",
+  "and DG AGRI reports that nitrogen fertiliser prices in April 2026 were 71% above their 2024 average. ",
+  "On 19 May 2026 the Commission adopted a Fertiliser Action Plan, which includes an assessment of how ",
+  "CBAM and ETS costs pass into the prices farmers pay; on 17 July 2026 member states approved ",
+  "€540 million of relief for farmers facing higher fertiliser and energy costs. ",
+  "**Both raise the same question: how large is the cost rise relative to what farms earn, and where is ",
+  "it largest?**"
 )
 
 method_plain <- paste0(
-  "Placeholder: we estimate a production frontier, which measures how far each country is ",
-  "from the best practice of comparable countries, using ... data for ... ."
+  "For ", k("n_cells_all"), " regional groups of commercial field-crop farms in ",
+  k("n_countries_all", unit = TRUE), ", representing about ", farms_m, " million farms, we take ",
+  "the 2024 fertiliser bill from the EU farm accounts (FSDN), raise it by the change in the national ",
+  "fertiliser price index between 2024 and the first half of 2026 (Eurostat), and divide the extra cost ",
+  "by the group's average 2022-2024 farm net value added, the income left to pay for labour, land and ",
+  "capital. **This is a first-round cost: it holds 2024 quantities fixed**, so it overstates the cost ",
+  "where farms buy less. We also tried to measure nitrogen use above the best comparable groups with a ",
+  "data envelopment frontier, a benchmark built from the groups that produce most with the least inputs."
 )
 
-findings <- c(                                   # 3 short findings, each with a number
-  paste0("Finding 1 with a number: ", k("example_change_pct", unit = TRUE)),
-  "Finding 2 with a number",
-  "Finding 3: heterogeneity (who/where)"
+sec1 <- paste0(
+  "**Across all field-crop farms covered, the extra cost equals ", k("burden_aggregate", unit = TRUE),
+  " of farm net value added.** This aggregate sums costs and value added over all farms, so large farm ",
+  "groups weigh more. The typical farm group faces less: the farm-weighted median is ",
+  k("burden_median", unit = TRUE), ", partly because about one farm in three (",
+  k("pl_farm_share", unit = TRUE), ") is in Poland, where fertiliser prices in the first half of 2026 ",
+  "were ", pct(abs(msv("PL", "price_change_pct"))), " below their 2024 average: the index fell during ",
+  "2024 and has been flat since. Without Poland the median is ", k("burden_median_excl_pl", unit = TRUE),
+  "; across groups, unweighted, it is ", k("burden_median_unweighted", unit = TRUE), "."
 )
 
-implications <- c(                               # conditional, neutral: if aim X, then Y; trade-off Z
-  "If the aim is X, then Y; the trade-off is Z.",
-  "If the aim is A, then B; the trade-off is C."
+sec2 <- paste0(
+  "**Where the fertiliser bill is large relative to value added, the same price rise costs much more.** ",
+  "In the Netherlands, prices rose by ", pct(msv("NL", "price_change_pct")), ", but the 2024 ",
+  "fertiliser bill of its field-crop farms equals about ", bill("NL"), " of their value added, so the ",
+  "extra cost is ", pct(msv("NL", "cost_rise_pct_fnva")), ". In Lithuania, prices rose by ",
+  pct(msv("LT", "price_change_pct")), " and the bill equals about ", bill("LT"), " of value added, ",
+  "which gives ", pct(msv("LT", "cost_rise_pct_fnva")), ". Finland (", pct(msv("FI", "cost_rise_pct_fnva")),
+  "), Sweden (", pct(msv("SE", "cost_rise_pct_fnva")), ") and France (", pct(msv("FR", "cost_rise_pct_fnva")),
+  ") follow. Within countries the spread is also wide: French regions range from ",
+  pct(min(fr$burden)), " to ", pct(max(fr$burden)), "."
 )
 
-caveats <- c(                                    # 3 honest, specific caveats
-  "Caveat 1 (identification).",
-  "Caveat 2 (measurement or aggregation).",
-  "Caveat 3 (external validity or data vintage)."
+sec3 <- paste0(
+  "**The nitrogen benchmark failed its pre-set checks, so we report no estimate of nitrogen use above ",
+  "best practice.** A first version compared farm groups growing very different crops, so we restricted ",
+  "it to the ", k("n_cells"), " groups in ", k("n_countries", unit = TRUE), " where ",
+  "cereals, oilseeds, protein crops and sugar beet make up at least 70% of crop output, and fixed three ",
+  "tests before running it again: efficiency should fall as nitrogen per hectare rises (rank correlation ",
+  "of ", gates$theta_vs_n_ha_max, " or lower), it should not track farm size, and dropping one group ",
+  "should not move the EU result by ", gates$loo_eu_gap_max_pp, " percentage points or more. ",
+  "Efficiency did not fall with nitrogen per hectare (", k("gate_theta_n_ha"), "), and dropping one group ",
+  "moved the result by up to ", k("gate_loo_pp"), " points; the farm-size test passed (",
+  k("gate_theta_land"), "). We expected a benchmark built on output value to pick up nitrogen use; with ",
+  "these data it does not. Remaining differences in crop mix and soils between regions are a possible ",
+  "reason, not tested here."
 )
 
-key_figures <- list(                             # 2-4 headline numbers shown as tiles under the bottom line
-  c(value = k("example_change_pct", unit = TRUE), label = "Placeholder: what this number measures"),
-  c(value = k("example_n_units"), label = "Placeholder: units covered")
+findings <- c(
+  paste0("The extra cost equals ", k("burden_aggregate", unit = TRUE), " of farm net value added across EU field-crop farms"),
+  paste0("From ", k("burden_ms_min", unit = TRUE), " (Poland) to ", k("burden_ms_max", unit = TRUE), " (Lithuania) by member state"),
+  "Highest where fertiliser bills are large relative to value added"
 )
+
+implications <- c(
+  paste0("If relief aims to offset the cost where it is largest relative to farm income, national price ",
+         "changes are a poor guide on their own: the burden also depends on the fertiliser bill relative to ",
+         "value added. The trade-off is that targeting large fertiliser bills directs more support ",
+         "to the most fertiliser-intensive farms, which pulls against the Action Plan's aim of more efficient ",
+         "nutrient use."),
+  paste0("If the planned assessment of CBAM and ETS costs is meant to show what farmers pay, national indices of ",
+         "prices paid by farmers are the closer measure. Between 2024 and the first half of 2026 they ranged from ",
+         pct_s(dp_min$price_change_pct), " (", country(dp_min$member_state), ") to ",
+         pct_s(dp_max$price_change_pct), " (", country(dp_max$member_state), "), around an EU average of ",
+         k("dp_eu", unit = TRUE, sign = TRUE), ". The trade-off is timeliness: these indices come with a lag, ",
+         "while market quotations are faster but can differ widely. DG AGRI's +71% for nitrogen in April 2026 ",
+         "compares with ", k("dp_eu_n_q2", unit = TRUE, sign = TRUE), " in Eurostat's nitrogen index for the ",
+         "second quarter; we do not test why they differ.")
+)
+
+caveats <- c(
+  paste0("First-round cost at 2024 quantities, using prices in the first half of 2026 against 2024 (",
+         k("dp_eu", unit = TRUE, sign = TRUE), ", all fertilisers). It overstates the cost where farms cut use ",
+         "and understates it if prices keep rising: in the second quarter of 2026 alone the EU index was ",
+         k("dp_eu_q2", unit = TRUE), " above 2024 (nitrogen ", k("dp_eu_n_q2", unit = TRUE), "). If all ",
+         "fertiliser spending followed nitrogen prices (", k("dp_eu_n", unit = TRUE, sign = TRUE),
+         "), the aggregate would be ", k("burden_aggregate_n", unit = TRUE), "."),
+  paste0("Relative to average 2022-2024 farm net value added, a choice made after a first run because 2024 ",
+         "values were near zero in some regions. Against 2024 alone (groups with positive 2024 values) the ",
+         "aggregate is ", k("burden_aggregate_fnva24", unit = TRUE), "; against family farm income, ",
+         k("burden_aggregate_ffi", unit = TRUE), "."),
+  paste0("Averages for commercial field-crop farms by region (FSDN), ", k("n_countries_all", unit = TRUE),
+         ". Romania (no nitrogen data in the public tables) and Malta are not covered; Romania accounts for ",
+         k("ro_share_of_dropped", unit = TRUE), " of field-crop farms in dropped groups, and within covered ",
+         "countries ", k("share_dropped_covered", unit = TRUE), " are dropped. Farms within a group differ, ",
+         "and the figures are not an allocation key for relief.")
+)
+
+# P9: technical note and LinkedIn
+method_detail <- "PLACEHOLDER (P9)."
+results_note <- c("PLACEHOLDER (P9).")
+robustness <- c("PLACEHOLDER (P9).")
+references <- c("PLACEHOLDER (P9).")
 
 author_slug <- gsub("[^a-z]+", "-", tolower(iconv(rmarkdown::metadata$author %||% "", to = "ASCII//TRANSLIT")))
 
-method_tag <- "Method: [e.g. stochastic frontier on a FAOSTAT country panel, 1995-2023]"
+method_tag <- "Method: PLACEHOLDER (P9)"
 hashtags   <- "#AgriculturalEconomics #FoodPolicy #[Topic] #[Region]"
 ```
 
@@ -150,7 +248,9 @@ cat('</div>\n')
 
 ## Why this matters now
 
-`r why_now` [Primary source](`r meta$hook$primary_source$url %||% "#"`).
+`r why_now` Sources: [Fertiliser Action Plan, COM(2026) 310](`r plan_url`),
+[Commission news, 19 May 2026](`r meta$hook$primary_source$url`), [DG AGRI fertiliser page](`r dg_agri_url`)
+and [Eurostat news, 19 May 2026](`r estat_news_url`).
 
 ## What we did
 
@@ -160,18 +260,19 @@ cat('</div>\n')
 
 ## What the data show
 
-### Section 1: finding-style subheading
+### The extra cost averages 3.5% of value added; the typical farm group faces less
 
-![](output/fig1_hero.png){fig-alt="ALT TEXT: describe what the hero chart shows and its main number, for screen readers." width="100%"}
+![](output/fig1_hero.png){fig-alt="Dot chart of the first-round fertiliser cost rise in the first half of 2026, as a share of farm net value added, for `r k("n_countries_all", unit = TRUE)`, with lines for the range across each country's regions and a dashed line at the EU aggregate of `r k("burden_aggregate", unit = TRUE)`. Lithuania, Finland, Sweden and France are highest; Bulgaria and Poland are below zero." width="100%"}
 
-**One bolded key sentence: the main result of this section, with its number from kn().** Then two
-or three short sentences: the interval, one robustness check, and what remains uncertain.
-<!-- Style (07_report_and_post_templates.md): concise and scientific; claim only what an estimate
-shows ("not clear" if the interval includes zero); label untested mechanisms ("we hypothesise",
-"untested here"); at most one bolded sentence per paragraph; no bold in the LinkedIn text. -->
+`r sec1`
 
+`r sec2`
 
-<!-- ### Section 2 ... (max 3 figures in total) -->
+### The nitrogen benchmark did not pass its checks
+
+![](output/fig2_benchmark_check.png){fig-alt="Scatter of efficiency scores against mineral nitrogen per hectare for `r k("n_cells")` arable farm groups. Scores do not fall as nitrogen per hectare rises: many groups with high nitrogen use are on the frontier, and several low-use groups score far below it." width="100%"}
+
+`r sec3`
 
 ## What this means for policy
 
@@ -329,8 +430,7 @@ bullets(c(src_brief, paste0("Code: [GitHub, Mithril-Metrics](", code_url, ")")))
 #| label: linkedin
 #| include: false
 # Section B: LinkedIn post, built from the same strings and key numbers.
-hook <- paste0("Placeholder hook with the surprising number: ",
-               k("example_change_pct", unit = TRUE), ".")
+hook <- "Placeholder hook (P9)."
 li <- paste0(
   hook, "\n\n",
   why_now, "\n\n",

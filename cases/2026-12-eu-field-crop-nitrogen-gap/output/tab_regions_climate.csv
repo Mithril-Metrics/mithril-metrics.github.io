@@ -1,0 +1,130 @@
+geo,region,group,check,note
+BE,(341) Vlaanderen,ATL,FALSE,NA
+BE,(343) Wallonie,CON,TRUE,Atlantic in the north and Continental in the south; check which is larger
+BG,(831) Severozapaden,CON,FALSE,Continental with Alpine and Black Sea
+BG,(832) Severen tsentralen,CON,FALSE,Continental with Alpine and Black Sea
+BG,(833) Severoiztochen,CON,FALSE,Continental with Alpine and Black Sea
+BG,(834) Yugozapaden,CON,FALSE,Continental with Alpine and Black Sea
+BG,(835) Yuzhen tsentralen,CON,FALSE,Continental with Alpine and Black Sea
+BG,(836) Yugoiztochen,CON,FALSE,Continental with Alpine and Black Sea
+CZ,(745) Czechia,CON,FALSE,NA
+DK,(370) Denmark,ATL,FALSE,Jutland (Atlantic) is the larger part
+DE,(15) Schleswig-Holstein/Hamburg,ATL,FALSE,NA
+DE,(30) Niedersachsen,ATL,FALSE,NA
+DE,(50) Nordrhein-Westfalen,ATL,TRUE,Atlantic lowlands; Continental in the south-east uplands
+DE,(60) Hessen,CON,FALSE,NA
+DE,(70) Rheinland-Pfalz,CON,FALSE,NA
+DE,(80) Baden-Württemberg,CON,FALSE,NA
+DE,(90) Bayern,CON,FALSE,NA
+DE,(100) Saarland,CON,FALSE,NA
+DE,(112) Brandenburg,CON,FALSE,NA
+DE,(113) Mecklenburg-Vorpommern,CON,FALSE,NA
+DE,(114) Sachsen,CON,FALSE,NA
+DE,(115) Sachsen-Anhalt,CON,FALSE,NA
+DE,(116) Thüringen,CON,FALSE,NA
+EE,(755) Estonia,ATL,FALSE,Boreal
+IE,(380) Ireland,ATL,FALSE,NA
+EL,(450) Makedonia-Thraki,MED,FALSE,Mediterranean covers most of each FADN region
+EL,(460) Ipiros-Peloponissos-Nissi Ioniou,MED,FALSE,Mediterranean covers most of each FADN region
+EL,(470) Thessalia,MED,FALSE,Mediterranean covers most of each FADN region
+EL,(480) Sterea Ellas-Nissi Egaeou-Kriti,MED,FALSE,Mediterranean covers most of each FADN region
+ES,(500) Galicia,ATL,FALSE,NA
+ES,(505) Asturias,ATL,FALSE,NA
+ES,(510) Cantabria,ATL,FALSE,NA
+ES,(515) País Vasco,ATL,FALSE,NA
+ES,(520) Navarra,MED,TRUE,Atlantic and Alpine in the north; Mediterranean in the south
+ES,(525) La Rioja,MED,FALSE,NA
+ES,(530) Aragón,MED,FALSE,NA
+ES,(535) Cataluña,MED,FALSE,NA
+ES,(540) Islas Baleares,MED,FALSE,NA
+ES,(545) Castilla y León,MED,FALSE,NA
+ES,(550) Madrid,MED,FALSE,NA
+ES,(555) Castilla-La Mancha,MED,FALSE,NA
+ES,(560) Comunidad Valenciana,MED,FALSE,NA
+ES,(565) Murcia,MED,FALSE,NA
+ES,(570) Extremadura,MED,FALSE,NA
+ES,(575) Andalucía,MED,FALSE,NA
+ES,(580) Canarias,MED,FALSE,Macaronesian
+FR,(121) Île-de-France,ATL,FALSE,NA
+FR,(131) Champagne-Ardenne,CON,FALSE,NA
+FR,(132) Picardie,ATL,FALSE,NA
+FR,(133) Haute-Normandie,ATL,FALSE,NA
+FR,(134) Centre,ATL,FALSE,NA
+FR,(135) Basse-Normandie,ATL,FALSE,NA
+FR,(136) Bourgogne,CON,TRUE,Continental with an Atlantic western fringe
+FR,(141) Nord-Pas-de-Calais,ATL,FALSE,NA
+FR,(151) Lorraine,CON,FALSE,NA
+FR,(152) Alsace,CON,FALSE,NA
+FR,(153) Franche-Comté,CON,FALSE,NA
+FR,(162) Pays de la Loire,ATL,FALSE,NA
+FR,(163) Bretagne,ATL,FALSE,NA
+FR,(164) Poitou-Charentes,ATL,FALSE,NA
+FR,(182) Aquitaine,ATL,FALSE,NA
+FR,(183) Midi-Pyrénées,ATL,TRUE,Atlantic with Alpine Pyrenees and some Mediterranean
+FR,(184) Limousin,ATL,FALSE,NA
+FR,(192) Rhône-Alpes,CON,FALSE,Alpine and Continental
+FR,(193) Auvergne,CON,TRUE,Continental and Atlantic
+FR,(201) Languedoc-Roussillon,MED,FALSE,NA
+FR,(203) Provence-Alpes-Côte d'Azur,MED,FALSE,NA
+FR,(204) Corse,MED,FALSE,NA
+FR,(205) Guadeloupe,EXCLUDE,FALSE,Outermost regions are outside the EEA map
+FR,(207) La Réunion,EXCLUDE,FALSE,Outermost regions are outside the EEA map
+HR,(861) Jadranska Hrvatska,MED,FALSE,NA
+HR,(862) Kontinentalna Hrvatska,CON,FALSE,NA
+IT,(221) Valle d'Aosta,CON,FALSE,Alpine and Continental
+IT,(222) Piemonte,CON,FALSE,Alpine and Continental
+IT,(230) Lombardia,CON,FALSE,Alpine and Continental
+IT,(241) Trentino,CON,FALSE,Alpine and Continental
+IT,(242) Alto Adige,CON,FALSE,Alpine and Continental
+IT,(243) Veneto,CON,FALSE,Alpine and Continental
+IT,(244) Friuli-Venezia Giulia,CON,FALSE,Alpine and Continental
+IT,(250) Liguria,MED,TRUE,Mediterranean coast with Continental or Alpine uplands
+IT,(260) Emilia-Romagna,CON,FALSE,Alpine and Continental
+IT,(270) Toscana,MED,TRUE,Mediterranean coast with Continental or Alpine uplands
+IT,(281) Marche,CON,TRUE,Continental and Mediterranean along the Apennines; check which is larger
+IT,(282) Umbria,CON,TRUE,Continental and Mediterranean along the Apennines; check which is larger
+IT,(291) Lazio,MED,FALSE,NA
+IT,(292) Abruzzo,CON,TRUE,Continental and Mediterranean along the Apennines; check which is larger
+IT,(301) Molise,CON,TRUE,Continental and Mediterranean along the Apennines; check which is larger
+IT,(302) Campania,MED,FALSE,NA
+IT,(303) Calabria,MED,FALSE,NA
+IT,(311) Puglia,MED,FALSE,NA
+IT,(312) Basilicata,MED,FALSE,NA
+IT,(320) Sicilia,MED,FALSE,NA
+IT,(330) Sardegna,MED,FALSE,NA
+CY,(740) Cyprus,MED,FALSE,NA
+LV,(770) Latvia,ATL,FALSE,Boreal
+LT,(775) Lithuania,ATL,FALSE,Boreal
+LU,(350) Luxembourg,CON,FALSE,NA
+HU,(764) Észak-Magyarország,CON,FALSE,Pannonian
+HU,(767) Alföld,CON,FALSE,Pannonian
+HU,(768) Dunántúl,CON,FALSE,Pannonian
+NL,(360) The Netherlands,ATL,FALSE,NA
+AT,(660) Austria,CON,FALSE,Alpine and Continental
+PL,(785) Pomorze i Mazury,CON,FALSE,NA
+PL,(790) Wielkopolska and Slask,CON,FALSE,NA
+PL,(795) Mazowsze i Podlasie,CON,FALSE,NA
+PL,(800) Malopolska i Pogórze,CON,FALSE,NA
+PT,(615) Norte e Centro,MED,FALSE,Atlantic only in the far north-west; Azores and Madeira Macaronesian
+PT,(630) Ribatejo e Oeste,MED,FALSE,Atlantic only in the far north-west; Azores and Madeira Macaronesian
+PT,(640) Alentejo e Algarve,MED,FALSE,Atlantic only in the far north-west; Azores and Madeira Macaronesian
+PT,(650) Açores e Madeira,MED,FALSE,Atlantic only in the far north-west; Azores and Madeira Macaronesian
+RO,(840) Nord-Est,CON,FALSE,Continental Pannonian Steppic Alpine Black Sea
+RO,(841) Sud-Est,CON,FALSE,Continental Pannonian Steppic Alpine Black Sea
+RO,(842) Sud-Muntenia,CON,FALSE,Continental Pannonian Steppic Alpine Black Sea
+RO,(843) Sud-Vest-Oltenia,CON,FALSE,Continental Pannonian Steppic Alpine Black Sea
+RO,(844) Vest,CON,FALSE,Continental Pannonian Steppic Alpine Black Sea
+RO,(845) Nord-Vest,CON,FALSE,Continental Pannonian Steppic Alpine Black Sea
+RO,(846) Centru,CON,FALSE,Continental Pannonian Steppic Alpine Black Sea
+RO,(847) Bucuresti-Ilfov,CON,FALSE,Continental Pannonian Steppic Alpine Black Sea
+SI,(820) Slovenia,CON,FALSE,Alpine and Continental; small Mediterranean coast
+SK,(810) Slovakia,CON,FALSE,NA
+FI,(670) Etelä-Suomi,ATL,FALSE,Boreal and Alpine
+FI,(680) Sisä-Suomi,ATL,FALSE,Boreal and Alpine
+FI,(690) Pohjanmaa,ATL,FALSE,Boreal and Alpine
+FI,(700) Pohjois-Suomi,ATL,FALSE,Boreal and Alpine
+SE,(710) Slättbyggdslän,ATL,FALSE,Boreal with Continental south and Alpine north
+SE,(720) Skogs- och mellanbygdslän,ATL,FALSE,Boreal with Continental south and Alpine north
+SE,(730) Län i norra Sverige,ATL,FALSE,Boreal with Continental south and Alpine north
+FR,(208) Antilles françaises,EXCLUDE,FALSE,Outermost regions are outside the EEA map
+FI,"(675) Pohjanmaa, Sisä-and Pohjois-Suomi",ATL,FALSE,Boreal and Alpine

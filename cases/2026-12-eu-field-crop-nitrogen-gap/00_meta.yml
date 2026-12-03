@@ -211,7 +211,8 @@ caveats_technical_note:
   - "No size-class split within regions."
   - "Index apri_pi_inq (2020 = 100, version 10.09.2026); Eurostat news cites apri_pi20_inq, which did not resolve on 2026-12-02."
   - "National-currency price indices applied to EUR values; exchange-rate effects not included."
-  - "DG AGRI nitrogen market price comparison (+71% vs 2024, April 2026): cite the exact DG AGRI page, or drop."
+  - "DG AGRI: nitrogen fertiliser prices in April 2026 71% above the 2024 average (checked on the DG AGRI fertiliser page, 2026-12-03); cited in the post."
+  - "Post caveat 2 (median and Poland) is in the results text of the post; caveat 5 (frontier estimated twice) is in its own results section."
 
 links:
   blog: "https://mithril-metrics.github.io/cases/2026-12-eu-field-crop-nitrogen-gap/report.html"

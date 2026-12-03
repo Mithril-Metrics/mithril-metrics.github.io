@@ -118,8 +118,8 @@ method_plain <- paste0(
   "We read each country against its own history, because coffee types, quality and the stage at ",
   "which prices are reported (cherry, parchment or green) differ. **Step 1:** multiply the national ",
   "farmgate price by the national yield to get gross revenue per hectare before costs, and remove ",
-  "inflation. **Step 2:** take every three-year stretch since 2000 (2000-03, 2001-04, and so on) and ",
-  "record the change: ", k("n_windows"), " stretches in ", k("n_countries"), " countries. ",
+  "inflation. **Step 2:** take every three-year period since 2000 (2000-03, 2001-04, and so on) and ",
+  "record the change: ", k("n_windows"), " periods in ", k("n_countries"), " countries. ",
   "**Step 3:** split each change into the farmgate price in dollars, the exchange rate after ",
   "inflation, and the yield. **Step 4:** ask what share of a country's swings would disappear if its ",
   "price stayed constant. Data: FAOSTAT farmgate prices and yields, World Bank inflation and exchange ",
@@ -134,9 +134,9 @@ sec1 <- paste0(
   ", El Salvador ", wf("slv"), " and Brazil ", wf("bra"), "; Colombia's ", wf("col"),
   " starts from a doubtful 2020 price. In Africa, Kenya ", wf("ken"), " and Côte d'Ivoire ",
   wf("civ"), "; in Asia, Indonesia ", wf("idn"), " and Viet Nam ", wf("vnm"), ". ",
-  "In ", k("n_worst_2000_03"), " countries the worst stretch ended in 2003, at the end of the ",
+  "In ", k("n_worst_2000_03"), " countries the worst period ended in 2003, at the end of the ",
   "1999-2002 price crisis, and in ", k("n_worst_2011_14"), " it was 2011-14, when prices fell and ",
-  "leaf rust hit Central America. Most stretches are milder. In the median country, a fall of ",
+  "leaf rust hit Central America. Most periods are milder. In the median country, a fall of ",
   k("med_p10_pct", abs = TRUE, unit = TRUE), " or worse happened in about one three-year period in ten ",
   "(95% interval ", k("med_p10_lo", unit = TRUE), " to ", k("med_p10_hi", unit = TRUE), "), a loss of about ",
   k("med_p10_usd", abs = TRUE), " US dollars per hectare at 2024 prices."
@@ -195,7 +195,7 @@ caveats <- c(
          "Colombia's 2020 price and El Salvador's identical 2020-22 prices pass it but look doubtful; ",
          "yields for Côte d'Ivoire and Honduras are often FAO estimates. Without the check, the fall seen in about one ",
          "three-year period in ten is ", k("unscreened_p10_pct", unit = TRUE), "."),
-  "Few observations: 6 to 22 three-year stretches per country, so country intervals are wide and we draw conclusions only from the overall picture.",
+  "Few observations: 6 to 22 three-year periods per country, so country intervals are wide and we draw conclusions only from the overall picture.",
   "Most of the worst falls come from two episodes, 2000-03 and 2011-14, so the counts describe those episodes, not how often such falls recur."
 )
 
@@ -213,7 +213,7 @@ method_detail <- paste0(
   "and official exchange rates, for ", k("n_countries"), " countries with at least 15 years of both ",
   "price and yield, 2000-2024. *Measure.* ln R = ln(P/FX) + ln FX - ln CPI + ln Y, so every change ",
   "splits exactly into the dollar farmgate price, the exchange rate net of inflation and the yield. ",
-  "*Windows.* All overlapping three-year changes whose two ends are observed (", k("n_windows"),
+  "*Windows (overlapping three-year periods).* All three-year changes whose two ends are observed (", k("n_windows"),
   "); windows that start or end in a year whose farmgate-to-world price ratio is more than twice or ",
   "less than half the country's median ratio are dropped (", k("n_flagged_years"), " country-years). ",
   "*Statistics.* Per country: 10th percentile, worst change, share of windows with a fall above 30%, ",

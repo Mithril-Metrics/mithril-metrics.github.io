@@ -43,7 +43,7 @@ names_tab <- distinct(tab, iso3, country, in_split) |>
 # Lines break at flagged years (open circles), so a doubtful price never looks like a crash.
 names_tab <- names_tab |>
   left_join(select(tab, iso3, n), by = "iso3") |>
-  mutate(panel = paste0(country, ifelse(in_split, "", "*"), "\n", n, " three-year windows"))
+  mutate(panel = paste0(country, ifelse(in_split, "", "*"), "\n", n, " three-year periods"))
 path <- d$panel |>
   group_by(iso3) |>
   mutate(index = 100 * exp(ln_r) / mean(exp(ln_r))) |>
@@ -91,7 +91,7 @@ p1 <- ggplot(path, aes(x = year, y = index)) +
                                   note = paste("Before costs, national averages, after inflation.",
                                                "* Yields mostly estimated by FAO. Open circles:",
                                                "farmgate price flagged by the data screen, not",
-                                               "used as a window start or end. Gaps: no data.")),
+                                               "used as a period start or end. Gaps: no data.")),
                    125)
   ) +
   theme_ac(base_size = 11) +

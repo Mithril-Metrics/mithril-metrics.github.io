@@ -11,8 +11,9 @@ question: >
   income, and how much of it comes with nitrogen use above the best comparable groups in their
   climate zone?
 bottom_line: null                 # written at the WRITE stage from key_numbers.csv
-status: draft                     # draft | red-teamed | published
+status: published                     # draft | red-teamed | published
 publish_at: "2026-12-07T11:00+01:00"   # scheduled by PS on 2026-12-07; hourly check publishes it
+published_at: "2026-12-07T10:02Z"
 
 hook:
   debate: >

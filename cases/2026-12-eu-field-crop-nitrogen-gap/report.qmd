@@ -7,10 +7,10 @@
 title: "How much do higher fertiliser prices in 2026 cost EU field-crop farms?"
 description: "At fertiliser prices of the first half of 2026, the 2024 fertiliser bill of EU field-crop farms would cost an extra 3.5% of their farm net value added, from -0.8% in Poland to 11.9% in Lithuania."
 author: "Pietro Sala"
-date: "2026-12-03"
+date: "2026-12-07"
 categories: ["Region: EU", "Method: DEA", "Theme: JRC"]
 image: output/fig1_hero.png           # listing thumbnail + open-graph image
-draft: true                           # set to false to publish
+draft: false                           # set to false to publish
 title-block-banner: true
 params:
   linkedin_max_chars: 1300

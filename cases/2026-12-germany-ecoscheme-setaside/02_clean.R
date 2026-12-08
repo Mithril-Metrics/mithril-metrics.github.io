@@ -148,8 +148,7 @@ og <- read_regio(latest("^regio[-_]41141-04-02-4.*\\.csv$"))
 cat("41141-04-02-4: years", unique(og$year), "| columns:\n")
 print(names(og))
 og <- filter(og, year == max(year))
-og_col <- grep("kolog", names(og), value = TRUE)
-og_col <- og_col[grepl("genutzte Fl", og_col) & grepl("\\bha\\b", og_col)][1]
+og_col <- grep("kologisch bewirtschaftete LF \\| ha$", names(og), value = TRUE)[1]
 cat("  organic LF (ha)        <-", og_col, "\n")
 og$organic_lf <- if (is.na(og_col)) NA_real_ else de_num(og[[og_col]])
 stopifnot("Census tables are from different years" =
@@ -163,11 +162,22 @@ cat("Census year", unique(census$year), "| Germany arable", format(census$arable
 land_key <- c("01" = "SH", "02" = "NI_HB_HH", "03" = "NI_HB_HH", "04" = "NI_HB_HH", "05" = "NW",
               "06" = "HE", "07" = "RP", "08" = "BW", "09" = "BY", "10" = "SL", "11" = "BB_BE",
               "12" = "BB_BE", "13" = "MV", "14" = "SN", "15" = "ST", "16" = "TH")
-land_arable <- census |>
+# A suppressed Land row is replaced by the sum of its districts (printed below)
+sum_or_na <- function(v) if (all(is.na(v))) NA_real_ else sum(v, na.rm = TRUE)
+from_kreise <- census |>
+  filter(nchar(key) == 5) |>
+  group_by(lkey = substr(key, 1, 2)) |>
+  summarise(arable_kreise = sum_or_na(arable_ha), n_missing = sum(is.na(arable_ha)), .groups = "drop")
+land_rows <- census |>
   filter(key %in% names(land_key)) |>
-  mutate(land = land_key[key]) |>
+  left_join(from_kreise, by = c("key" = "lkey")) |>
+  mutate(land = land_key[key],
+         source = if_else(is.na(arable_ha), "sum of districts", "Land row"),
+         arable_ha = coalesce(arable_ha, arable_kreise))
+print(select(land_rows, key, name, arable_ha, arable_kreise, n_missing, source))
+land_arable <- land_rows |>
   group_by(land) |>
-  summarise(arable_ha = sum(arable_ha, na.rm = TRUE), .groups = "drop")   # city states may be suppressed
+  summarise(arable_ha = sum_or_na(arable_ha), .groups = "drop")
 
 fsdn_region <- c("15" = "SH", "30" = "NI_HB_HH", "50" = "NW", "60" = "HE", "70" = "RP", "80" = "BW",
                  "90" = "BY", "100" = "SL", "112" = "BB_BE", "113" = "MV", "114" = "SN",
@@ -239,23 +249,36 @@ dist <- by |>
               summarise(across(c(wheat, barley, rape), \(v) mean(v, na.rm = TRUE)), .groups = "drop"),
             by = c("ags" = "key")) |>
   mutate(region = coalesce(merge$ags_target[match(ags, merge$ags_city)], ags))
+# Ratios of a merged region use only the parts where numerator and denominator are both reported
+pair_ratio <- function(num, den) {
+  ok <- !is.na(num) & !is.na(den)
+  if (!any(ok)) NA_real_ else sum(num[ok]) / sum(den[ok])
+}
 kreis <- dist |>
   group_by(region) |>
   summarise(n_parts = n(),
+            share = pair_ratio(oer1a_ha, arable_ha),
             oer1a_ha = sum(oer1a_ha, na.rm = TRUE),
+            lu_ha = pair_ratio(lu_gv, lf_ha),
+            arable_per_farm = pair_ratio(arable_ha, arable_farms),
+            organic_share = pair_ratio(organic_lf, lf_ha),
             across(c(wheat, barley, rape), \(v) weighted.mean(v, arable_ha, na.rm = TRUE)),
-            across(c(arable_ha, arable_farms, lf_ha, lu_gv, organic_lf), \(v) if (all(is.na(v))) NA_real_ else sum(v, na.rm = TRUE)),
+            arable_ha = sum_or_na(arable_ha),
             .groups = "drop") |>
   mutate(name = dist$name[match(region, dist$ags)],
-         rb = substr(region, 1, 3),
-         share = oer1a_ha / arable_ha,
-         lu_ha = lu_gv / lf_ha,
-         arable_per_farm = arable_ha / arable_farms,
-         organic_share = organic_lf / lf_ha)
+         rb = substr(region, 1, 3))
 cat("District regions:", nrow(kreis), "| share range", paste(round(100 * range(kreis$share), 2), collapse = " to "),
     "% | missing wheat", sum(is.na(kreis$wheat)), "| missing controls",
     sum(!complete.cases(select(kreis, lu_ha, arable_per_farm, organic_share))), "\n")
 print(summary(select(kreis, share, wheat, barley, rape, lu_ha, arable_per_farm, organic_share)))
+cat("District regions with a missing share:", paste(kreis$name[is.na(kreis$share)], collapse = "; "), "\n")
+for (v in c("share", "lu_ha", "arable_per_farm", "organic_share")) {
+  o <- order(kreis[[v]])
+  o <- o[!is.na(kreis[[v]][o])]
+  cat(sprintf("%-16s lowest: %s | highest: %s\n", v,
+              paste(sprintf("%s %.3g", kreis$name[head(o, 3)], kreis[[v]][head(o, 3)]), collapse = ", "),
+              paste(sprintf("%s %.3g", kreis$name[tail(o, 3)], kreis[[v]][tail(o, 3)]), collapse = ", ")))
+}
 
 saveRDS(list(laender = laender, fs = fs, kreis = kreis, dist = dist, census_year = unique(census$year)),
         "output/cache/clean.rds")

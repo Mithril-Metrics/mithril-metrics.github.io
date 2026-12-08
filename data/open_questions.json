@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-08",
   "note": "Public list of our OPEN backlog questions (short neutral titles) and our published answers. Kept in step with project-docs/pending_questions by Claude at P0, P0b, P2 and P10.",
   "questions": [
     {
@@ -171,6 +171,16 @@
       "id": "Q028",
       "title": "Do cuts to staple import tariffs reach consumer prices, and how fully?",
       "region": "Global"
+    },
+    {
+      "id": "Q044",
+      "title": "Which German pig farms are leaving, and how many would remain by 2035 at recent rates?",
+      "region": "EU"
+    },
+    {
+      "id": "Q045",
+      "title": "What carbon price would make rewetting drained grassland pay for EU dairy farms?",
+      "region": "EU"
     }
   ],
   "closed": [

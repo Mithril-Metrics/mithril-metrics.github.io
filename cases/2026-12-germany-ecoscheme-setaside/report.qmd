@@ -350,7 +350,7 @@ bullets(implications)
 
 ```{r}
 #| results: asis
-bullets(bold_first(caveats))
+bullets(caveats)
 ```
 :::
 

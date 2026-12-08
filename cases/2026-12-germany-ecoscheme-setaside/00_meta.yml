@@ -169,6 +169,25 @@ deviations:
       the Land and all districts) takes it from 41141-02-02-4 (same census); if that is also
       unpublished, the Land is excluded from Part A and the exclusion is reported.
     reason: "Gap in the published census tables, found at the first run of 02, before any result."
+  - date: "2026-12-08"
+    change: >
+      Field-crop margin computed per ha of UAA (SE135 / SE025 - SE284), not per ha of arable land
+      (SE026) as listed in the plan.
+    reason: >
+      SE284 (specific crop costs) is published per ha on the UAA basis, so output must use the same
+      denominator; field-crop farms are 85-95% arable. Implemented at P5 and not logged then;
+      found by the red team (P7).
+  - date: "2026-12-08"
+    change: >
+      R1 uses a price-free yield index (mean z-score of winter wheat, winter barley and winter
+      rapeseed yields) instead of a revenue index at fixed prices.
+    reason: "No district price series for Bavaria; fixed at P5 before results; logged at P7."
+  - date: "2026-12-08"
+    change: >
+      Red team (P7): level-led Fig 1 title and leave-one-out, west-only and east/west key numbers;
+      Fig 2 shows deviations from Regierungsbezirk means with the S2 slope and interval; S2 bounds
+      over the p10-p90 yield range; dropped district regions listed; guard on the district fallback.
+    reason: "Both red-team reviewers (PUBLISH WITH CAVEATS); reporting only, estimates unchanged."
 
 links:
   blog: "https://mithril-metrics.github.io/cases/2026-12-germany-ecoscheme-setaside/report.html"

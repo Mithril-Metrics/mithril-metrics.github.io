@@ -174,6 +174,8 @@ land_rows <- census |>
   mutate(land = land_key[key],
          source = if_else(is.na(arable_ha), "sum of districts", "Land row"),
          arable_ha = coalesce(arable_ha, arable_kreise))
+stopifnot("A Land row was replaced by an incomplete sum of districts" =
+            all(land_rows$n_missing[land_rows$source == "sum of districts" & !is.na(land_rows$arable_kreise)] == 0))
 # Second fallback: arable land from the crop table of the same census (41141-02-02-4)
 if (anyNA(land_rows$arable_ha)) {
   cr <- read_regio(latest("^regio[-_]41141-02-02-4.*\\.csv$"))

@@ -28,14 +28,9 @@ land_name <- c(SH = "Schleswig-Holstein", NI_HB_HH = "Lower Saxony (with HB, HH)
 la <- mutate(res$la, name = land_name[land])
 hi <- la[which.max(la$share_pct), ]
 lo <- la[which.min(la$share_pct), ]
-clear_a <- kv("rho_margin") < 0 && kv("p_margin") < 0.10
-title1 <- if (clear_a) {
-  sprintf("Set-aside covers a larger share of arable land in Länder with lower field-crop margins: %s in %s, %s in %s (2025)",
-          k("share_max", unit = TRUE), hi$name, k("share_min", unit = TRUE), lo$name)
-} else {
-  sprintf("Set-aside ranges from %s of arable land in %s to %s in %s, but not in step with field-crop margins (2025)",
-          k("share_max", unit = TRUE), hi$name, k("share_min", unit = TRUE), lo$name)
-}
+# Level-led title (P7): the gradient runs mainly between eastern and western L\u00e4nder
+title1 <- sprintf("Set-aside covered %s of German arable land in 2025, from %s in %s to %s in %s; shares are higher in the eastern L\u00e4nder, where field-crop margins are lower",
+                  k("de_share", unit = TRUE), k("share_min", unit = TRUE), lo$name, k("share_max", unit = TRUE), hi$name)
 tiers <- tibble(x = plan$premium_tiers,
                 lab = c("EUR 1,300: first 1%", "EUR 500: 1-2%", "EUR 300: 2-8%"))
 p1 <- ggplot(la, aes(margin_ha, share_pct)) +
@@ -55,32 +50,38 @@ p1 <- ggplot(la, aes(margin_ha, share_pct)) +
     y = "Set-aside (ÖR 1a), % of arable land",
     caption = wrap(source_caption(c("BT-Drs. 21/910 (preliminary 2025 applications)", paste0("Regionaldatenbank 41141-01-01-4 (", format(kv("census_year")), " census)"),
                                     "FSDN standard results, field-crop farms"),
-                                  note = paste(sprintf("Rhineland-Palatinate not shown: arable land not published in the %s census.", format(kv("census_year"))), "Point size: arable land. Dashed lines: federal premium per ha by share of a farm's arable land. Group means, not individual farms; the land set aside is usually poorer than average, so margins overstate what it earns.")), 115)
+                                  note = paste(sprintf("Spearman rank correlation with the margin %s, but %s without Brandenburg/Berlin and %s in the western L\u00e4nder alone.", k("rho_margin"), k("rho_no_bb"), k("rho_west")), sprintf("Rhineland-Palatinate not shown: arable land not published in the %s census.", format(kv("census_year"))), "Point size: arable land. Dashed lines: federal premium per ha by share of a farm's arable land. Group means, not individual farms; the land set aside is usually poorer than average, so margins overstate what it earns.")), 115)
   ) +
   theme_ac()
 save_fig(p1, "fig1_hero", height_px = 1200)
 
-# ---- Figure 2: Bavarian districts, share against wheat yield ----
+# ---- Figure 2: Bavarian districts, within administrative regions ----
+# Points are deviations from the Regierungsbezirk mean (what the fixed effects compare); the line
+# is the primary estimate (S2 average marginal effect) with its 95% interval, through the origin.
 kr <- res$kr
-clear_b <- kv("ame_s2_hi") < 0
-title2 <- if (clear_b) {
-  sprintf("Across Bavarian districts, higher wheat yields go with lower set-aside shares: %s percentage points less per 10 dt/ha",
+slope <- tibble(x = range(kr$wheat_dev, na.rm = TRUE)) |>
+  mutate(y = kv("ame_s2") / 10 * x, lo = kv("ame_s2_lo") / 10 * x, hi = kv("ame_s2_hi") / 10 * x)
+title2 <- if (kv("ame_s2_hi") < 0) {
+  sprintf("Within Bavaria's administrative regions, higher wheat yields go with lower set-aside shares: %s percentage points less per 10 dt/ha",
           k("ame_s2", abs = TRUE))
 } else {
-  "Across Bavarian districts, set-aside shares show no clear link with wheat yields once farm structure is held equal"
+  "Within Bavaria's administrative regions, set-aside shares show no clear link with wheat yields"
 }
-p2 <- ggplot(kr, aes(wheat, 100 * share)) +
+p2 <- ggplot(kr, aes(wheat_dev, share_dev)) +
+  geom_hline(yintercept = 0, colour = "grey70") +
+  geom_ribbon(data = slope, aes(x = x, ymin = pmin(lo, hi), ymax = pmax(lo, hi)), inherit.aes = FALSE,
+              fill = ac_palette(1), alpha = 0.15) +
   geom_point(aes(size = arable_ha / 1e3), colour = ac_palette(2)[2], alpha = 0.8) +
-  geom_line(data = res$curve, aes(wheat, 100 * share), colour = ac_palette(1), linewidth = 1) +
+  geom_line(data = slope, aes(x, y), colour = ac_palette(1), linewidth = 1) +
   scale_size_area(max_size = 6, guide = "none") +
   labs(
     title = wrap(title2, 62),
-    subtitle = wrap(sprintf("%s district regions. Line: fractional logit with region fixed effects and farm-structure controls; 95%% CI %s to %s pp per 10 dt/ha (Conley 50 km)",
-                            k("by_n"), k("ame_s2_lo"), k("ame_s2_hi")), 90),
-    x = "Winter wheat yield, dt per ha (2020-2024 mean)",
-    y = "Set-aside (ÖR 1a), % of arable land",
+    subtitle = wrap(sprintf("%s district regions. Line and band: primary estimate with region fixed effects and farm-structure controls, %s pp per 10 dt/ha (95%% CI %s to %s, Conley 50 km)",
+                            k("by_n"), k("ame_s2"), k("ame_s2_lo"), k("ame_s2_hi")), 90),
+    x = "Wheat yield vs regional mean, dt per ha (2020-2024)",
+    y = "Set-aside vs regional mean, pp",
     caption = wrap(source_caption(c("BY-LT Drs. 19/11969 (2025 applications)", paste0("Regionaldatenbank 41241-01-03-4, 41141 (", format(kv("census_year")), " census)")),
-                                  note = "Point size: arable land. Cities merged into their surrounding Landkreis. Association across districts, not a farm-level response."), 120)
+                                  note = "Points: district shares and yields as deviations from their Regierungsbezirk (administrative region) mean, which is the comparison the fixed effects make. Point size: arable land. Cities merged into their surrounding Landkreis. Association across districts, not a farm-level response."), 112)
   ) +
   theme_ac()
 save_fig(p2, "fig2_bavaria")

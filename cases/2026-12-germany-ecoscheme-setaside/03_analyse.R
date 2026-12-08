@@ -62,6 +62,33 @@ add("n_laender", nrow(la), "", 0, paste("L\u00e4nder in Part A; excluded (no pub
                                        if (length(cl$laender_dropped)) paste(cl$laender_dropped, collapse = ", ") else "none"), src_bt)
 readr::write_csv(la, "output/tab_laender.csv")
 
+# Robustness of the L\u00e4nder rank correlation (P7): drop one Land at a time; west only
+east <- c("BB_BE", "MV", "SN", "ST", "TH")
+sp <- function(d) {
+  t <- cor.test(d$share_pct, d$margin_ha, method = "spearman", exact = TRUE)
+  c(rho = unname(t$estimate), p = t$p.value)
+}
+loo <- bind_rows(lapply(la$land, function(l) {
+  r <- sp(la[la$land != l, ])
+  tibble(dropped = l, rho = r[["rho"]], p = r[["p"]])
+}))
+readr::write_csv(loo, "output/tab_laender_loo.csv")
+west <- sp(la[!la$land %in% east, ])
+no_bb <- loo[loo$dropped == "BB_BE", ]
+add("n_loo_p_above_05", sum(loo$p > 0.05), "", 0, "L\u00e4nder whose removal pushes the Spearman p-value above 0.05", src_fs)
+add("rho_no_bb", no_bb$rho, "", 2, "Spearman without Brandenburg/Berlin", src_fs)
+add("p_no_bb", no_bb$p, "", 2, "Exact p-value without Brandenburg/Berlin", src_fs)
+add("rho_west", west[["rho"]], "", 2, paste0("Spearman, western L\u00e4nder only (n = ", sum(!la$land %in% east), ")"), src_fs)
+add("p_west", west[["p"]], "", 2, "Exact p-value, western L\u00e4nder only", src_fs)
+add("p_margin_bonf", min(1, 2 * sp_margin$p.value), "", 2, "Spearman p-value, Bonferroni for two tests (margin, rent)", src_fs)
+add("share_east", mean(la$share_pct[la$land %in% east]), "%", 1, "Mean share, eastern L\u00e4nder (unweighted)", src_bt)
+add("share_west", mean(la$share_pct[!la$land %in% east]), "%", 1, "Mean share, western L\u00e4nder (unweighted)", src_bt)
+add("margin_east", mean(la$margin_ha[la$land %in% east]), "EUR/ha", 0, "Mean field-crop margin, eastern L\u00e4nder", src_fs)
+add("margin_west", mean(la$margin_ha[!la$land %in% east]), "EUR/ha", 0, "Mean field-crop margin, western L\u00e4nder", src_fs)
+bb <- la[la$land == "BB_BE", ]
+add("pay_share_bb", bb$pay_share_pct, "%", 1, "Brandenburg/Berlin share of 2024 \u00d6R 1a payments", src_bt)
+add("arable_share_bb", bb$arable_share_pct, "%", 1, "Brandenburg/Berlin share of arable land (L\u00e4nder in Part A)", src_bt)
+
 # ---- Part B: Bavarian districts ----
 # Centroids of the merged district regions, in km (UTM32)
 krs <- sf::st_read(list.files("data_raw/vg2500", pattern = "KRS\\.shp$", recursive = TRUE, full.names = TRUE),
@@ -85,6 +112,9 @@ kr <- cl$kreis |>
   mutate(yield10 = wheat / 10,
          yield_index = rowMeans(scale(cbind(wheat, barley, rape)), na.rm = TRUE))
 n_all <- nrow(kr)
+dropped_regions <- kr$name[is.na(kr$yield10) | is.na(kr$x_km) | is.na(kr$share)]
+cat("District regions without wheat yield, share or centroid:", paste(dropped_regions, collapse = "; "), "\n")
+readr::write_csv(tibble(region = dropped_regions), "output/tab_bavaria_dropped.csv")
 kr <- kr |>
   filter(!is.na(yield10), !is.na(x_km)) |>
   mutate(w = arable_ha / mean(arable_ha))          # weights for R2, on the estimation sample
@@ -185,6 +215,13 @@ for (s in c("S1", "S3", "R1", "R2")) {
 add("ame_s2_p10_p90", prim$ame_pp * (quantile(kr$wheat, 0.9) - quantile(kr$wheat, 0.1)) / 10, "pp", 2,
     "S2 effect scaled to the p10-p90 range of wheat yields", src_by)
 
+# The S2 interval scaled to the p10-p90 yield spread, and against the mean share
+spread10 <- (quantile(kr$wheat, 0.9) - quantile(kr$wheat, 0.1)) / 10
+add("ame_s2_lo_p10_p90", prim$lo * spread10, "pp", 2, "S2 95% CI lower, scaled to the p10-p90 yield range", src_by)
+add("ame_s2_hi_p10_p90", prim$hi * spread10, "pp", 2, "S2 95% CI upper, scaled to the p10-p90 yield range", src_by)
+add("ame_s2_lo_rel", 100 * prim$lo * spread10 / (100 * mean(kr$share)), "%", 0,
+    "S2 lower bound over the p10-p90 range, as % of the mean district share", src_by)
+
 # Fitted curve for the figure: average prediction over the sample, yield on a grid (S2)
 grid <- seq(min(kr$wheat), max(kr$wheat), length.out = 60)
 d2 <- kr[complete.cases(kr[, all.vars(as.formula(specs$S2$f))]), ]
@@ -194,5 +231,12 @@ curve <- tibble(wheat = grid, share = vapply(grid, function(g) {
   mean(predict(fits$S2, newdata = nd, type = "response"))
 }, numeric(1)))
 
-saveRDS(list(la = la, kr = kr, tab = tab, curve = curve, fits = fits), "output/cache/results.rds")
+# Within-region view for Fig 2: shares and yields as deviations from their Regierungsbezirk mean
+kr <- kr |>
+  group_by(rb) |>
+  mutate(share_dev = 100 * (share - mean(share, na.rm = TRUE)),
+         wheat_dev = wheat - mean(wheat, na.rm = TRUE)) |>
+  ungroup()
+
+saveRDS(list(la = la, kr = kr, tab = tab, curve = curve, fits = fits, loo = loo), "output/cache/results.rds")
 write_session_info("output")

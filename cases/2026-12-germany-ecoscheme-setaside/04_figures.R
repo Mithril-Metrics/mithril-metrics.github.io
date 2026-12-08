@@ -31,7 +31,7 @@ lo <- la[which.min(la$share_pct), ]
 # Level-led title (P7): the gradient runs mainly between eastern and western L\u00e4nder
 # One decimal throughout, to match the headline
 pct1 <- function(key) paste0(format(round(kv(key), 1), nsmall = 1), "%")
-title1 <- sprintf("Set-aside covered %s of German arable land in 2025, from %s in %s to %s in %s, and is higher in the east, where margins are lower",
+title1 <- sprintf("Set-aside covered %s of German arable land in 2025, from %s in %s to %s in %s, and is higher in the eastern L\u00e4nder, which also have lower margins and larger farms",
                   pct1("de_share"), pct1("share_min"), lo$name, pct1("share_max"), hi$name)
 tiers <- tibble(x = plan$premium_tiers,
                 lab = c("EUR 1,300: first 1%", "EUR 500: 1-2%", "EUR 300: 2-8%"))
@@ -52,11 +52,11 @@ p1 <- ggplot(la, aes(margin_ha, share_pct)) +
   scale_y_continuous(expand = expansion(mult = c(0.05, 0.12))) +
   labs(
     title = wrap(title1, 60),
-    x = "Field-crop gross margin, EUR per ha (2022-2024 mean; bar = range across years)",
+    x = "Field-crop gross margin, EUR per ha of farmland (UAA), 2022-2024 mean; bar = range",
     y = "Set-aside (ÖR 1a), % of arable land",
     caption = wrap(source_caption(c("BT-Drs. 21/910 (preliminary 2025 applications)", paste0("Regionaldatenbank 41141-01-01-4 (", format(kv("census_year")), " census)"),
                                     "FSDN standard results, field-crop farms"),
-                                  note = paste(sprintf("Spearman rank correlation with the margin %s, but %s without Brandenburg/Berlin, %s in the western and %s in the eastern L\u00e4nder alone.", k("rho_margin"), k("rho_no_bb"), k("rho_west"), k("rho_east")), sprintf("Rhineland-Palatinate not shown: arable land not published in the %s census.", format(kv("census_year"))), "Point size: arable land. Dashed lines: federal premium per ha by share of a farm's arable land. Group means, not individual farms; the land set aside is usually poorer than average, so margins overstate what it earns.")), 115)
+                                  note = paste(sprintf("Spearman rank correlation with the margin %s, but %s without Brandenburg/Berlin, %s in the western and %s in the eastern L\u00e4nder alone.", k("rho_margin"), k("rho_no_bb"), k("rho_west"), k("rho_east")), sprintf("Rhineland-Palatinate not shown: arable land not published in the %s census.", format(kv("census_year"))), "Point size: arable land. Dashed lines: federal premium per ha by share of a farm's arable land; a Land to the left of a line does not mean set-aside pays there. 2022 prices were unusually high. Group means, not individual farms; the land set aside is usually poorer than average, so margins overstate what it earns.")), 115)
   ) +
   theme_ac()
 save_fig(p1, "fig1_hero", height_px = 1200)
@@ -85,12 +85,12 @@ p2 <- ggplot(kr, aes(wheat_dev, share_dev)) +
   scale_size_area(max_size = 6, guide = "none") +
   labs(
     title = wrap(title2, 62),
-    subtitle = wrap(sprintf("%s district regions. Line and band: primary estimate with region fixed effects and farm-structure controls, %s pp per 10 dt/ha (95%% CI %s to %s, Conley 50 km)",
+    subtitle = wrap(sprintf("%s district regions. Line and band: primary estimate with region fixed effects and farm-structure controls, %s pp per 10 dt/ha (95%% CI %s to %s)",
                             k("by_n"), k("ame_s2"), k("ame_s2_lo"), k("ame_s2_hi")), 90),
     x = "Wheat yield vs regional mean, dt per ha (2020-2024)",
     y = "Set-aside vs regional mean, pp",
     caption = wrap(source_caption(c("BY-LT Drs. 19/11969 (2025 applications)", paste0("Regionaldatenbank 41241-01-03-4, 41141 (", format(kv("census_year")), " census)")),
-                                  note = sprintf("Points: district shares and yields as deviations from their Regierungsbezirk (administrative region) mean, which is the comparison the fixed effects make. Points are not adjusted for the farm-structure controls; without controls the estimate is %s pp per 10 dt/ha (95%% CI %s to %s). Point size: arable land. Cities merged into their surrounding Landkreis. Association across districts, not a farm-level response.", k("ame_s1"), k("ame_s1_lo"), k("ame_s1_hi"))), 112)
+                                  note = sprintf("Points: district shares and yields as deviations from their Regierungsbezirk (administrative region) mean, which is the comparison the fixed effects make. Points are not adjusted for the farm-structure controls; without controls the estimate is %s pp per 10 dt/ha (95%% CI %s to %s). The band shows uncertainty in the slope only, from the larger of robust and spatial (Conley 50 km) standard errors with a small-sample correction. Point size: arable land. Cities merged into their surrounding Landkreis. Association across districts, not a farm-level response.", k("ame_s1"), k("ame_s1_lo"), k("ame_s1_hi"))), 112)
   ) +
   theme_ac()
 save_fig(p2, "fig2_bavaria")

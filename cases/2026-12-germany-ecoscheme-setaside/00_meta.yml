@@ -196,6 +196,16 @@ deviations:
       interval with the larger of HC0 and Conley SEs added as key numbers; unused table
       41141-04-01-4 removed from the access log.
     reason: "Reporting and provenance only; estimates unchanged."
+  - date: "2026-12-08"
+    change: >
+      Sample rule logged: Bavarian district regions without a published wheat yield (7 Alpine and
+      grassland regions, listed in output/tab_bavaria_dropped.csv) are excluded from Part B; the
+      estimate covers arable Bavaria only. Second red team (P7) on the final run: reported Bavarian
+      intervals use the larger of the HC0 and Conley 50 km SEs, scaled by sqrt(n / (n - k)), with
+      t on n - k df (was Conley 50 km with normal critical values); leverage check without the
+      district region with the largest yield deviation; Fig 1 title and axis reworded; payments
+      total 2024 added.
+    reason: "Both reviewers PUBLISH WITH CAVEATS; the SE change widens the primary interval, point estimates unchanged."
 
 links:
   blog: "https://mithril-metrics.github.io/cases/2026-12-germany-ecoscheme-setaside/report.html"

@@ -46,7 +46,7 @@ add("de_share", de_share, "%", 2, "ÖR 1a as share of arable land, Germany", src
 add("share_max", hi$share_pct, "%", 1, paste("Highest Land share:", hi$land), src_bt)
 add("share_min", lo$share_pct, "%", 1, paste("Lowest Land share:", lo$land), src_bt)
 add("n_above_1", sum(la$above_1), "", 0, "Länder where ÖR 1a exceeds 1% of arable land", src_bt)
-add("n_above_2", sum(la$above_2), "", 0, "Länder where ÖR 1a exceeds 2% of arable land (EUR 300 tier in use)", src_bt)
+add("n_above_2", sum(la$above_2), "", 0, "Länder where ÖR 1a exceeds 2% of arable land (Land average; says nothing about individual farms)", src_bt)
 add("n_300_beats_margin", sum(la$gap_300 > 0), "", 0, "Länder where EUR 300/ha exceeds the mean field-crop margin", src_fs)
 add("n_500_beats_margin", sum(la$gap_500 > 0), "", 0, "Länder where EUR 500/ha exceeds the mean field-crop margin", src_fs)
 add("n_1300_beats_margin", sum(la$gap_1300 > 0), "", 0, "Länder where EUR 1,300/ha exceeds the mean field-crop margin", src_fs)
@@ -95,6 +95,8 @@ add("share_west", mean(la$share_pct[!la$land %in% east]), "%", 1, "Mean share, w
 add("margin_east", mean(la$margin_ha[la$land %in% east]), "EUR/ha", 0, "Mean field-crop margin, eastern L\u00e4nder", src_fs)
 add("margin_west", mean(la$margin_ha[!la$land %in% east]), "EUR/ha", 0, "Mean field-crop margin, western L\u00e4nder", src_fs)
 bb <- la[la$land == "BB_BE", ]
+# Parsed sum of Anlage 2 (all 13 L\u00e4nder units), asserted equal to this check value in 02_clean.R
+add("pay_total_2024", plan$checks$oer1a_eur_de_2024 / 1e6, "EUR m", 0, "\u00d6R 1a payments 2024, Germany (BT-Drs. 21/910, Anlage 2)", src_bt)
 add("pay_share_bb", bb$pay_share_pct, "%", 1, "Brandenburg/Berlin share of 2024 \u00d6R 1a payments", src_bt)
 add("arable_share_bb", bb$arable_share_pct, "%", 1, "Brandenburg/Berlin share of arable land (L\u00e4nder in Part A)", src_bt)
 
@@ -184,15 +186,21 @@ for (s in names(specs)) {
   res <- lapply(c(hc0 = 0, conley50 = 50, conley100 = 100), function(c) {
     ame(m, sp$var, conley_vcov(m, d$x_km, d$y_km, c))
   })
-  tab[[s]] <- tibble(spec = s, regressor = sp$var, n = nrow(d), weighted = !is.null(sp$w),
+  tab[[s]] <- tibble(spec = s, regressor = sp$var, n = nrow(d), k = length(coef(m)), weighted = !is.null(sp$w),
                      ame_pp = 100 * res$conley50[["est"]],
                      se_hc0 = 100 * res$hc0[["se"]],
                      se_conley50 = 100 * res$conley50[["se"]],
                      se_conley100 = 100 * res$conley100[["se"]])
 }
+# Reported interval (P7): the larger of the HC0 and Conley 50 km SEs, scaled by sqrt(n / (n - k)),
+# with t critical values on n - k degrees of freedom. Region fixed effects can make neighbouring
+# residuals negatively correlated, so the Conley SE alone is not conservative here.
 tab <- bind_rows(tab) |>
-  mutate(lo = ame_pp - 1.96 * se_conley50,
-         hi = ame_pp + 1.96 * se_conley50,
+  mutate(df = n - k,
+         se_main = pmax(se_hc0, se_conley50) * sqrt(n / df),
+         lo = ame_pp - qt(0.975, df) * se_main,
+         hi = ame_pp + qt(0.975, df) * se_main,
+         p_main = 2 * pt(-abs(ame_pp / se_main), df),
          p_conley50 = 2 * pnorm(-abs(ame_pp / se_conley50)))
 print(tab)
 readr::write_csv(tab, "output/tab_models.csv")
@@ -210,10 +218,6 @@ add("by_oer1a_districts", cl$by_oer1a_districts, "ha", 0, "Sum of ÖR 1a over Ba
 add("by_oer1a_federal", la$oer1a_ha_2025[la$land == "BY"], "ha", 0, "ÖR 1a in Bavaria, BT-Drs. 21/910", src_bt)
 add("by_oer1a_diff_pct", 100 * (cl$by_oer1a_districts / la$oer1a_ha_2025[la$land == "BY"] - 1), "%", 1,
     "Bavarian district sum relative to the federal figure for Bavaria", src_by)
-# Robust (HC0) vs spatial (Conley 50 km) SEs: interval with the larger of the two
-prim_se <- max(tab$se_hc0[tab$spec == "S2"], tab$se_conley50[tab$spec == "S2"])
-add("ame_s2_lo_maxse", tab$ame_pp[tab$spec == "S2"] - 1.96 * prim_se, "pp", 2, "S2 95% CI lower, larger of HC0 and Conley 50 km SE", src_by)
-add("ame_s2_hi_maxse", tab$ame_pp[tab$spec == "S2"] + 1.96 * prim_se, "pp", 2, "S2 95% CI upper, larger of HC0 and Conley 50 km SE", src_by)
 add("n_conley_below_hc0", sum(tab$se_conley50 < tab$se_hc0), "", 0, "Specifications where the Conley 50 km SE is below the HC0 SE", src_by)
 add("by_n_all", n_all, "", 0, "Bavarian district regions after merging cities", src_by)
 add("by_mean_share", 100 * mean(kr$share), "%", 2, "Mean ÖR 1a share of arable land, Bavarian district regions", src_by)
@@ -221,13 +225,14 @@ add("by_share_max", 100 * max(kr$share), "%", 1, "Highest district share, Bavari
 add("by_wheat_p10", quantile(kr$wheat, 0.1), "dt/ha", 0, "10th percentile of mean wheat yield, districts", src_by)
 add("by_wheat_p90", quantile(kr$wheat, 0.9), "dt/ha", 0, "90th percentile of mean wheat yield, districts", src_by)
 add("ame_s2", prim$ame_pp, "pp", 2, "S2 (primary): change in share per 10 dt/ha wheat yield", src_by)
-add("ame_s2_lo", prim$lo, "pp", 2, "S2 95% CI lower, Conley 50 km", src_by)
-add("ame_s2_hi", prim$hi, "pp", 2, "S2 95% CI upper, Conley 50 km", src_by)
-add("p_s2", prim$p_conley50, "", 3, "S2 p-value, Conley 50 km", src_by)
+add("ame_s2_lo", prim$lo, "pp", 2, "S2 95% CI lower (larger of HC0 and Conley 50 km SE, df-corrected, t)", src_by)
+add("ame_s2_hi", prim$hi, "pp", 2, "S2 95% CI upper (larger of HC0 and Conley 50 km SE, df-corrected, t)", src_by)
+add("p_s2", prim$p_main, "", 3, "S2 p-value (larger SE, df-corrected, t)", src_by)
+add("df_s2", prim$df, "", 0, "S2 residual degrees of freedom (n - k)", src_by)
 add("se_s2_c100", prim$se_conley100, "pp", 2, "S2 SE, Conley 100 km", src_by)
 for (s in c("S1", "S3", "R1", "R2")) {
   r <- tab[tab$spec == s, ]
-  add(paste0("ame_", tolower(s)), r$ame_pp, "pp", 2, paste(s, "average marginal effect (Conley 50 km)"), src_by)
+  add(paste0("ame_", tolower(s)), r$ame_pp, "pp", 2, paste(s, "average marginal effect"), src_by)
   add(paste0("ame_", tolower(s), "_lo"), r$lo, "pp", 2, paste(s, "95% CI lower"), src_by)
   add(paste0("ame_", tolower(s), "_hi"), r$hi, "pp", 2, paste(s, "95% CI upper"), src_by)
 }
@@ -241,6 +246,8 @@ add("ame_s2_lo_p10_p90", prim$lo * spread10, "pp", 2, "S2 95% CI lower, scaled t
 add("ame_s2_hi_p10_p90", prim$hi * spread10, "pp", 2, "S2 95% CI upper, scaled to the p10-p90 yield range", src_by)
 add("ame_s2_lo_rel", 100 * prim$lo * spread10 / (100 * mean(kr$share)), "%", 0,
     "S2 lower bound over the p10-p90 range, as % of the mean district share", src_by)
+add("ame_s2_hi_rel", 100 * prim$hi * spread10 / (100 * mean(kr$share)), "%", 0,
+    "S2 upper bound over the p10-p90 range, as % of the mean district share", src_by)
 
 # Fitted curve for the figure: average prediction over the sample, yield on a grid (S2)
 grid <- seq(min(kr$wheat), max(kr$wheat), length.out = 60)
@@ -250,6 +257,27 @@ curve <- tibble(wheat = grid, share = vapply(grid, function(g) {
   nd$yield10 <- g / 10
   mean(predict(fits$S2, newdata = nd, type = "response"))
 }, numeric(1)))
+
+# Leverage check (P7): S2 without the district region farthest from its Regierungsbezirk mean yield
+lev <- kr |>
+  group_by(rb) |>
+  mutate(dev = wheat - mean(wheat)) |>
+  ungroup()
+lev_name <- lev$name[which.max(abs(lev$dev))]
+d_lev <- kr[kr$name != lev_name, ]
+d_lev <- d_lev[complete.cases(d_lev[, all.vars(as.formula(specs$S2$f))]), ]
+m_lev <- frac_logit(as.formula(specs$S2$f), d_lev)
+k_lev <- length(coef(m_lev))
+a_lev <- lapply(c(0, 50), function(c) ame(m_lev, "yield10", conley_vcov(m_lev, d_lev$x_km, d_lev$y_km, c)))
+se_lev <- 100 * max(a_lev[[1]][["se"]], a_lev[[2]][["se"]]) * sqrt(nrow(d_lev) / (nrow(d_lev) - k_lev))
+est_lev <- 100 * a_lev[[1]][["est"]]
+q_lev <- qt(0.975, nrow(d_lev) - k_lev)
+cat("Leverage check: S2 without", lev_name, sprintf("(%.1f dt/ha from its regional mean): %.3f pp [%.3f, %.3f]\n",
+    lev$dev[which.max(abs(lev$dev))], est_lev, est_lev - q_lev * se_lev, est_lev + q_lev * se_lev))
+add("ame_s2_nolev", est_lev, "pp", 2, paste("S2 without", lev_name, "(largest yield deviation from its regional mean)"), src_by)
+add("ame_s2_nolev_lo", est_lev - q_lev * se_lev, "pp", 2, "S2 without that district, 95% CI lower", src_by)
+add("ame_s2_nolev_hi", est_lev + q_lev * se_lev, "pp", 2, "S2 without that district, 95% CI upper", src_by)
+add("lev_dev", lev$dev[which.max(abs(lev$dev))], "dt/ha", 0, paste("Wheat yield of", lev_name, "vs its regional mean"), src_by)
 
 # Within-region view for Fig 2: shares and yields as deviations from their Regierungsbezirk mean
 kr <- kr |>

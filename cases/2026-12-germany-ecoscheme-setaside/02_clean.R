@@ -52,7 +52,7 @@ parse_bt <- function(lines) {
   tibble(land = r25$land, oer1a_ha_2025 = vapply(r25$nums, `[`, numeric(1), 6)) |>
     left_join(tibble(land = r24$land, oer1a_eur_2024 = vapply(r24$nums, `[`, numeric(1), 4)), by = "land")
 }
-bt <- parse_bt(unlist(strsplit(pdftools::pdf_text(latest("^bt_drs_21_910.*\\.pdf$")), "\n")))
+bt <- parse_bt(unlist(strsplit(pdftools::pdf_text(latest("^bt[-_]drs[-_]21[-_]910.*\\.pdf$")), "\n")))
 cat("BT 21/910: ÖR 1a 2025 sum", format(sum(bt$oer1a_ha_2025), big.mark = ","), "ha; 2024 payments sum",
     format(sum(bt$oer1a_eur_2024), big.mark = ","), "EUR\n")
 stopifnot("ÖR 1a 2025 hectares do not add up to the published total" =
@@ -73,7 +73,7 @@ parse_by <- function(lines) {
   d |>
     transmute(ags = paste0("09", code), name, oer1a_ha)
 }
-by <- parse_by(unlist(strsplit(pdftools::pdf_text(latest("^bylt_drs_19_11969.*\\.pdf$")), "\n")))
+by <- parse_by(unlist(strsplit(pdftools::pdf_text(latest("^bylt[-_]drs[-_]19[-_]11969.*\\.pdf$")), "\n")))
 cat("BY 19/11969:", nrow(by), "districts | ÖR 1a sum", format(sum(by$oer1a_ha, na.rm = TRUE), big.mark = ","),
     "ha | Anlage 4 BY:", format(plan$checks$oer1a_ha_by_2025, big.mark = ","), "ha | missing", sum(is.na(by$oer1a_ha)), "\n")
 stopifnot("Expected 96 Bavarian districts" = nrow(by) == 96,
@@ -124,7 +124,7 @@ col_num <- function(d, pattern, what, n = 1, dash = 0) {
   de_num(d[[hit[n]]], dash = dash)
 }
 
-lu <- read_regio(latest("^regio_41141-01-01-4.*\\.csv$"))
+lu <- read_regio(latest("^regio[-_]41141-01-01-4.*\\.csv$"))
 cat("41141-01-01-4: years", unique(lu$year), "| columns:\n")
 print(names(lu))
 arable_cols <- grep("Ackerland", names(lu), value = TRUE)
@@ -139,11 +139,11 @@ census <- lu |>
             arable_farms = de_num(.data[[arable_farm_col]]),
             lf_ha = col_num(filter(lu, year == max(year)), "^Landwirtschaftlich genutzte Fl", "LF (ha)"))
 
-lv <- read_regio(latest("^regio_41141-03-02-4.*\\.csv$"))
+lv <- read_regio(latest("^regio[-_]41141-03-02-4.*\\.csv$"))
 cat("41141-03-02-4: years", unique(lv$year), "\n")
 lv <- filter(lv, year == max(year))
 lv$lu_gv <- col_num(lv, "GV", "livestock units (GV)")
-og <- read_regio(latest("^regio_41141-04-01-4.*\\.csv$"))
+og <- read_regio(latest("^regio[-_]41141-04-01-4.*\\.csv$"))
 cat("41141-04-01-4: years", unique(og$year), "\n")
 og <- filter(og, year == max(year))
 og$organic_lf <- col_num(og, "LF in Betrieben mit ökologischem Landbau", "organic LF (ha)")

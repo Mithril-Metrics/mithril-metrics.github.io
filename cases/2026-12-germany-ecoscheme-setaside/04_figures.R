@@ -44,16 +44,18 @@ p1 <- ggplot(la, aes(margin_ha, share_pct)) +
             size = 3, colour = "grey35") +
   geom_errorbarh(aes(xmin = margin_min, xmax = margin_max), height = 0, colour = "grey70") +
   geom_point(aes(size = arable_ha / 1e3), colour = ac_palette(1)) +
-  geom_text(aes(label = name), size = 3, vjust = -1.1, check_overlap = TRUE) +
+  ggrepel::geom_text_repel(aes(label = name), size = 3, seed = 10, min.segment.length = 0.3,
+                           box.padding = 0.4, max.overlaps = Inf) +
   scale_size_area(max_size = 7, guide = "none") +
-  scale_x_continuous(limits = c(0, NA), labels = scales::label_comma()) +
+  scale_x_continuous(limits = c(0, 2800), breaks = seq(0, 2500, 500), labels = scales::label_comma()) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.12))) +
   labs(
     title = wrap(title1, 62),
     x = "Field-crop gross margin, EUR per ha (2022-2024 mean; bar = range across years)",
     y = "Set-aside (ÖR 1a), % of arable land",
-    caption = wrap(source_caption(c("BT-Drs. 21/910 (preliminary 2025 applications)", "Regionaldatenbank 41141-01-01-4 (2023 census)",
+    caption = wrap(source_caption(c("BT-Drs. 21/910 (preliminary 2025 applications)", paste0("Regionaldatenbank 41141-01-01-4 (", format(kv("census_year")), " census)"),
                                     "FSDN standard results, field-crop farms"),
-                                  note = "Point size: arable land. Dashed lines: federal premium per ha by share of a farm's arable land. Group means, not individual farms; the land set aside is usually poorer than average, so margins overstate what it earns."), 120)
+                                  note = paste(sprintf("Rhineland-Palatinate not shown: arable land not published in the %s census.", format(kv("census_year"))), "Point size: arable land. Dashed lines: federal premium per ha by share of a farm's arable land. Group means, not individual farms; the land set aside is usually poorer than average, so margins overstate what it earns.")), 115)
   ) +
   theme_ac()
 save_fig(p1, "fig1_hero", height_px = 1200)
@@ -77,7 +79,7 @@ p2 <- ggplot(kr, aes(wheat, 100 * share)) +
                             k("by_n"), k("ame_s2_lo"), k("ame_s2_hi")), 90),
     x = "Winter wheat yield, dt per ha (2020-2024 mean)",
     y = "Set-aside (ÖR 1a), % of arable land",
-    caption = wrap(source_caption(c("BY-LT Drs. 19/11969 (2025 applications)", "Regionaldatenbank 41241-01-03-4, 41141 (2023 census)"),
+    caption = wrap(source_caption(c("BY-LT Drs. 19/11969 (2025 applications)", paste0("Regionaldatenbank 41241-01-03-4, 41141 (", format(kv("census_year")), " census)")),
                                   note = "Point size: arable land. Cities merged into their surrounding Landkreis. Association across districts, not a farm-level response."), 120)
   ) +
   theme_ac()

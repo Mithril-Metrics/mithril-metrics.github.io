@@ -9,7 +9,7 @@ options(acutils.data_dir = "data_raw", timeout = 600)
 if (!requireNamespace("acutils", quietly = TRUE)) {
   stop("Install acutils first: remotes::install_github('Mithril-Metrics/mithril-metrics.github.io', subdir = 'acutils')")
 }
-needed <- c("dplyr", "tidyr", "readr", "readxl", "ggplot2", "yaml", "svglite", "knitr",
+needed <- c("dplyr", "tidyr", "readr", "readxl", "ggplot2", "ggrepel", "yaml", "svglite", "knitr",
             "pdftools", "sf", "httr")
 missing <- needed[!vapply(needed, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing)) {

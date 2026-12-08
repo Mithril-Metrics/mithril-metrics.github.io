@@ -68,7 +68,7 @@ sources:
     licence: "Commission reuse policy (CC BY 4.0)"
   - name: "Regionaldatenbank Deutschland, Agrarstrukturerhebung (agricultural census), Kreise"
     provider: "Statistische Ämter des Bundes und der Länder"
-    table: "41141-01-01-4 (farms and LF by land use: arable land); 41141-03-02-4 (livestock, GV); 41141-04-01-4 (LF of organic farms); latest census year via the no-login downloader"
+    table: "41141-01-01-4 (farms and LF by land use: arable land); 41141-03-02-4 (livestock, GV); 41141-04-02-4 (farms and LF, of which organic); Landwirtschaftszählung 2020 via the no-login downloader"
     url: "https://www.regionalstatistik.de/genesisws/downloader/00/tables/"
     version: null
     accessed: null
@@ -135,7 +135,7 @@ plan:
     oer1a_eur_de_2024: 209251376         # sum of Anlage 2
     oer1a_ha_by_2025: 37442              # Bavaria in Anlage 4; district sum must be within 10%
   bavaria:
-    outcome: "ÖR 1a ha / arable ha (census), cities merged into their Landkreis (city_merge.csv)"
+    outcome: "ÖR 1a ha / arable ha (2020 census), cities merged into their Landkreis (city_merge.csv)"
     regressor: "winter wheat yield, 2020-2024 mean, dt/ha, in units of 10 dt/ha"
     controls: ["livestock units per ha LF", "arable ha per farm with arable land", "organic share of LF"]
     controls_rule: "a control without a district table is dropped and the omission reported"
@@ -153,7 +153,16 @@ plan:
   part_a_test: "Spearman rank correlation of the 2025 share with the 2022-2024 margin (and rent), exact p-value, n = 13"
   fallback: "Spearman + weighted OLS for Part B if parsing overruns (logged as a deviation if used)"
 
-deviations: []
+deviations:
+  - date: "2026-12-08"
+    change: >
+      Arable land, farm structure, livestock and organic share from the 2020 full agricultural
+      census (Landwirtschaftszählung) instead of the 2023 survey, for Länder and districts alike;
+      organic area from table 41141-04-02-4.
+    reason: >
+      District results are published only for the 2020 full census (the 2023 survey is a sample);
+      the no-login downloader returns 2020 for 41141-01-01-4 and 41141-03-02-4. Found at the first
+      run of 02, before any result.
 
 links:
   blog: "https://mithril-metrics.github.io/cases/2026-12-germany-ecoscheme-setaside/report.html"

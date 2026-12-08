@@ -43,7 +43,8 @@ by <- get_file("bylt_drs_19_11969", "pdf",
 
 # Census tables, latest year only (the guest API needs a login; the CSV downloader does not)
 dl <- "https://www.regionalstatistik.de/genesisws/downloader/00/tables/"
-census <- c(land_use = "41141-01-01-4", livestock = "41141-03-02-4", organic = "41141-04-01-4")
+# District results exist only for the 2020 full census (the 2023 survey is a sample)
+census <- c(land_use = "41141-01-01-4", livestock = "41141-03-02-4", organic = "41141-04-02-4")
 for (nm in names(census)) {
   p <- get_file(paste0("regio_", census[[nm]]), "csv", paste0(dl, census[[nm]], "_00.csv"),
                 paste("Regionaldatenbank", census[[nm]]))

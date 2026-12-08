@@ -140,13 +140,20 @@ census <- lu |>
             lf_ha = col_num(filter(lu, year == max(year)), "^Landwirtschaftlich genutzte Fl", "LF (ha)"))
 
 lv <- read_regio(latest("^regio[-_]41141-03-02-4.*\\.csv$"))
-cat("41141-03-02-4: years", unique(lv$year), "\n")
+cat("41141-03-02-4: years", unique(lv$year), "| columns:\n")
+print(names(lv))
 lv <- filter(lv, year == max(year))
-lv$lu_gv <- col_num(lv, "GV", "livestock units (GV)")
-og <- read_regio(latest("^regio[-_]41141-04-01-4.*\\.csv$"))
-cat("41141-04-01-4: years", unique(og$year), "\n")
+lv$lu_gv <- col_num(lv, "\\| GV$", "livestock units (GV)")       # unit row says GV
+og <- read_regio(latest("^regio[-_]41141-04-02-4.*\\.csv$"))
+cat("41141-04-02-4: years", unique(og$year), "| columns:\n")
+print(names(og))
 og <- filter(og, year == max(year))
-og$organic_lf <- col_num(og, "LF in Betrieben mit ökologischem Landbau", "organic LF (ha)")
+og_col <- grep("kolog", names(og), value = TRUE)
+og_col <- og_col[grepl("genutzte Fl", og_col) & grepl("\\bha\\b", og_col)][1]
+cat("  organic LF (ha)        <-", og_col, "\n")
+og$organic_lf <- if (is.na(og_col)) NA_real_ else de_num(og[[og_col]])
+stopifnot("Census tables are from different years" =
+            length(unique(c(max(lu$year), max(lv$year), max(og$year)))) == 1)
 census <- census |>
   left_join(select(lv, key, lu_gv), by = "key") |>
   left_join(select(og, key, organic_lf), by = "key")
@@ -160,7 +167,7 @@ land_arable <- census |>
   filter(key %in% names(land_key)) |>
   mutate(land = land_key[key]) |>
   group_by(land) |>
-  summarise(arable_ha = sum(arable_ha), .groups = "drop")
+  summarise(arable_ha = sum(arable_ha, na.rm = TRUE), .groups = "drop")   # city states may be suppressed
 
 fsdn_region <- c("15" = "SH", "30" = "NI_HB_HH", "50" = "NW", "60" = "HE", "70" = "RP", "80" = "BW",
                  "90" = "BY", "100" = "SL", "112" = "BB_BE", "113" = "MV", "114" = "SN",
@@ -203,6 +210,7 @@ laender <- bt |>
   mutate(share_pct = 100 * oer1a_ha_2025 / arable_ha,
          pay_share_pct = 100 * oer1a_eur_2024 / sum(oer1a_eur_2024),
          arable_share_pct = 100 * arable_ha / sum(arable_ha))
+print(select(laender, land, oer1a_ha_2025, arable_ha, margin_ha, rent_ha))
 stopifnot("Länder table incomplete" = !anyNA(select(laender, share_pct, margin_ha, rent_ha)))
 print(select(laender, land, oer1a_ha_2025, arable_ha, share_pct, margin_ha, rent_ha))
 
@@ -236,7 +244,7 @@ kreis <- dist |>
   summarise(n_parts = n(),
             oer1a_ha = sum(oer1a_ha, na.rm = TRUE),
             across(c(wheat, barley, rape), \(v) weighted.mean(v, arable_ha, na.rm = TRUE)),
-            across(c(arable_ha, arable_farms, lf_ha, lu_gv, organic_lf), \(v) sum(v, na.rm = TRUE)),
+            across(c(arable_ha, arable_farms, lf_ha, lu_gv, organic_lf), \(v) if (all(is.na(v))) NA_real_ else sum(v, na.rm = TRUE)),
             .groups = "drop") |>
   mutate(name = dist$name[match(region, dist$ags)],
          rb = substr(region, 1, 3),

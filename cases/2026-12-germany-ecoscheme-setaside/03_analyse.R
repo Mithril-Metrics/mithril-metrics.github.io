@@ -118,11 +118,17 @@ ame <- function(m, var, V) {
   c(est = est, se = sqrt(drop(t(grad) %*% V %*% grad)))
 }
 
-ctrl <- "lu_ha + arable_per_farm + organic_share"
+# Controls fixed at P4; one without district data is dropped and reported (rule in 00_meta.yml)
+ctrl_vars <- c("lu_ha", "arable_per_farm", "organic_share")
+ok <- vapply(ctrl_vars, function(v) sum(is.finite(kr[[v]])) >= 50 && sd(kr[[v]], na.rm = TRUE) > 0, logical(1))
+if (!all(ok)) cat("Controls dropped (no district data):", ctrl_vars[!ok], "\n")
+ctrl_vars <- ctrl_vars[ok]
+ctrl <- paste(ctrl_vars, collapse = " + ")
+ctrl_nolu <- paste(c(setdiff(ctrl_vars, "lu_ha"), "factor(rb)"), collapse = " + ")
 specs <- list(
   S1 = list(f = "share ~ yield10 + factor(rb)", var = "yield10", w = NULL),
   S2 = list(f = paste("share ~ yield10 +", ctrl, "+ factor(rb)"), var = "yield10", w = NULL),
-  S3 = list(f = "share ~ yield10 + arable_per_farm + organic_share + factor(rb)", var = "yield10", w = NULL),
+  S3 = list(f = paste("share ~ yield10 +", ctrl_nolu), var = "yield10", w = NULL),
   R1 = list(f = paste("share ~ yield_index +", ctrl, "+ factor(rb)"), var = "yield_index", w = NULL),
   R2 = list(f = paste("share ~ yield10 +", ctrl, "+ factor(rb)"), var = "yield10", w = "w")
 )
@@ -155,6 +161,7 @@ readr::write_csv(coefs, "output/tab_coefficients.csv")
 
 prim <- tab[tab$spec == "S2", ]
 add("by_n", prim$n, "", 0, "Bavarian district regions in the primary model", src_by)
+add("n_controls_dropped", sum(!ok), "", 0, paste("Controls dropped for lack of district data:", paste(names(ok)[!ok], collapse = ", ")), src_by)
 add("by_n_all", n_all, "", 0, "Bavarian district regions after merging cities", src_by)
 add("by_mean_share", 100 * mean(kr$share), "%", 2, "Mean ÖR 1a share of arable land, Bavarian district regions", src_by)
 add("by_share_max", 100 * max(kr$share), "%", 1, "Highest district share, Bavaria", src_by)

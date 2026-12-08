@@ -36,8 +36,12 @@ title1 <- sprintf("Set-aside covered %s of German arable land in 2025, from %s i
 tiers <- tibble(x = plan$premium_tiers,
                 lab = c("EUR 1,300: first 1%", "EUR 500: 1-2%", "EUR 300: 2-8%"))
 # Push the Brandenburg/Berlin and Mecklenburg labels off the EUR 500 and EUR 1,300 lines
-nudge <- unname(c(BB_BE = 230, MV = 650)[la$land])
+# Push labels off the EUR 500 and EUR 1,300 lines: Brandenburg/Berlin and Mecklenburg to the right,
+# Baden-Wuerttemberg and Schleswig-Holstein to the left, Thuringia straight down
+nudge <- unname(c(BB_BE = 230, MV = 650, BW = -330, TH = 0, SH = -260)[la$land])
 nudge[is.na(nudge)] <- 0
+nudge_v <- unname(c(BW = -0.12, TH = -0.3)[la$land])
+nudge_v[is.na(nudge_v)] <- 0
 p1 <- ggplot(la, aes(margin_ha, share_pct)) +
   geom_vline(data = tiers, aes(xintercept = x), linetype = "dashed", colour = "grey55") +
   geom_text(data = tiers, aes(x = x, y = Inf, label = lab), angle = 90, vjust = -0.5, hjust = 1.05,
@@ -46,7 +50,7 @@ p1 <- ggplot(la, aes(margin_ha, share_pct)) +
   geom_point(aes(size = arable_ha / 1e3), colour = ac_palette(1)) +
   ggrepel::geom_text_repel(aes(label = name), size = 3, seed = 10, min.segment.length = 0.3,
                            box.padding = 0.4, max.overlaps = Inf,
-                           nudge_x = nudge) +
+                           nudge_x = nudge, nudge_y = nudge_v) +
   scale_size_area(max_size = 7, guide = "none") +
   scale_x_continuous(limits = c(0, 2800), breaks = seq(0, 2500, 500), labels = scales::label_comma()) +
   scale_y_continuous(expand = expansion(mult = c(0.05, 0.12))) +
@@ -93,4 +97,4 @@ p2 <- ggplot(kr, aes(wheat_dev, share_dev)) +
                                   note = sprintf("Points: district shares and yields as deviations from their Regierungsbezirk (administrative region) mean, which is the comparison the fixed effects make. Points are not adjusted for the farm-structure controls; without controls the estimate is %s pp per 10 dt/ha (95%% CI %s to %s). The band shows uncertainty in the slope only, from the larger of robust and spatial (Conley 50 km) standard errors with a small-sample correction. Point size: arable land. Cities merged into their surrounding Landkreis. Association across districts, not a farm-level response.", k("ame_s1"), k("ame_s1_lo"), k("ame_s1_hi"))), 112)
   ) +
   theme_ac()
-save_fig(p2, "fig2_bavaria")
+save_fig(p2, "fig2_bavaria", height_px = 1150)

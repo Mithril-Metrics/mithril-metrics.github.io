@@ -68,7 +68,7 @@ sources:
     licence: "Commission reuse policy (CC BY 4.0)"
   - name: "Regionaldatenbank Deutschland, Agrarstrukturerhebung (agricultural census), Kreise"
     provider: "Statistische Ämter des Bundes und der Länder"
-    table: "41141-01-01-4 (farms and LF by land use: arable land); 41141-03-02-4 (livestock, GV); 41141-04-02-4 (farms and LF, of which organic); Landwirtschaftszählung 2020 via the no-login downloader"
+    table: "41141-01-01-4 (farms and LF by land use: arable land); 41141-02-02-4 (arable land by crop, fallback); 41141-03-02-4 (livestock, GV); 41141-04-02-4 (farms and LF, of which organic); Landwirtschaftszählung 2020 via the no-login downloader"
     url: "https://www.regionalstatistik.de/genesisws/downloader/00/tables/"
     version: null
     accessed: null
@@ -163,6 +163,12 @@ deviations:
       District results are published only for the 2020 full census (the 2023 survey is a sample);
       the no-login downloader returns 2020 for 41141-01-01-4 and 41141-03-02-4. Found at the first
       run of 02, before any result.
+  - date: "2026-12-08"
+    change: >
+      A Land whose arable land is not published in 41141-01-01-4 (Rhineland-Palatinate: "..." for
+      the Land and all districts) takes it from 41141-02-02-4 (same census); if that is also
+      unpublished, the Land is excluded from Part A and the exclusion is reported.
+    reason: "Gap in the published census tables, found at the first run of 02, before any result."
 
 links:
   blog: "https://mithril-metrics.github.io/cases/2026-12-germany-ecoscheme-setaside/report.html"

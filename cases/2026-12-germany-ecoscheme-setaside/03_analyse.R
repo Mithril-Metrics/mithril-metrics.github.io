@@ -27,7 +27,7 @@ la <- cl$laender |>
          gap_300_rent = tiers[3] - rent_ha,
          above_1 = share_pct > plan$thresholds_pct[1],
          above_2 = share_pct > plan$thresholds_pct[2])
-de_share <- 100 * sum(la$oer1a_ha_2025) / sum(la$arable_ha)
+de_share <- 100 * cl$de_oer1a / cl$de_arable          # all of Germany, including excluded L\u00e4nder
 sp_margin <- cor.test(la$share_pct, la$margin_ha, method = "spearman", exact = TRUE)
 sp_rent <- cor.test(la$share_pct, la$rent_ha, method = "spearman", exact = TRUE)
 cat("Germany: ÖR 1a covers", round(de_share, 2), "% of arable land (", cl$census_year, "census )\n")
@@ -41,7 +41,7 @@ add <- function(key, value, unit = "", digits = 1, description = "", source = ""
   kn_add(key, value = value, unit = unit, digits = digits, description = description,
          source = source, file = kn_file)
 }
-add("de_ha", sum(la$oer1a_ha_2025), "ha", 0, "ÖR 1a area applied for in 2025, Germany", src_bt)
+add("de_ha", cl$de_oer1a, "ha", 0, "ÖR 1a area applied for in 2025, Germany", src_bt)
 add("de_share", de_share, "%", 2, "ÖR 1a as share of arable land, Germany", src_bt)
 add("share_max", hi$share_pct, "%", 1, paste("Highest Land share:", hi$land), src_bt)
 add("share_min", lo$share_pct, "%", 1, paste("Lowest Land share:", lo$land), src_bt)
@@ -53,11 +53,13 @@ add("n_1300_beats_margin", sum(la$gap_1300 > 0), "", 0, "Länder where EUR 1,300
 add("n_300_beats_rent", sum(la$gap_300_rent > 0), "", 0, "Länder where EUR 300/ha exceeds the mean rent per rented ha", src_fs)
 add("margin_min", min(la$margin_ha), "EUR/ha", 0, paste("Lowest Land field-crop margin:", la$land[which.min(la$margin_ha)]), src_fs)
 add("margin_max", max(la$margin_ha), "EUR/ha", 0, paste("Highest Land field-crop margin:", la$land[which.max(la$margin_ha)]), src_fs)
-add("rho_margin", unname(sp_margin$estimate), "", 2, "Spearman, Land share vs margin (n = 13)", src_fs)
+add("rho_margin", unname(sp_margin$estimate), "", 2, paste0("Spearman, Land share vs margin (n = ", nrow(la), ")"), src_fs)
 add("p_margin", sp_margin$p.value, "", 3, "Exact p-value, Spearman share vs margin", src_fs)
-add("rho_rent", unname(sp_rent$estimate), "", 2, "Spearman, Land share vs rent (n = 13)", src_fs)
+add("rho_rent", unname(sp_rent$estimate), "", 2, paste0("Spearman, Land share vs rent (n = ", nrow(la), ")"), src_fs)
 add("p_rent", sp_rent$p.value, "", 3, "Exact p-value, Spearman share vs rent", src_fs)
 add("census_year", cl$census_year, "", 0, "Year of the agricultural census used for arable land", src_bt)
+add("n_laender", nrow(la), "", 0, paste("L\u00e4nder in Part A; excluded (no published arable land):",
+                                       if (length(cl$laender_dropped)) paste(cl$laender_dropped, collapse = ", ") else "none"), src_bt)
 readr::write_csv(la, "output/tab_laender.csv")
 
 # ---- Part B: Bavarian districts ----

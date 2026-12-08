@@ -174,7 +174,29 @@ land_rows <- census |>
   mutate(land = land_key[key],
          source = if_else(is.na(arable_ha), "sum of districts", "Land row"),
          arable_ha = coalesce(arable_ha, arable_kreise))
-print(select(land_rows, key, name, arable_ha, arable_kreise, n_missing, source))
+# Second fallback: arable land from the crop table of the same census (41141-02-02-4)
+if (anyNA(land_rows$arable_ha)) {
+  cr <- read_regio(latest("^regio[-_]41141-02-02-4.*\\.csv$"))
+  cr_col <- grep("Ackerland insgesamt", names(cr), value = TRUE)
+  cr_col <- c(cr_col[grepl("\\bha\\b", cr_col)], cr_col)[1]
+  cat("41141-02-02-4: years", unique(cr$year), "| arable column:", cr_col, "\n")
+  cr <- cr |>
+    filter(year == max(year)) |>
+    mutate(arable2 = de_num(.data[[cr_col]]))
+  cr_kreise <- cr |>
+    filter(nchar(key) == 5) |>
+    group_by(lkey = substr(key, 1, 2)) |>
+    summarise(arable2_kreise = sum_or_na(arable2), .groups = "drop")
+  land_rows <- land_rows |>
+    left_join(select(cr, key, arable2), by = "key") |>
+    left_join(cr_kreise, by = c("key" = "lkey")) |>
+    mutate(source = case_when(!is.na(arable_ha) ~ source,
+                              !is.na(arable2) ~ "crop table, Land row",
+                              !is.na(arable2_kreise) ~ "crop table, sum of districts",
+                              TRUE ~ "not published"),
+           arable_ha = coalesce(arable_ha, arable2, arable2_kreise))
+}
+print(select(land_rows, key, name, arable_ha, source))
 land_arable <- land_rows |>
   group_by(land) |>
   summarise(arable_ha = sum_or_na(arable_ha), .groups = "drop")
@@ -221,7 +243,15 @@ laender <- bt |>
          pay_share_pct = 100 * oer1a_eur_2024 / sum(oer1a_eur_2024),
          arable_share_pct = 100 * arable_ha / sum(arable_ha))
 print(select(laender, land, oer1a_ha_2025, arable_ha, margin_ha, rent_ha))
-stopifnot("Länder table incomplete" = !anyNA(select(laender, share_pct, margin_ha, rent_ha)))
+# A Land without published arable land leaves Part A (deviation logged in 00_meta.yml)
+dropped <- laender$land[is.na(laender$arable_ha)]
+if (length(dropped)) cat("L\u00e4nder without published arable land, excluded from Part A:", dropped, "\n")
+laender <- laender |>
+  filter(!is.na(arable_ha)) |>
+  mutate(pay_share_pct = 100 * oer1a_eur_2024 / sum(oer1a_eur_2024),
+         arable_share_pct = 100 * arable_ha / sum(arable_ha))
+stopifnot("L\u00e4nder table incomplete" = !anyNA(select(laender, share_pct, margin_ha, rent_ha)),
+          "Fewer than 10 L\u00e4nder left" = nrow(laender) >= 10)
 print(select(laender, land, oer1a_ha_2025, arable_ha, share_pct, margin_ha, rent_ha))
 
 # ---- Bavarian districts (Part B) ----
@@ -280,5 +310,7 @@ for (v in c("share", "lu_ha", "arable_per_farm", "organic_share")) {
               paste(sprintf("%s %.3g", kreis$name[tail(o, 3)], kreis[[v]][tail(o, 3)]), collapse = ", ")))
 }
 
-saveRDS(list(laender = laender, fs = fs, kreis = kreis, dist = dist, census_year = unique(census$year)),
+saveRDS(list(laender = laender, laender_dropped = dropped, fs = fs, kreis = kreis, dist = dist,
+             census_year = unique(census$year), de_oer1a = sum(bt$oer1a_ha_2025),
+             de_arable = census$arable_ha[census$key == "DG"]),
         "output/cache/clean.rds")

@@ -299,7 +299,7 @@ kreis <- dist |>
             .groups = "drop") |>
   mutate(name = dist$name[match(region, dist$ags)],
          rb = substr(region, 1, 3))
-cat("District regions:", nrow(kreis), "| share range", paste(round(100 * range(kreis$share), 2), collapse = " to "),
+cat("District regions:", nrow(kreis), "| share range", paste(round(100 * range(kreis$share, na.rm = TRUE), 2), collapse = " to "),
     "% | missing wheat", sum(is.na(kreis$wheat)), "| missing controls",
     sum(!complete.cases(select(kreis, lu_ha, arable_per_farm, organic_share))), "\n")
 print(summary(select(kreis, share, wheat, barley, rape, lu_ha, arable_per_farm, organic_share)))
@@ -314,5 +314,6 @@ for (v in c("share", "lu_ha", "arable_per_farm", "organic_share")) {
 
 saveRDS(list(laender = laender, laender_dropped = dropped, fs = fs, kreis = kreis, dist = dist,
              census_year = unique(census$year), de_oer1a = sum(bt$oer1a_ha_2025),
-             de_arable = census$arable_ha[census$key == "DG"]),
+             de_arable = census$arable_ha[census$key == "DG"],
+             by_oer1a_districts = sum(by$oer1a_ha, na.rm = TRUE)),
         "output/cache/clean.rds")

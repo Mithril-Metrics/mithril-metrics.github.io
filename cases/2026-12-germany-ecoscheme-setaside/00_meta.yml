@@ -188,6 +188,14 @@ deviations:
       Fig 2 shows deviations from Regierungsbezirk means with the S2 slope and interval; S2 bounds
       over the p10-p90 yield range; dropped district regions listed; guard on the district fallback.
     reason: "Both red-team reviewers (PUBLISH WITH CAVEATS); reporting only, estimates unchanged."
+  - date: "2026-12-08"
+    change: >
+      P7 recheck on the real run: Fig 2 interval drawn on a grid (it pinches at zero) and caption
+      notes that points are not adjusted for controls (S1 given); Fig 1 title at one decimal;
+      east-only Spearman, FSDN sample-size counts, Bavarian district vs federal total, and S2
+      interval with the larger of HC0 and Conley SEs added as key numbers; unused table
+      41141-04-01-4 removed from the access log.
+    reason: "Reporting and provenance only; estimates unchanged."
 
 links:
   blog: "https://mithril-metrics.github.io/cases/2026-12-germany-ecoscheme-setaside/report.html"

@@ -74,12 +74,21 @@ loo <- bind_rows(lapply(la$land, function(l) {
 }))
 readr::write_csv(loo, "output/tab_laender_loo.csv")
 west <- sp(la[!la$land %in% east, ])
+east_only <- sp(la[la$land %in% east, ])
 no_bb <- loo[loo$dropped == "BB_BE", ]
 add("n_loo_p_above_05", sum(loo$p > 0.05), "", 0, "L\u00e4nder whose removal pushes the Spearman p-value above 0.05", src_fs)
 add("rho_no_bb", no_bb$rho, "", 2, "Spearman without Brandenburg/Berlin", src_fs)
 add("p_no_bb", no_bb$p, "", 2, "Exact p-value without Brandenburg/Berlin", src_fs)
 add("rho_west", west[["rho"]], "", 2, paste0("Spearman, western L\u00e4nder only (n = ", sum(!la$land %in% east), ")"), src_fs)
 add("p_west", west[["p"]], "", 2, "Exact p-value, western L\u00e4nder only", src_fs)
+add("rho_east", east_only[["rho"]], "", 2, paste0("Spearman, eastern Länder only (n = ", sum(la$land %in% east), ")"), src_fs)
+add("p_east", east_only[["p"]], "", 2, "Exact p-value, eastern Länder only", src_fs)
+# FSDN sample classes: how many Länder rest on fewer than 100 sample farms (2024)
+small <- la$sample_2024 %in% c("15 - <40", "40 - <100")
+add("n_fsdn_under_100", sum(small), "", 0, paste("Länder whose 2024 FSDN field-crop mean rests on fewer than 100 sample farms:",
+                                                paste(la$land[small], collapse = ", ")), src_fs)
+add("n_fsdn_under_40", sum(la$sample_2024 == "15 - <40"), "", 0, paste("Länder with 15-40 FSDN sample farms (2024):",
+                                                                    paste(la$land[la$sample_2024 == "15 - <40"], collapse = ", ")), src_fs)
 add("p_margin_bonf", min(1, 2 * sp_margin$p.value), "", 2, "Spearman p-value, Bonferroni for two tests (margin, rent)", src_fs)
 add("share_east", mean(la$share_pct[la$land %in% east]), "%", 1, "Mean share, eastern L\u00e4nder (unweighted)", src_bt)
 add("share_west", mean(la$share_pct[!la$land %in% east]), "%", 1, "Mean share, western L\u00e4nder (unweighted)", src_bt)
@@ -194,7 +203,18 @@ readr::write_csv(coefs, "output/tab_coefficients.csv")
 
 prim <- tab[tab$spec == "S2", ]
 add("by_n", prim$n, "", 0, "Bavarian district regions in the primary model", src_by)
-add("n_controls_dropped", sum(!ok), "", 0, paste("Controls dropped for lack of district data:", paste(names(ok)[!ok], collapse = ", ")), src_by)
+add("n_controls_dropped", sum(!ok), "", 0,
+    paste("Controls dropped for lack of district data:", if (any(!ok)) paste(names(ok)[!ok], collapse = ", ") else "none"), src_by)
+# Bavarian district answer vs the federal answer for Bavaria (different data vintages)
+add("by_oer1a_districts", cl$by_oer1a_districts, "ha", 0, "Sum of ÖR 1a over Bavarian districts, BY-LT Drs. 19/11969", src_by)
+add("by_oer1a_federal", la$oer1a_ha_2025[la$land == "BY"], "ha", 0, "ÖR 1a in Bavaria, BT-Drs. 21/910", src_bt)
+add("by_oer1a_diff_pct", 100 * (cl$by_oer1a_districts / la$oer1a_ha_2025[la$land == "BY"] - 1), "%", 1,
+    "Bavarian district sum relative to the federal figure for Bavaria", src_by)
+# Robust (HC0) vs spatial (Conley 50 km) SEs: interval with the larger of the two
+prim_se <- max(tab$se_hc0[tab$spec == "S2"], tab$se_conley50[tab$spec == "S2"])
+add("ame_s2_lo_maxse", tab$ame_pp[tab$spec == "S2"] - 1.96 * prim_se, "pp", 2, "S2 95% CI lower, larger of HC0 and Conley 50 km SE", src_by)
+add("ame_s2_hi_maxse", tab$ame_pp[tab$spec == "S2"] + 1.96 * prim_se, "pp", 2, "S2 95% CI upper, larger of HC0 and Conley 50 km SE", src_by)
+add("n_conley_below_hc0", sum(tab$se_conley50 < tab$se_hc0), "", 0, "Specifications where the Conley 50 km SE is below the HC0 SE", src_by)
 add("by_n_all", n_all, "", 0, "Bavarian district regions after merging cities", src_by)
 add("by_mean_share", 100 * mean(kr$share), "%", 2, "Mean ÖR 1a share of arable land, Bavarian district regions", src_by)
 add("by_share_max", 100 * max(kr$share), "%", 1, "Highest district share, Bavaria", src_by)

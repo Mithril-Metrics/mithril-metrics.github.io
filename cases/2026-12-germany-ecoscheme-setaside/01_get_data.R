@@ -61,4 +61,14 @@ krs <- list.files(file.path("data_raw", "vg2500"), pattern = "KRS\\.shp$", recur
 stopifnot("VG2500_KRS.shp not found in the BKG archive" = length(krs) == 1)
 cat("District boundaries:", krs, "\n")
 
+# Keep only the sources this case uses (an earlier run fetched the 2016 organic table 41141-04-01-4)
+used <- c("bt_drs_21_910", "bylt_drs_19_11969", paste0("regio_", census), "bkg_vg2500")
+log_file <- file.path("data_raw", "_access_log.csv")
+if (file.exists(log_file)) {
+  lg <- readr::read_csv(log_file, col_types = readr::cols(.default = "c"))
+  if (any(!lg$name %in% used)) {
+    cat("Removed from the access log (not used):", paste(lg$name[!lg$name %in% used], collapse = ", "), "\n")
+    readr::write_csv(lg[lg$name %in% used, ], log_file, na = "")
+  }
+}
 print(access_log())

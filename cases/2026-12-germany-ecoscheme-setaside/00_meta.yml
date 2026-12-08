@@ -10,7 +10,11 @@ question: >
   Germany pays one federal premium schedule for set-aside on arable land (eco-scheme ÖR 1a).
   How much arable land does each Land enrol, how far does each premium tier sit above what a
   field-crop hectare earns, and, within Bavaria, does enrolment fall where land is more productive?
-bottom_line: null                 # written at the WRITE stage from key_numbers.csv
+bottom_line: >
+  In 2025 set-aside under ÖR 1a covered 2.7% of German arable land, from 1.4% in Schleswig-Holstein
+  to 5.1% in Brandenburg/Berlin. Shares are higher in the eastern Länder (3.6% vs 2.2%), which also
+  have lower field-crop margins and larger farms; with 12 Länder we cannot tell these apart. Within
+  Bavaria, set-aside shows no clear link with wheat yields (95% CI -0.17 to +0.23 pp per 10 dt/ha).
 status: draft                     # draft | red-teamed | published
 publish_at: null
 
@@ -50,14 +54,14 @@ sources:
     table: "Anlage 2: ÖR 1a payments by Land, Antragsjahr 2024 (EUR, 4th number per row); Anlage 4: vorläufige Antragszahlen 2025, ÖR 1a ha (6th number per row)"
     url: "https://dserver.bundestag.de/btd/21/009/2100910.pdf"
     version: "2025-07-16"
-    accessed: null
+    accessed: "2026-12-08"
     licence: "Official document"
   - name: "Bayerischer Landtag Drucksache 19/11969 (15.06.2026), written question on eco-scheme uptake by district"
     provider: "Bayerischer Landtag / StMELF"
     table: "ÖR 1a ha applied for by Landkreis and kreisfreie Stadt, Antragsjahr 2025 (first table)"
     url: "https://www.bayern.landtag.de/www/ElanTextAblage_WP19/Drucksachen/Schriftliche%20Anfragen/19_0011969.pdf"
     version: "2026-06-15"
-    accessed: null
+    accessed: "2026-12-08"
     licence: "Official document"
   - name: "FSDN Public Database, standard results by FADN region and type of farming (TF8), Germany"
     provider: "European Commission, DG AGRI (Farm Sustainability Data Network, ex-FADN)"
@@ -71,7 +75,7 @@ sources:
     table: "41141-01-01-4 (farms and LF by land use: arable land); 41141-02-02-4 (arable land by crop, fallback); 41141-03-02-4 (livestock, GV); 41141-04-02-4 (farms and LF, of which organic); Landwirtschaftszählung 2020 via the no-login downloader"
     url: "https://www.regionalstatistik.de/genesisws/downloader/00/tables/"
     version: null
-    accessed: null
+    accessed: "2026-12-08"
     licence: "Datenlizenz Deutschland – Namensnennung – Version 2.0"
   - name: "Regionaldatenbank Deutschland, Erntestatistik, yields by Kreis"
     provider: "Statistische Ämter des Bundes und der Länder"
@@ -85,7 +89,7 @@ sources:
     table: "VG2500_KRS, 31.12., UTM32s"
     url: "https://daten.gdz.bkg.bund.de/produkte/vg/vg2500/aktuell/vg2500_12-31.utm32s.shape.zip"
     version: null
-    accessed: null
+    accessed: "2026-12-08"
     licence: "Datenlizenz Deutschland – Namensnennung – Version 2.0"
 
 manual_steps:

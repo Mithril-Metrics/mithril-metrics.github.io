@@ -1,0 +1,74 @@
+key,value,unit,digits,big_mark,description,source,updated
+de_ha,317903,ha,0,",","ÖR 1a area applied for in 2025, Germany","BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)",2026-12-08 17:22
+de_share,2.725549993908509,%,2,",","ÖR 1a as share of arable land, Germany","BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)",2026-12-08 17:22
+share_max,5.13883722456839,%,1,",",Highest Land share: BB_BE,"BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)",2026-12-08 17:22
+share_min,1.439365140432756,%,1,",",Lowest Land share: SH,"BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)",2026-12-08 17:22
+n_above_1,12,,0,",",Länder where ÖR 1a exceeds 1% of arable land,"BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)",2026-12-08 17:22
+n_above_2,9,,0,",",Länder where ÖR 1a exceeds 2% of arable land (Land average; says nothing about individual farms),"BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)",2026-12-08 17:22
+n_300_beats_margin,0,,0,",",Länder where EUR 300/ha exceeds the mean field-crop margin,"FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+n_500_beats_margin,0,,0,",",Länder where EUR 500/ha exceeds the mean field-crop margin,"FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+n_1300_beats_margin,9,,0,",","Länder where EUR 1,300/ha exceeds the mean field-crop margin","FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+n_300_beats_rent,6,,0,",",Länder where EUR 300/ha exceeds the mean rent per rented ha,"FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+margin_min,572.2174509266208,EUR/ha,0,",",Lowest Land field-crop margin: SL,"FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+margin_max,2424.946966510448,EUR/ha,0,",",Highest Land field-crop margin: NW,"FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+rho_margin,-0.6083916083916084,,2,",","Spearman, Land share vs margin (n = 12)","FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+p_margin,0.04000204878864578,,3,",","Exact p-value, Spearman share vs margin","FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+rho_rent,-0.5384615384615385,,2,",","Spearman, Land share vs rent (n = 12)","FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+p_rent,0.0749022866724823,,3,",","Exact p-value, Spearman share vs rent","FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+census_year,2020,,0,",",Year of the agricultural census used for arable land,"BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)",2026-12-08 17:22
+n_laender,12,,0,",",Länder in Part A; excluded (no published arable land): RP,"BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)",2026-12-08 17:22
+n_loo_p_above_05,8,,0,",",Länder whose removal pushes the Spearman p-value above 0.05,"FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+rho_no_bb,-0.5181818181818182,,2,",",Spearman without Brandenburg/Berlin,"FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+p_no_bb,0.10691815117814198,,2,",",Exact p-value without Brandenburg/Berlin,"FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+rho_west,-0.3571428571428571,,2,",","Spearman, western Länder only (n = 7)","FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+p_west,0.4444444444444444,,2,",","Exact p-value, western Länder only","FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+rho_east,-0.29999999999999993,,2,",","Spearman, eastern Länder only (n = 5)","FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+p_east,0.6833333333333333,,2,",","Exact p-value, eastern Länder only","FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+n_fsdn_under_100,6,,0,",","Länder whose 2024 FSDN field-crop mean rests on fewer than 100 sample farms: BB_BE, MV, SL, SN, SH, TH","FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+n_fsdn_under_40,1,,0,",",Länder with 15-40 FSDN sample farms (2024): SL,"FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+p_margin_bonf,0.08000409757729157,,2,",","Spearman p-value, Bonferroni for two tests (margin, rent)","FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+share_east,3.607720222183731,%,1,",","Mean share, eastern Länder (unweighted)","BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)",2026-12-08 17:22
+share_west,2.1600801282442186,%,1,",","Mean share, western Länder (unweighted)","BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)",2026-12-08 17:22
+margin_east,940.2527032260202,EUR/ha,0,",","Mean field-crop margin, eastern Länder","FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+margin_west,1409.3228553122633,EUR/ha,0,",","Mean field-crop margin, western Länder","FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024",2026-12-08 17:22
+pay_total_2024,209.251376,EUR m,0,",","ÖR 1a payments 2024, Germany (BT-Drs. 21/910, Anlage 2)","BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)",2026-12-08 17:22
+pay_share_bb,11.27308513768597,%,1,",",Brandenburg/Berlin share of 2024 ÖR 1a payments,"BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)",2026-12-08 17:22
+arable_share_bb,8.916022817211786,%,1,",",Brandenburg/Berlin share of arable land (Länder in Part A),"BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)",2026-12-08 17:22
+by_n,64,,0,",",Bavarian district regions in the primary model,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+n_controls_dropped,0,,0,",",Controls dropped for lack of district data: none,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+by_oer1a_districts,38318,ha,0,",","Sum of ÖR 1a over Bavarian districts, BY-LT Drs. 19/11969","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+by_oer1a_federal,37442,ha,0,",","ÖR 1a in Bavaria, BT-Drs. 21/910","BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)",2026-12-08 17:22
+by_oer1a_diff_pct,2.339618610116978,%,1,",",Bavarian district sum relative to the federal figure for Bavaria,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+n_conley_below_hc0,4,,0,",",Specifications where the Conley 50 km SE is below the HC0 SE,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+by_n_all,71,,0,",",Bavarian district regions after merging cities,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+by_mean_share,1.8565304729475232,%,2,",","Mean ÖR 1a share of arable land, Bavarian district regions","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+by_share_max,3.4949729840640176,%,1,",","Highest district share, Bavaria","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+by_wheat_p10,55.6,dt/ha,0,",","10th percentile of mean wheat yield, districts","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+by_wheat_p90,81.74000000000001,dt/ha,0,",","90th percentile of mean wheat yield, districts","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s2,0.03042291049856318,pp,2,",",S2 (primary): change in share per 10 dt/ha wheat yield,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s2_lo,-0.16607179425540483,pp,2,",","S2 95% CI lower (larger of HC0 and Conley 50 km SE, df-corrected, t)","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s2_hi,0.2269176152525312,pp,2,",","S2 95% CI upper (larger of HC0 and Conley 50 km SE, df-corrected, t)","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+p_s2,0.7573638324006957,,3,",","S2 p-value (larger SE, df-corrected, t)","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+df_s2,53,,0,",",S2 residual degrees of freedom (n - k),"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+se_s2_c100,0.08293944009662627,pp,2,",","S2 SE, Conley 100 km","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s1,0.15453931608864613,pp,2,",",S1 average marginal effect,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s1_lo,-0.12256429287671232,pp,2,",",S1 95% CI lower,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s1_hi,0.4316429250540046,pp,2,",",S1 95% CI upper,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s3,0.02363687254806293,pp,2,",",S3 average marginal effect,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s3_lo,-0.23952317673641224,pp,2,",",S3 95% CI lower,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s3_hi,0.28679692183253813,pp,2,",",S3 95% CI upper,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_r1,0.01811053836326408,pp,2,",",R1 average marginal effect,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_r1_lo,-0.16921856328524565,pp,2,",",R1 95% CI lower,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_r1_hi,0.20543964001177384,pp,2,",",R1 95% CI upper,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_r2,-0.09866038092840226,pp,2,",",R2 average marginal effect,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_r2_lo,-0.2988017647344032,pp,2,",",R2 95% CI lower,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_r2_hi,0.10148100287759863,pp,2,",",R2 95% CI upper,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s2_p10_p90,0.07952548804324419,pp,2,",",S2 effect scaled to the p10-p90 range of wheat yields,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s2_lo_p10_p90,-0.43411167018362834,pp,2,",","S2 95% CI lower, scaled to the p10-p90 yield range","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s2_hi_p10_p90,0.5931626462701167,pp,2,",","S2 95% CI upper, scaled to the p10-p90 yield range","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s2_lo_rel,-23.382954199206353,%,0,",","S2 lower bound over the p10-p90 range, as % of the mean district share","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s2_hi_rel,31.95006249094211,%,0,",","S2 upper bound over the p10-p90 range, as % of the mean district share","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s2_nolev,-0.03519331288490505,pp,2,",",S2 without Weilheim-Schongau (largest yield deviation from its regional mean),"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s2_nolev_lo,-0.2180784914835308,pp,2,",","S2 without that district, 95% CI lower","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+ame_s2_nolev_hi,0.14769186571372067,pp,2,",","S2 without that district, 95% CI upper","BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22
+lev_dev,-34.256874999999994,dt/ha,0,",",Wheat yield of Weilheim-Schongau vs its regional mean,"BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4",2026-12-08 17:22

@@ -83,10 +83,11 @@ cent <- tibble(region = cent$region, x_km = xy[, 1], y_km = xy[, 2])
 kr <- cl$kreis |>
   left_join(cent, by = "region") |>
   mutate(yield10 = wheat / 10,
-         yield_index = rowMeans(scale(cbind(wheat, barley, rape)), na.rm = TRUE),
-         w = arable_ha / mean(arable_ha))
+         yield_index = rowMeans(scale(cbind(wheat, barley, rape)), na.rm = TRUE))
 n_all <- nrow(kr)
-kr <- filter(kr, !is.na(yield10), !is.na(x_km))
+kr <- kr |>
+  filter(!is.na(yield10), !is.na(x_km)) |>
+  mutate(w = arable_ha / mean(arable_ha))          # weights for R2, on the estimation sample
 cat("District regions:", n_all, "| with wheat yield and centroid:", nrow(kr), "\n")
 stopifnot("Too few district regions" = nrow(kr) >= 50)
 

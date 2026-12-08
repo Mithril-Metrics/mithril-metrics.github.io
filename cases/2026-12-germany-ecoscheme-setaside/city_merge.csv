@@ -1,0 +1,26 @@
+ags_city,city,ags_target,target,check
+09161,Ingolstadt,09176,Eichstätt,TRUE
+09162,München,09184,München (Landkreis),FALSE
+09163,Rosenheim,09187,Rosenheim (Landkreis),FALSE
+09261,Landshut,09274,Landshut (Landkreis),FALSE
+09262,Passau,09275,Passau (Landkreis),FALSE
+09263,Straubing,09278,Straubing-Bogen,FALSE
+09361,Amberg,09371,Amberg-Sulzbach,FALSE
+09362,Regensburg,09375,Regensburg (Landkreis),FALSE
+09363,Weiden i.d.OPf.,09374,Neustadt a.d.Waldnaab,FALSE
+09461,Bamberg,09471,Bamberg (Landkreis),FALSE
+09462,Bayreuth,09472,Bayreuth (Landkreis),FALSE
+09463,Coburg,09473,Coburg (Landkreis),FALSE
+09464,Hof,09475,Hof (Landkreis),FALSE
+09561,Ansbach,09571,Ansbach (Landkreis),FALSE
+09562,Erlangen,09572,Erlangen-Höchstadt,TRUE
+09563,Fürth,09573,Fürth (Landkreis),FALSE
+09564,Nürnberg,09574,Nürnberger Land,TRUE
+09565,Schwabach,09576,Roth,FALSE
+09661,Aschaffenburg,09671,Aschaffenburg (Landkreis),FALSE
+09662,Schweinfurt,09678,Schweinfurt (Landkreis),FALSE
+09663,Würzburg,09679,Würzburg (Landkreis),FALSE
+09761,Augsburg,09772,Augsburg (Landkreis),TRUE
+09762,Kaufbeuren,09777,Ostallgäu,FALSE
+09763,Kempten (Allgäu),09780,Oberallgäu,FALSE
+09764,Memmingen,09778,Unterallgäu,FALSE

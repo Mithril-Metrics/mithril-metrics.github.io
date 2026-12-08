@@ -1,0 +1,161 @@
+# 00_meta.yml — single source of truth for this case's metadata.
+# report.qmd reads this file for the hook, the "Data & code" section and the footer.
+
+id: "2026-12-germany-ecoscheme-setaside"
+issue: 10
+local_folder: "Issue 10"
+author: "Pietro Sala"
+title: "Does Germany's set-aside eco-scheme pay most where arable land earns least?"
+question: >
+  Germany pays one federal premium schedule for set-aside on arable land (eco-scheme ÖR 1a).
+  How much arable land does each Land enrol, how far does each premium tier sit above what a
+  field-crop hectare earns, and, within Bavaria, does enrolment fall where land is more productive?
+bottom_line: null                 # written at the WRITE stage from key_numbers.csv
+status: draft                     # draft | red-teamed | published
+publish_at: null
+
+hook:
+  debate: >
+    German farmers applied for eco-schemes on over 9 million ha in 2026, almost 700,000 ha more
+    than in 2025, while set-aside under ÖR 1a fell 3%; new eco-schemes are announced from 2027 and
+    the post-2027 CAP is under negotiation. Agora Agrar's brief on benchmarking and landscape
+    coordination (2026) criticises fixed farm-level land shares.
+  date: "2026-12-01"
+  primary_source:
+    title: "top agrar, Zahlen für das Jahr 2026: Ökoregelungen sind in der Praxis angekommen"
+    url: "https://www.topagrar.com/betriebsleitung/news/zahlen-fur-das-jahr-2026-okoregelungen-sind-in-der-praxis-angekommen-b-20027699.html"
+  other_sources:
+    - title: "Agora Agrar (2026), Less red tape, more results (A-AGR 413)"
+      url: "https://www.agora-agriculture.org/fileadmin/Projects/2026/2026_EU_contributions/A-AGR_413_Less_red_tape_more_results_WEB.pdf"
+    - title: "Thünen Working Paper 257 (Feb 2025), Inanspruchnahme der Öko-Regelungen"
+      url: "https://www.thuenen.de/media/publikationen/thuenen-workingpaper/ThuenenWorkingPaper_257.pdf"
+
+tags:
+  region: ["EU"]
+  method: ["Descriptive", "Causal"]
+  employer_theme: ["JRC", "OECD"]
+  skills: ["Agri-environment payments", "Opportunity cost and participation"]
+
+dates:
+  created: "2026-12-08"
+  published: null
+
+hours:
+  planned: 4
+  actual: null
+
+sources:
+  - name: "Bundestag Drucksache 21/910 (16.07.2025), answer of the Federal Government on eco-scheme uptake"
+    provider: "Deutscher Bundestag / BMLEH (BLE data)"
+    table: "Anlage 2: ÖR 1a payments by Land, Antragsjahr 2024 (EUR, 4th number per row); Anlage 4: vorläufige Antragszahlen 2025, ÖR 1a ha (6th number per row)"
+    url: "https://dserver.bundestag.de/btd/21/009/2100910.pdf"
+    version: "2025-07-16"
+    accessed: null
+    licence: "Official document"
+  - name: "Bayerischer Landtag Drucksache 19/11969 (15.06.2026), written question on eco-scheme uptake by district"
+    provider: "Bayerischer Landtag / StMELF"
+    table: "ÖR 1a ha applied for by Landkreis and kreisfreie Stadt, Antragsjahr 2025 (first table)"
+    url: "https://www.bayern.landtag.de/www/ElanTextAblage_WP19/Drucksachen/Schriftliche%20Anfragen/19_0011969.pdf"
+    version: "2026-06-15"
+    accessed: null
+    licence: "Official document"
+  - name: "FSDN Public Database, standard results by FADN region and type of farming (TF8), Germany"
+    provider: "European Commission, DG AGRI (Farm Sustainability Data Network, ex-FADN)"
+    table: "SE025, SE026, SE030, SE135, SE284 (specific crop costs, EUR/ha), SE375 (rent paid); TF8 = (1) Fieldcrops; 2022-2024"
+    url: "https://agridata.ec.europa.eu/extensions/FADNPublicDatabase/FADNPublicDatabase.html"
+    version: null
+    accessed: "2026-12-08"
+    licence: "Commission reuse policy (CC BY 4.0)"
+  - name: "Regionaldatenbank Deutschland, Agrarstrukturerhebung (agricultural census), Kreise"
+    provider: "Statistische Ämter des Bundes und der Länder"
+    table: "41141-01-01-4 (farms and LF by land use: arable land); 41141-03-02-4 (livestock, GV); 41141-04-01-4 (LF of organic farms); latest census year via the no-login downloader"
+    url: "https://www.regionalstatistik.de/genesisws/downloader/00/tables/"
+    version: null
+    accessed: null
+    licence: "Datenlizenz Deutschland – Namensnennung – Version 2.0"
+  - name: "Regionaldatenbank Deutschland, Erntestatistik, yields by Kreis"
+    provider: "Statistische Ämter des Bundes und der Länder"
+    table: "41241-01-03-4 (winter wheat, winter barley, winter rapeseed, dt/ha), 2020-2025"
+    url: "https://www.regionalstatistik.de/genesis/online?operation=table&code=41241-01-03-4"
+    version: "2026-12-08 13:56 (Stand in file)"
+    accessed: "2026-12-08"
+    licence: "Datenlizenz Deutschland – Namensnennung – Version 2.0"
+  - name: "BKG VG2500 administrative boundaries (district centroids for spatial standard errors)"
+    provider: "Bundesamt für Kartographie und Geodäsie"
+    table: "VG2500_KRS, 31.12., UTM32s"
+    url: "https://daten.gdz.bkg.bund.de/produkte/vg/vg2500/aktuell/vg2500_12-31.utm32s.shape.zip"
+    version: null
+    accessed: null
+    licence: "Datenlizenz Deutschland – Namensnennung – Version 2.0"
+
+manual_steps:
+  - >
+    FSDN Public Database (no API): dimensions Year, Member State, Region, 8 Types of Farming;
+    straight table; years 2022-2024; Member State Germany; variables SE010, SE025, SE026, SE030,
+    SE135, SE140, SE145, SE150, SE155, SE275, SE284, SE295, SE296, SE360, SE375, SE415, SE420,
+    SYS02, SYS03; download icon -> .xlsx. Saved as data_raw/fsdn_de_tf8_2022-2024.xlsx (2026-12-08).
+  - >
+    Regionaldatenbank, table 41241-01-03-4: "Tabelle abrufen", years 2020-2025, all regions,
+    download as CSV (flat). Saved as data_raw/yields_41241-01-03-4_2020-2024.csv (2026-12-08;
+    the file holds 2020-2025). The no-login downloader returns the latest year only.
+  - >
+    city_merge.csv: each kreisfreie Stadt is merged into its surrounding Landkreis, fixed before
+    any result. Rows with check = TRUE border more than one Landkreis; confirm on a map before the
+    first full run, then leave them.
+
+identification: >
+  Association, not causal. Reading the Bavarian estimate as "opportunity cost lowers enrolment"
+  assumes that, within a Regierungsbezirk and given livestock density, farm size and organic
+  share, district differences in yield reflect land productivity rather than other drivers of
+  uptake (advice, local nature-conservation exclusions).
+
+method_track:
+  choice: "E"
+  reason: >
+    13 Länder and about 70 district regions: too few units for cross-fitting, no high-dimensional
+    controls, no heterogeneity question; both pre-results reviewers agreed (P4, 2026-12-08).
+    Budget option (a): full revised plan, about 4 h 15 min of coding.
+  ml_settings: null
+
+# Choices fixed at P4 (after the pre-results review, 2026-12-08). Read by 02 and 03.
+plan:
+  budget_option: "a"
+  fsdn_file: "data_raw/fsdn_de_tf8_2022-2024.xlsx"
+  yields_file: "data_raw/yields_41241-01-03-4_2020-2024.csv"
+  type_of_farming: "Fieldcrops"
+  fsdn_years: [2022, 2023, 2024]
+  uptake_year: 2025
+  yield_years: [2020, 2021, 2022, 2023, 2024]
+  premium_tiers: [1300, 500, 300]        # EUR/ha: first 1% (or first ha), 1-2%, 2-8% of arable land
+  thresholds_pct: [1, 2, 8]
+  margin: "SE135 / SE025 - SE284 (EUR per ha; field-crop gross margin, 2022-2024 mean, range shown)"
+  rent: "SE375 / SE030 (EUR per rented ha, all farmland; upper bound)"
+  checks:
+    oer1a_ha_de_2025: 317903             # sum of Anlage 4 (published 2025 total 317,904 ha)
+    oer1a_eur_de_2024: 209251376         # sum of Anlage 2
+    oer1a_ha_by_2025: 37442              # Bavaria in Anlage 4; district sum must be within 10%
+  bavaria:
+    outcome: "ÖR 1a ha / arable ha (census), cities merged into their Landkreis (city_merge.csv)"
+    regressor: "winter wheat yield, 2020-2024 mean, dt/ha, in units of 10 dt/ha"
+    controls: ["livestock units per ha LF", "arable ha per farm with arable land", "organic share of LF"]
+    controls_rule: "a control without a district table is dropped and the omission reported"
+    fixed_effects: "Regierungsbezirk (7)"
+    model: "fractional logit (quasi-binomial GLM, Papke-Wooldridge)"
+    specs:
+      S1: "yield + FE"
+      S2: "yield + FE + all controls (primary)"
+      S3: "S2 without livestock density"
+      R1: "S2 with a crop-yield index (mean z-score of winter wheat, winter barley and winter rapeseed yields) instead of wheat yield"
+      R2: "S2 weighted by arable area"
+    estimand: "average marginal effect of yield on the share, percentage points per 10 dt/ha"
+    inference: "Conley spatial-HAC, Bartlett kernel, cutoffs 50 km (primary) and 100 km, district-region centroids (UTM32); HC0 shown for comparison"
+    primary_test: "S2 average marginal effect, Conley 50 km"
+  part_a_test: "Spearman rank correlation of the 2025 share with the 2022-2024 margin (and rent), exact p-value, n = 13"
+  fallback: "Spearman + weighted OLS for Part B if parsing overruns (logged as a deviation if used)"
+
+deviations: []
+
+links:
+  blog: "https://mithril-metrics.github.io/cases/2026-12-germany-ecoscheme-setaside/report.html"
+  linkedin: null
+  code: "https://github.com/Mithril-Metrics/mithril-metrics.github.io/tree/main/cases/2026-12-germany-ecoscheme-setaside"

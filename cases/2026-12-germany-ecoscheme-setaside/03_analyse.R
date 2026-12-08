@@ -1,0 +1,188 @@
+# 03_analyse.R: Part A (Länder against the federal premium schedule) and Part B (Bavarian
+# districts, fractional logit with Conley standard errors).
+# Case: 2026-12-germany-ecoscheme-setaside
+# Input: output/cache/clean.rds, data_raw/vg2500/ (district boundaries)
+# Output: output/key_numbers.csv, output/tab_*.csv, output/cache/results.rds, sessionInfo
+
+stopifnot("Run this script from the issue folder (AgEcon/Issue 10)" = file.exists("00_meta.yml"))
+options(acutils.data_dir = "data_raw")
+suppressPackageStartupMessages({
+  library(acutils)
+  library(dplyr)
+})
+plan <- yaml::read_yaml("00_meta.yml", fileEncoding = "UTF-8")$plan
+cl <- readRDS("output/cache/clean.rds")
+kn_file <- "output/key_numbers.csv"
+kn_reset(kn_file)
+src_bt <- "BT-Drs. 21/910 (ÖR 1a 2025, preliminary); Regionaldatenbank 41141-01-01-4 (arable land)"
+src_fs <- "FSDN standard results, field crops (TF8 = 1), Germany, 2022-2024"
+src_by <- "BY-LT Drs. 19/11969 (ÖR 1a 2025); Regionaldatenbank 41141, 41241-01-03-4"
+tiers <- plan$premium_tiers
+
+# ---- Part A: Länder against the federal schedule ----
+la <- cl$laender |>
+  mutate(gap_1300 = tiers[1] - margin_ha,
+         gap_500 = tiers[2] - margin_ha,
+         gap_300 = tiers[3] - margin_ha,
+         gap_300_rent = tiers[3] - rent_ha,
+         above_1 = share_pct > plan$thresholds_pct[1],
+         above_2 = share_pct > plan$thresholds_pct[2])
+de_share <- 100 * sum(la$oer1a_ha_2025) / sum(la$arable_ha)
+sp_margin <- cor.test(la$share_pct, la$margin_ha, method = "spearman", exact = TRUE)
+sp_rent <- cor.test(la$share_pct, la$rent_ha, method = "spearman", exact = TRUE)
+cat("Germany: ÖR 1a covers", round(de_share, 2), "% of arable land (", cl$census_year, "census )\n")
+cat("Spearman share vs margin:", round(sp_margin$estimate, 2), "p =", signif(sp_margin$p.value, 2),
+    "| vs rent:", round(sp_rent$estimate, 2), "p =", signif(sp_rent$p.value, 2), "\n")
+print(select(la, land, share_pct, margin_ha, margin_min, margin_max, rent_ha, gap_300, pay_share_pct, arable_share_pct))
+
+hi <- la[which.max(la$share_pct), ]
+lo <- la[which.min(la$share_pct), ]
+add <- function(key, value, unit = "", digits = 1, description = "", source = "") {
+  kn_add(key, value = value, unit = unit, digits = digits, description = description,
+         source = source, file = kn_file)
+}
+add("de_ha", sum(la$oer1a_ha_2025), "ha", 0, "ÖR 1a area applied for in 2025, Germany", src_bt)
+add("de_share", de_share, "%", 2, "ÖR 1a as share of arable land, Germany", src_bt)
+add("share_max", hi$share_pct, "%", 1, paste("Highest Land share:", hi$land), src_bt)
+add("share_min", lo$share_pct, "%", 1, paste("Lowest Land share:", lo$land), src_bt)
+add("n_above_1", sum(la$above_1), "", 0, "Länder where ÖR 1a exceeds 1% of arable land", src_bt)
+add("n_above_2", sum(la$above_2), "", 0, "Länder where ÖR 1a exceeds 2% of arable land (EUR 300 tier in use)", src_bt)
+add("n_300_beats_margin", sum(la$gap_300 > 0), "", 0, "Länder where EUR 300/ha exceeds the mean field-crop margin", src_fs)
+add("n_500_beats_margin", sum(la$gap_500 > 0), "", 0, "Länder where EUR 500/ha exceeds the mean field-crop margin", src_fs)
+add("n_1300_beats_margin", sum(la$gap_1300 > 0), "", 0, "Länder where EUR 1,300/ha exceeds the mean field-crop margin", src_fs)
+add("n_300_beats_rent", sum(la$gap_300_rent > 0), "", 0, "Länder where EUR 300/ha exceeds the mean rent per rented ha", src_fs)
+add("margin_min", min(la$margin_ha), "EUR/ha", 0, paste("Lowest Land field-crop margin:", la$land[which.min(la$margin_ha)]), src_fs)
+add("margin_max", max(la$margin_ha), "EUR/ha", 0, paste("Highest Land field-crop margin:", la$land[which.max(la$margin_ha)]), src_fs)
+add("rho_margin", unname(sp_margin$estimate), "", 2, "Spearman, Land share vs margin (n = 13)", src_fs)
+add("p_margin", sp_margin$p.value, "", 3, "Exact p-value, Spearman share vs margin", src_fs)
+add("rho_rent", unname(sp_rent$estimate), "", 2, "Spearman, Land share vs rent (n = 13)", src_fs)
+add("p_rent", sp_rent$p.value, "", 3, "Exact p-value, Spearman share vs rent", src_fs)
+add("census_year", cl$census_year, "", 0, "Year of the agricultural census used for arable land", src_bt)
+readr::write_csv(la, "output/tab_laender.csv")
+
+# ---- Part B: Bavarian districts ----
+# Centroids of the merged district regions, in km (UTM32)
+krs <- sf::st_read(list.files("data_raw/vg2500", pattern = "KRS\\.shp$", recursive = TRUE, full.names = TRUE),
+                   quiet = TRUE)
+ags_col <- intersect(c("AGS", "ARS"), names(krs))[1]
+merge <- readr::read_csv("city_merge.csv", col_types = "ccccl")
+cent <- krs |>
+  mutate(ags = substr(.data[[ags_col]], 1, 5)) |>
+  filter(startsWith(ags, "09")) |>
+  mutate(region = coalesce(merge$ags_target[match(ags, merge$ags_city)], ags)) |>
+  group_by(region) |>
+  summarise(.groups = "drop") |>
+  sf::st_transform(25832) |>
+  sf::st_point_on_surface() |>
+  suppressWarnings()
+xy <- sf::st_coordinates(cent) / 1000
+cent <- tibble(region = cent$region, x_km = xy[, 1], y_km = xy[, 2])
+
+kr <- cl$kreis |>
+  left_join(cent, by = "region") |>
+  mutate(yield10 = wheat / 10,
+         yield_index = rowMeans(scale(cbind(wheat, barley, rape)), na.rm = TRUE),
+         w = arable_ha / mean(arable_ha))
+n_all <- nrow(kr)
+kr <- filter(kr, !is.na(yield10), !is.na(x_km))
+cat("District regions:", n_all, "| with wheat yield and centroid:", nrow(kr), "\n")
+stopifnot("Too few district regions" = nrow(kr) >= 50)
+
+# Fractional logit (quasi-binomial GLM) with a sandwich variance. Scores x_i (y_i - p_i) are
+# summed with Bartlett weights 1 - d_ij / cutoff (Conley); cutoff 0 gives the HC0 sandwich.
+frac_logit <- function(f, data, weights = NULL) {
+  data$w_ <- if (is.null(weights)) 1 else data[[weights]]
+  suppressWarnings(glm(f, data = data, family = quasibinomial("logit"), weights = w_))
+}
+conley_vcov <- function(m, x_km, y_km, cutoff) {
+  X <- model.matrix(m)
+  p <- fitted(m)
+  wt <- weights(m)
+  u <- wt * (m$y - p)
+  bread <- solve(crossprod(X * sqrt(wt * p * (1 - p))))
+  d <- as.matrix(dist(cbind(x_km, y_km)))
+  k <- if (cutoff > 0) 1 - d / cutoff else diag(nrow(X))
+  k[k < 0] <- 0
+  s <- X * u
+  bread %*% (t(s) %*% k %*% s) %*% bread
+}
+# Average marginal effect of `var` on the share, with a delta-method SE
+ame <- function(m, var, V) {
+  X <- model.matrix(m)
+  b <- coef(m)
+  p <- fitted(m)
+  g <- p * (1 - p)
+  est <- mean(g) * b[[var]]
+  grad <- colMeans(X * (g * (1 - 2 * p))) * b[[var]]
+  grad[var] <- grad[var] + mean(g)
+  c(est = est, se = sqrt(drop(t(grad) %*% V %*% grad)))
+}
+
+ctrl <- "lu_ha + arable_per_farm + organic_share"
+specs <- list(
+  S1 = list(f = "share ~ yield10 + factor(rb)", var = "yield10", w = NULL),
+  S2 = list(f = paste("share ~ yield10 +", ctrl, "+ factor(rb)"), var = "yield10", w = NULL),
+  S3 = list(f = "share ~ yield10 + arable_per_farm + organic_share + factor(rb)", var = "yield10", w = NULL),
+  R1 = list(f = paste("share ~ yield_index +", ctrl, "+ factor(rb)"), var = "yield_index", w = NULL),
+  R2 = list(f = paste("share ~ yield10 +", ctrl, "+ factor(rb)"), var = "yield10", w = "w")
+)
+fits <- list()
+tab <- list()
+for (s in names(specs)) {
+  sp <- specs[[s]]
+  d <- kr[complete.cases(kr[, all.vars(as.formula(sp$f))]), ]
+  m <- frac_logit(as.formula(sp$f), d, sp$w)
+  fits[[s]] <- m
+  res <- lapply(c(hc0 = 0, conley50 = 50, conley100 = 100), function(c) {
+    ame(m, sp$var, conley_vcov(m, d$x_km, d$y_km, c))
+  })
+  tab[[s]] <- tibble(spec = s, regressor = sp$var, n = nrow(d), weighted = !is.null(sp$w),
+                     ame_pp = 100 * res$conley50[["est"]],
+                     se_hc0 = 100 * res$hc0[["se"]],
+                     se_conley50 = 100 * res$conley50[["se"]],
+                     se_conley100 = 100 * res$conley100[["se"]])
+}
+tab <- bind_rows(tab) |>
+  mutate(lo = ame_pp - 1.96 * se_conley50,
+         hi = ame_pp + 1.96 * se_conley50,
+         p_conley50 = 2 * pnorm(-abs(ame_pp / se_conley50)))
+print(tab)
+readr::write_csv(tab, "output/tab_models.csv")
+coefs <- bind_rows(lapply(names(fits), function(s) {
+  tibble(spec = s, term = names(coef(fits[[s]])), coef = unname(coef(fits[[s]])))
+}))
+readr::write_csv(coefs, "output/tab_coefficients.csv")
+
+prim <- tab[tab$spec == "S2", ]
+add("by_n", prim$n, "", 0, "Bavarian district regions in the primary model", src_by)
+add("by_n_all", n_all, "", 0, "Bavarian district regions after merging cities", src_by)
+add("by_mean_share", 100 * mean(kr$share), "%", 2, "Mean ÖR 1a share of arable land, Bavarian district regions", src_by)
+add("by_share_max", 100 * max(kr$share), "%", 1, "Highest district share, Bavaria", src_by)
+add("by_wheat_p10", quantile(kr$wheat, 0.1), "dt/ha", 0, "10th percentile of mean wheat yield, districts", src_by)
+add("by_wheat_p90", quantile(kr$wheat, 0.9), "dt/ha", 0, "90th percentile of mean wheat yield, districts", src_by)
+add("ame_s2", prim$ame_pp, "pp", 2, "S2 (primary): change in share per 10 dt/ha wheat yield", src_by)
+add("ame_s2_lo", prim$lo, "pp", 2, "S2 95% CI lower, Conley 50 km", src_by)
+add("ame_s2_hi", prim$hi, "pp", 2, "S2 95% CI upper, Conley 50 km", src_by)
+add("p_s2", prim$p_conley50, "", 3, "S2 p-value, Conley 50 km", src_by)
+add("se_s2_c100", prim$se_conley100, "pp", 2, "S2 SE, Conley 100 km", src_by)
+for (s in c("S1", "S3", "R1", "R2")) {
+  r <- tab[tab$spec == s, ]
+  add(paste0("ame_", tolower(s)), r$ame_pp, "pp", 2, paste(s, "average marginal effect (Conley 50 km)"), src_by)
+  add(paste0("ame_", tolower(s), "_lo"), r$lo, "pp", 2, paste(s, "95% CI lower"), src_by)
+  add(paste0("ame_", tolower(s), "_hi"), r$hi, "pp", 2, paste(s, "95% CI upper"), src_by)
+}
+# Same estimate in the units of the yield spread: p10 to p90 of district wheat yields
+add("ame_s2_p10_p90", prim$ame_pp * (quantile(kr$wheat, 0.9) - quantile(kr$wheat, 0.1)) / 10, "pp", 2,
+    "S2 effect scaled to the p10-p90 range of wheat yields", src_by)
+
+# Fitted curve for the figure: average prediction over the sample, yield on a grid (S2)
+grid <- seq(min(kr$wheat), max(kr$wheat), length.out = 60)
+d2 <- kr[complete.cases(kr[, all.vars(as.formula(specs$S2$f))]), ]
+curve <- tibble(wheat = grid, share = vapply(grid, function(g) {
+  nd <- d2
+  nd$yield10 <- g / 10
+  mean(predict(fits$S2, newdata = nd, type = "response"))
+}, numeric(1)))
+
+saveRDS(list(la = la, kr = kr, tab = tab, curve = curve, fits = fits), "output/cache/results.rds")
+write_session_info("output")

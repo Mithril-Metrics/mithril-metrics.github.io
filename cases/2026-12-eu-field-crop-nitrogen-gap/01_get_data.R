@@ -28,6 +28,10 @@ fsdn_file <- meta$plan$fsdn_file
 if (!file.exists(fsdn_file)) {
   stop("FSDN export not found: ", fsdn_file, ". See manual_steps in 00_meta.yml.")
 }
+crops_file <- meta$plan$fsdn_crops_file
+if (!is.null(crops_file) && !file.exists(crops_file)) {
+  stop("FSDN crop-components export not found: ", crops_file, ". See manual_steps in 00_meta.yml.")
+}
 cat("FSDN export:", fsdn_file, "|", round(file.size(fsdn_file) / 1e6, 1), "MB | modified",
     format(file.mtime(fsdn_file), "%Y-%m-%d"), "\n")
 

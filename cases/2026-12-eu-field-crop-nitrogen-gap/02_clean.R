@@ -15,43 +15,64 @@ plan <- meta$plan
 raw <- readRDS("output/cache/raw.rds")
 yrs <- unlist(plan$years)
 
-# ---- Read the FSDN export ----
-# Everything arrives as text; '-' marks suppressed cells.
-sheet <- readxl::read_excel(plan$fsdn_file, sheet = 1, col_names = FALSE, col_types = "text",
-                            .name_repair = "minimal")
-hdr_row <- which(apply(sheet, 1, function(r) any(grepl("SE025", r))))[1]
-if (is.na(hdr_row)) {
-  print(utils::head(sheet, 10))
-  stop("No header row with SE025 in the FSDN export: check the export settings.")
-}
-hdr <- trimws(as.character(unlist(sheet[hdr_row, ])))
-fsdn <- sheet[-seq_len(hdr_row), ]
-names(fsdn) <- make.unique(ifelse(is.na(hdr) | hdr == "", "blank", hdr))
-cat("FSDN columns:\n")
-print(names(fsdn))
-
-find_col <- function(pattern) {
-  hit <- names(fsdn)[grepl(pattern, names(fsdn), ignore.case = TRUE)]
-  if (length(hit) != 1) stop("Expected one column for '", pattern, "', found: ", paste(hit, collapse = " | "))
-  hit
-}
-col_year <- find_col("^year")
-col_ms <- find_col("member state")
-col_reg <- find_col("^region")
-col_tf <- find_col("type.*farm|^tf")
-codes <- c(labour = "SE010", land = "SE025", crop = "SE135", ic = "SE275", fert = "SE295",
-           n_q = "SE296", dep = "SE360", fnva = "SE415", ffi = "SE420", farms = "SYS02",
-           cereals = "SE140", protein = "SE145", sugar_beet = "SE155", oilseeds = "SE160")
-code_cols <- vapply(codes, function(cd) find_col(paste0("\\b", cd, "\\b")), character(1))
-
+# ---- Read the FSDN export(s) ----
+# Everything arrives as text; '-' marks suppressed cells. The crop output components can come from
+# a second export of the same table (plan$fsdn_crops_file), joined on year, member state, region and
+# type of farming; every row of the main export must find its match.
 num <- function(x) suppressWarnings(readr::parse_number(x, na = c("-", "", "NA", "..", ":")))
-fsdn <- fsdn |>
-  transmute(year = as.integer(num(.data[[col_year]])),
-            ms = .data[[col_ms]],
-            region = .data[[col_reg]],
-            tf = .data[[col_tf]],
-            across(all_of(unname(code_cols)), num, .names = "{.col}"))
-names(fsdn)[match(code_cols, names(fsdn))] <- names(codes)
+
+read_fsdn <- function(path, codes, hdr_code) {
+  sheet <- readxl::read_excel(path, sheet = 1, col_names = FALSE, col_types = "text",
+                              .name_repair = "minimal")
+  hdr_row <- which(apply(sheet, 1, function(r) any(grepl(hdr_code, r))))[1]
+  if (is.na(hdr_row)) {
+    print(utils::head(sheet, 10))
+    stop("No header row with ", hdr_code, " in ", path, ": check the export settings.")
+  }
+  hdr <- trimws(as.character(unlist(sheet[hdr_row, ])))
+  out <- sheet[-seq_len(hdr_row), ]
+  names(out) <- make.unique(ifelse(is.na(hdr) | hdr == "", "blank", hdr))
+  cat("Columns in", path, ":\n")
+  print(names(out))
+  find_col <- function(pattern) {
+    hit <- names(out)[grepl(pattern, names(out), ignore.case = TRUE)]
+    if (length(hit) != 1) stop("Expected one column for '", pattern, "' in ", path, ", found: ", paste(hit, collapse = " | "))
+    hit
+  }
+  key_cols <- c(year = find_col("^year"), ms = find_col("member state"), region = find_col("^region"),
+                tf = find_col("type.*farm|^tf"))
+  code_cols <- vapply(codes, function(cd) find_col(paste0("\\b", cd, "\\b")), character(1))
+  out <- out |>
+    transmute(year = as.integer(num(.data[[key_cols[["year"]]]])),
+              ms = .data[[key_cols[["ms"]]]],
+              region = .data[[key_cols[["region"]]]],
+              tf = .data[[key_cols[["tf"]]]],
+              across(all_of(unname(code_cols)), num, .names = "{.col}"))
+  names(out)[match(code_cols, names(out))] <- names(codes)
+  out
+}
+
+main_codes <- c(labour = "SE010", land = "SE025", crop = "SE135", ic = "SE275", fert = "SE295",
+                n_q = "SE296", dep = "SE360", fnva = "SE415", ffi = "SE420", farms = "SYS02")
+crop_codes <- c(cereals = "SE140", protein = "SE145", sugar_beet = "SE155", oilseeds = "SE160")
+keys <- c("year", "ms", "region", "tf")
+
+if (is.null(plan$fsdn_crops_file)) {
+  fsdn <- read_fsdn(plan$fsdn_file, c(main_codes, crop_codes), "SE025")
+} else {
+  fsdn <- read_fsdn(plan$fsdn_file, main_codes, "SE025")
+  crops <- read_fsdn(plan$fsdn_crops_file, crop_codes, "SE140")
+  # Aggregate rows (EU27_2020, EU-28) are dropped further down anyway; match country rows only.
+  crops <- filter(crops, !grepl("EU", ms))
+  stopifnot("Duplicate key rows in the crop-components export" = !anyDuplicated(crops[keys]))
+  unmatched <- anti_join(filter(fsdn, !grepl("EU", ms)), crops, by = keys)
+  cat("Rows of the main export without a match in the crop-components export:", nrow(unmatched), "\n")
+  if (nrow(unmatched) > 0) {
+    print(utils::head(unmatched[keys], 20))
+    stop("The two FSDN exports do not cover the same rows: check years, regions and types of farming.")
+  }
+  fsdn <- left_join(fsdn, crops, by = keys)
+}
 cat("FSDN rows:", nrow(fsdn), "| years", paste(range(fsdn$year, na.rm = TRUE), collapse = "-"), "\n")
 cat("Types of farming:\n")
 print(table(fsdn$tf))

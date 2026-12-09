@@ -88,9 +88,11 @@ manual_steps:
     Year, Member State, Region and Types of Farming (8 types), straight table, all years
     2018-2024; tick SE010, SE025, SE135, SE275, SE295, SE296, SE360, SE415, SE420, SYS02 (and
     SE441, SYS03) and the crop output components SE140 cereals, SE145 protein crops, SE155 sugar beet, SE160 oilseeds;
-    download icon -> .xlsx. Save as data_raw/fsdn_region_tf8_crops_2026-12-09.xlsx. Earlier exports:
-    2026-12-02 without crop components; 2026-12-03 with SE150 (potatoes) read as sugar beet and SE155
-    (sugar beet) read as oilseeds, oilseeds missing; corrected 2026-12-09.
+    download icon -> .xlsx. Saved as data_raw/fsdn_region_tf8_crops_2026-12-03.xlsx. The crop components
+    are read from a second export of the same table (Issue 11, 2026-12-09, saved as
+    data_raw/fsdn_region_tf8_resilience_2026-12-09.xlsx), joined on year, member state, region and type
+    of farming. Until 2026-12-09, SE150 (potatoes) was read as sugar beet and SE155 (sugar beet) as
+    oilseeds, and oilseeds (SE160, not in the 2026-12-03 export) were missing; corrected 2026-12-09.
   - >
     climate_lookup.csv: rows with check = TRUE were assigned from the EEA map before any result;
     confirm or change them in the EEA map viewer before the first full run, then leave them.
@@ -110,7 +112,8 @@ method_track:
 # Choices fixed at P4 (after the pre-results review and the gap check, 2026-12-02). Read by 02 and 03.
 plan:
   budget_option: "a"
-  fsdn_file: "data_raw/fsdn_region_tf8_crops_2026-12-09.xlsx"
+  fsdn_file: "data_raw/fsdn_region_tf8_crops_2026-12-03.xlsx"        # all DEA variables; crop components not used
+  fsdn_crops_file: "data_raw/fsdn_region_tf8_resilience_2026-12-09.xlsx"  # SE140, SE145, SE155, SE160 (Issue 11 export, same table)
   type_of_farming: "field ?crops"       # regex on the TF8 label
   years: [2022, 2023, 2024]
   min_years: 2                          # all DEA variables present in at least 2 of the 3 years

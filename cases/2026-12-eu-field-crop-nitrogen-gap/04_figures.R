@@ -19,7 +19,8 @@ res <- readRDS("output/cache/results.rds")
 raw <- readRDS("output/cache/raw.rds")
 accessed <- max(as.Date(access_log()$accessed))
 plan <- yaml::read_yaml("00_meta.yml", fileEncoding = "UTF-8")$plan
-fsdn_date <- as.Date(regmatches(plan$fsdn_file, regexpr("[0-9]{4}-[0-9]{2}-[0-9]{2}", plan$fsdn_file)))
+fsdn_files <- c(plan$fsdn_file, plan$fsdn_crops_file)
+fsdn_date <- max(as.Date(regmatches(fsdn_files, regexpr("[0-9]{4}-[0-9]{2}-[0-9]{2}", fsdn_files))))
 fsdn_src <- "FSDN standard results (field crops, 2022-2024)"
 src <- c(paste0("FSDN standard results (field crops, 2022-2024, exported ", fsdn_date, ")"), paste("Eurostat", raw$ids[["inq"]]))
 country <- function(geo) countrycode::countrycode(geo, "eurostat", "country.name", warn = FALSE)

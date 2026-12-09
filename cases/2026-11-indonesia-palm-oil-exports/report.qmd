@@ -7,10 +7,10 @@
 title: "How far did Indonesia's cooking-oil price move away from its usual link to world palm oil prices during the 2022 export curbs?"
 description: "Over January-May 2022 as a whole, the data show no clear shift; the gap narrowed while retail caps applied and widened once packaged-oil caps were lifted."
 author: "Pietro Sala"
-date: "2026-11-26"
+date: "2026-12-09"
 categories: ["Region: SE Asia", "Method: Time series", "Theme: WB"]
 image: output/fig1_hero.png           # listing thumbnail + open-graph image
-draft: true                           # set to false to publish
+draft: false                           # set to false to publish
 title-block-banner: true
 params:
   linkedin_max_chars: 1300

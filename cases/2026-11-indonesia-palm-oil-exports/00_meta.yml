@@ -12,8 +12,9 @@ question: >
   the world crude palm oil price in rupiah during the January-May 2022 policy bundle (domestic
   market obligation, retail price caps, a four-week export ban), and after it?
 bottom_line: "see report.qmd (bottom_line, built from key_numbers.csv)"
-status: draft                     # plan | code | results | red-teamed | draft | published
+status: published                     # plan | code | results | red-teamed | draft | published
 publish_at: "2026-12-09T11:00+01:00"   # scheduled by PS on 2026-12-07; hourly check publishes it
+published_at: "2026-12-09T10:02Z"
 
 hook:
   debate: >

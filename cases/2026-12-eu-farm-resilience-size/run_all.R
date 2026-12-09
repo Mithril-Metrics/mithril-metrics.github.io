@@ -32,7 +32,10 @@ run_case <- function() {
   for (s in scripts) {
     cat("\n==================== ", s, " ====================\n", sep = "")
     t0 <- Sys.time()
-    source(s, echo = FALSE, local = new.env())
+    withCallingHandlers(
+      source(s, echo = FALSE, local = new.env()),
+      error = function(e) cat("\nERROR in ", s, ": ", conditionMessage(e), "\n", sep = "")
+    )
     cat(sprintf("-- %s finished in %.1f s\n", s, as.numeric(difftime(Sys.time(), t0, units = "secs"))))
   }
   cat("\nDone:", format(Sys.time()), "\n")

@@ -305,7 +305,49 @@
     "href": "cases/2026-11-indonesia-palm-oil-exports/report.html",
     "title": "How far did Indonesia’s cooking-oil price move away from its usual link to world palm oil prices during the 2022 export curbs?",
     "section": "",
-    "text": "Results pending."
+    "text": "Short answer. Over January-May 2022 as a whole, our pre-specified test finds no clear shift in Indonesia’s retail cooking-oil price relative to its usual link with world palm oil (+4.3%, 95% CI -1.7% to 10.6%). Split as planned, January-March shows no clear shift (+1.2%) and April-May +15.6% (about Rp2,694 per litre at 2021 prices), after the caps on packaged oil were lifted in mid-March; monthly data cannot separate this from other shocks."
+  },
+  {
+    "objectID": "cases/2026-11-indonesia-palm-oil-exports/report.html#why-this-matters-now",
+    "href": "cases/2026-11-indonesia-palm-oil-exports/report.html#why-this-matters-now",
+    "title": "How far did Indonesia’s cooking-oil price move away from its usual link to world palm oil prices during the 2022 export curbs?",
+    "section": "Why this matters now",
+    "text": "Why this matters now\nIndonesia’s Trade Regulation 16/2026 routes crude palm oil exports through a single state-owned exporter: a transition from June to December 2026, and the state exporter as sole exporter of record from 1 January 2027. The last time the government administered export flows was 2022, when a one-price policy, a domestic supply obligation, retail caps, an export quota, higher export levies and a four-week export ban followed each other within five months. The 2027 scheme changes export channels rather than banning exports, so 2022 is only a partial analogue. Sources: RRI, June 2026; PwC Indonesia legal alert, August 2026."
+  },
+  {
+    "objectID": "cases/2026-11-indonesia-palm-oil-exports/report.html#what-we-did",
+    "href": "cases/2026-11-indonesia-palm-oil-exports/report.html#what-we-did",
+    "title": "How far did Indonesia’s cooking-oil price move away from its usual link to world palm oil prices during the 2022 export curbs?",
+    "section": "What we did",
+    "text": "What we did\n\nWe ask how far the national retail price moved away from the level its usual relationship with world palm oil would predict, in each phase of the 2022 measures, allowing for the fact that price gaps carry over from month to month. We use 69 months of BPS national retail prices (November 2020 to July 2026) and world crude palm oil prices in rupiah, from FAO’s price monitoring database. Retail cooking oil normally passes on about a third of a world-price change within three months (elasticity 0.31), so we compare with that link, not with world prices: in January-May 2022 world palm oil in rupiah was 39.5% above its 2021 average and retail cooking oil 24.4%. The January-May test and its split into January-March and April-May were fixed before we saw results; later checks are labelled exploratory."
+  },
+  {
+    "objectID": "cases/2026-11-indonesia-palm-oil-exports/report.html#what-the-data-show",
+    "href": "cases/2026-11-indonesia-palm-oil-exports/report.html#what-the-data-show",
+    "title": "How far did Indonesia’s cooking-oil price move away from its usual link to world palm oil prices during the 2022 export curbs?",
+    "section": "What the data show",
+    "text": "What the data show\n\nThe gap widened sharply after packaged-oil caps were lifted\n\nSplit as planned, January-March 2022 shows no clear shift (+1.2%), while April-May shows +15.6% (95% CI 9.9% to 21.5%), about Rp2,694 per litre at 2021 prices. April came after the caps on packaged oil were lifted on 16 March and mostly before the export ban of 28 April. In an exploratory check, no two-month window elsewhere in the series shows a shift above 7.3%.\n\n\nOver January-May as a whole, the answer depends on how months are weighted\n\nThe pre-specified estimate is +4.3% (95% CI -1.7% to 10.6%), but it mainly compares January 2022 with December 2021. Because price gaps carry over from month to month, the model weights January by 0.81 and December 2021 by -0.79, and no other month by more than 0.24. By December the gap had already widened by about 9.9% (95% CI 4.4% to 15.6%, exploratory), before any of the 2022 measures. Weighting the five months equally gives +14.9%, and moving the phase boundaries by one month gives -10.0% (both exploratory). We therefore read the pre-specified result as “not clear”, not as “no effect”.\n\n\nMonth by month, the moves line up with the caps\n\nIn an exploratory month-by-month check, the gap fell 11.9 points in February 2022, the first full month of retail caps, and rose 17.2 points in April. In May, when the export ban fell, it moved -1.6 points. The timing matches the caps but does not show that they caused the moves, and a four-week ban may not show in monthly averages."
+  },
+  {
+    "objectID": "cases/2026-11-indonesia-palm-oil-exports/report.html#what-this-means-for-policy",
+    "href": "cases/2026-11-indonesia-palm-oil-exports/report.html#what-this-means-for-policy",
+    "title": "How far did Indonesia’s cooking-oil price move away from its usual link to world palm oil prices during the 2022 export curbs?",
+    "section": "What this means for policy",
+    "text": "What this means for policy\n\nIf the aim of administering exports is lower domestic prices, the 2022 record gives no evidence that national average retail prices fall relative to their usual world-price link. Farmers reported fresh-fruit-bunch prices roughly halving during the ban (Al Jazeera, 16 May 2022); we do not measure producer effects.\nIf retail caps are the instrument, the recorded gap narrowed only while caps applied and widened within weeks of lifting them. The trade-off is availability: in February 2022 the national average was 38% above the highest cap in force, consistent with the shortages the Ombudsman reported in February, though we do not test this.\nIf the aim is to monitor the 2027 scheme, national monthly averages cannot separate measures that are weeks apart; weekly prices by province and by product type (bulk vs packaged) would."
+  },
+  {
+    "objectID": "cases/2026-11-indonesia-palm-oil-exports/report.html#caveats",
+    "href": "cases/2026-11-indonesia-palm-oil-exports/report.html#caveats",
+    "title": "How far did Indonesia’s cooking-oil price move away from its usual link to world palm oil prices during the 2022 export curbs?",
+    "section": "Caveats",
+    "text": "Caveats\n\nThe 2022 measures came within weeks of each other; monthly data cannot isolate any one of them, and January is partly treated.\nThe series is a national average that sat well above every cap (Rp19,349 per litre in February 2022); it does not show the price of capped oil, how much households could buy or regional differences (bulk oil cost Rp14,250 to Rp29,250 per kg across provinces in May 2022, Katadata).\nIndonesia’s own measures moved the world palm oil price used as the benchmark, so in 2022 the predicted level is not a policy-free comparison.\nThe January-May estimate depends on how months are weighted and where the phase boundaries fall, so it cannot rule out a shift in either direction.\nOne country and one episode; the result does not predict the effect of the 2027 state-exporter scheme."
+  },
+  {
+    "objectID": "cases/2026-11-indonesia-palm-oil-exports/report.html#data-code",
+    "href": "cases/2026-11-indonesia-palm-oil-exports/report.html#data-code",
+    "title": "How far did Indonesia’s cooking-oil price move away from its usual link to world palm oil prices during the 2022 export curbs?",
+    "section": "Data & code",
+    "text": "Data & code\n\nFAO GIEWS Food Price Monitoring and Analysis (FPMA), domestic prices (FpmaSeriePrice, monthly: Indonesia, retail, national average, Vegetable oil, IDR/litre (uuid c0b2e88d-8010-4f45-b989-fdf1eb126c10); Wheat (flour), IDR/kg (uuid 7819292a-caeb-4e2b-8d8a-2fbf4eeadd02) ), version Data to September 2026, accessed 2026-11-26. Link\nFAO GIEWS FPMA, international prices (Palm oil (Crude, c.i.f. Rotterdam), USD/t (uuid fb4e1fc4-965d-4bc9-8092-6ccfb4923cbc); Wheat (US No. 2, Hard Red Winter), USD/t (uuid 8a111fb0-79f8-4237-bde5-504373d20dfc) ), version Palm oil to July 2026; wheat to October 2026, accessed 2026-11-26. Link\nFAO GIEWS FPMA exchange rates (FxRate, IDR per USD, monthly), version Data to October 2026, accessed 2026-11-26. Link\nFAO Food and Agriculture Policy Decision Analysis (FAPDA) (Indonesia, palm oil and derived products: export ban 28/04/2022; export quota 09/03/2022), version Explorer interface of 12 June 2026, accessed 2026-11-25. Link\n\nCode to reproduce every number and figure: GitHub. Technical note with more detail (PDF, 2-3 pages): brief.pdf.\nUse of AI tools. We use Claude, an AI assistant by Anthropic, as a working tool: to help with coding, data retrieval scripts and first drafts of text. Questions, methods, robustness checks and conclusions are our own, every number is reproducible from the published code, and we review all text before it goes online."
   },
   {
     "objectID": "cases/2026-11-support-composition-tfp/report.html",

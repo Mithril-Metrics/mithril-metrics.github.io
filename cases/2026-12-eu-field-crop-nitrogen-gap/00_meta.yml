@@ -214,7 +214,7 @@ caveats_post:
 caveats_technical_note:
   - "Climate groups never applied: 29 arable cells, under the 30-cell minimum, so the merge rule pooled them."
   - "Manure N and the no-causal-claim limitation apply to the diagnostic only."
-  - "No size-class split within regions."
+  - "No size-class split within regions; average economic size (SE005) is available in the public tables but not used (wording corrected 2026-12-09)."
   - "Index apri_pi_inq (2020 = 100, version 10.09.2026); Eurostat news cites apri_pi20_inq, which did not resolve on 2026-12-02."
   - "National-currency price indices applied to EUR values; exchange-rate effects not included."
   - "DG AGRI: nitrogen fertiliser prices in April 2026 71% above the 2024 average (checked on the DG AGRI fertiliser page, 2026-12-03); cited in the post."
@@ -223,7 +223,7 @@ caveats_technical_note:
 # Technical-note caveats after the post's caveats (P9, 2026-12-03), ranked.
 caveats_note:
   - "National price indices: regional differences in what farms pay are not captured, and national-currency indices are applied to euro values, so exchange-rate effects after 2024 are left out."
-  - "Group averages hide differences by farm size within a region; the public tables used here are not split by size class."
+  - "Group averages hide differences by farm size within a region. The public tables also report the average economic size of each group (SE005) and results by economic size class; neither is used here."
   - "Older Eurostat table id. We use apri_pi_inq (2020 = 100, version 10.09.2026) because the 2020-based id cited in Eurostat's news release did not resolve on 2026-12-02; the Q4 2025 change is the same."
   - "The nitrogen benchmark uses mineral nitrogen only (no manure), on 29 arable groups, below the 30-group minimum for separate climate groups, so a single EU frontier was used; these limits apply to the diagnostic only."
   - "DG AGRI's 71% refers to nitrogen fertiliser prices in April 2026 against the 2024 average; the post compares it with Eurostat's index of prices paid by farmers and does not test why the two differ."

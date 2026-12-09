@@ -1,6 +1,6 @@
 # 01_get_data.R: checks the FSDN export and fetches the Eurostat price indices and N use.
 # Case: 2026-12-eu-field-crop-nitrogen-gap (local folder: AgEcon/Issue 9/)
-# Input: data_raw/fsdn_region_tf8_2026-12-02.xlsx (manual export, see 00_meta.yml)
+# Input: FSDN manual export named in 00_meta.yml (plan: fsdn_file; see manual_steps)
 # Output: data_raw/eurostat_*.rds, data_raw/_access_log.csv, output/cache/raw.rds
 
 stopifnot("Run this script from the issue folder (AgEcon/Issue 9)" = file.exists("00_meta.yml"))

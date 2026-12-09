@@ -41,7 +41,7 @@ col_reg <- find_col("^region")
 col_tf <- find_col("type.*farm|^tf")
 codes <- c(labour = "SE010", land = "SE025", crop = "SE135", ic = "SE275", fert = "SE295",
            n_q = "SE296", dep = "SE360", fnva = "SE415", ffi = "SE420", farms = "SYS02",
-           cereals = "SE140", protein = "SE145", sugar_beet = "SE150", oilseeds = "SE155")
+           cereals = "SE140", protein = "SE145", sugar_beet = "SE155", oilseeds = "SE160")
 code_cols <- vapply(codes, function(cd) find_col(paste0("\\b", cd, "\\b")), character(1))
 
 num <- function(x) suppressWarnings(readr::parse_number(x, na = c("-", "", "NA", "..", ":")))

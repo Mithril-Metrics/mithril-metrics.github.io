@@ -1,8 +1,8 @@
 Issue 9 — How much of the 2026 fertiliser cost rise do EU field-crop farms face, and how much comes with nitrogen use above best practice?
 Case id (GitHub): cases/2026-12-eu-field-crop-nitrogen-gap/
 
-0. Two FSDN exports must be in data_raw/: fsdn_region_tf8_crops_2026-12-03.xlsx (DEA variables) and
-   fsdn_region_tf8_resilience_2026-12-09.xlsx (crop components; see manual_steps in 00_meta.yml).
+0. The FSDN export must be at data_raw/fsdn_region_tf8_crops_2026-12-09.xlsx (see manual_steps in
+   00_meta.yml).
 1. Unzip this archive into AgEcon/Issue 9/ (the files sit directly in that folder).
 2. Open R or RStudio and set the working directory to that folder:
      setwd("C:/.../AgEcon/Issue 9")

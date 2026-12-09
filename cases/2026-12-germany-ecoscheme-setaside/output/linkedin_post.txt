@@ -1,0 +1,16 @@
+Germany pays the same set-aside premium everywhere. In 2025 farmers enrolled 1.4% of arable land in Schleswig-Holstein and 5.1% in Brandenburg/Berlin.
+
+Eco-schemes are being redesigned for 2027 and the next CAP, and Agora Agrar has questioned fixed farm-level land shares. We asked whether set-aside goes where arable land earns least.
+
+What we found:
+→ Set-aside covered 2.7% of arable land in 2025, from 1.4% in Schleswig-Holstein to 5.1% in Brandenburg/Berlin
+→ Shares are higher in the eastern Länder (3.6% vs 2.2%), which also have lower margins and larger farms; within east and west, margins explain little
+→ The €300 and €500 tiers sit below the average field-crop margin in every Land
+→ Within Bavaria, no clear link between set-aside and wheat yields
+
+What it means: a uniform premium already draws more land where margins are lower, but the cheapest land to set aside is not necessarily the most valuable for biodiversity.
+
+Method: set-aside shares vs field-crop margins for 12 Länder; fractional logit for 64 Bavarian districts. Data: Bundestag and Landtag answers, census 2020, FSDN
+Full analysis and code: link in the first comment
+
+#AgriculturalEconomics #CAP #EcoSchemes #Biodiversity

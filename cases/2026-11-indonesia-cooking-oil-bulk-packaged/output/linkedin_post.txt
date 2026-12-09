@@ -1,0 +1,15 @@
+Branded cooking oil's premium over bulk oil in Indonesia's markets: 17.9% the week before its price cap was lifted in March 2022, 31.2% over the next six weeks, 45.9% by June.
+
+Indonesia still caps the price of Minyakita, its cooking oil in simple packaging; in June 2026 the national average was still above the cap. In March 2022 the government lifted the cap on branded oil and kept a higher one on bulk oil.
+
+What we found:
+→ The gap widened three to four times as much as the largest change of the same length in 2017-2021
+→ Bulk oil sold 40.1% above its new cap in the median province, above it in 29 of 31 provinces
+→ The Rp100,000 monthly cash transfer bought 5.1 litres of bulk oil, not the 7.1 it would have bought at the cap
+
+What it means: If a capped cheap oil is meant to protect lower-income buyers, it has to be sold near its cap. In 2022 it was not, and weekly prices cannot show what was missing from the shelves.
+
+Method: weekly event study of the packaged-bulk price gap across 31 provinces, Bank Indonesia market prices, 2021-2022
+Full analysis and code: link in the first comment
+
+#FoodPolicy #PalmOil #Indonesia

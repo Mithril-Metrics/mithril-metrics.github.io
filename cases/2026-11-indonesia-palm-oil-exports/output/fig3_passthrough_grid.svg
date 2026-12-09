@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='576.00pt' height='360.00pt' viewBox='0 0 576.00 360.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FCFCFB;'/>
+<defs>
+  <clipPath id='cpMC4wMHw1NzYuMDB8MC4wMHwzNjAuMDA='>
+    <rect x='0.00' y='0.00' width='576.00' height='360.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHwzNjAuMDA=)'>
+<rect x='0.00' y='0.00' width='576.00' height='360.00' style='stroke-width: 1.36; stroke: none; fill: #FCFCFB;' />
+</g>
+<defs>
+  <clipPath id='cpNTIuODd8NTU2LjA3fDgxLjMxfDIxOC45NQ=='>
+    <rect x='52.87' y='81.31' width='503.21' height='137.64' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTIuODd8NTU2LjA3fDgxLjMxfDIxOC45NQ==)'>
+<polyline points='52.87,218.93 556.07,218.93 ' style='stroke-width: 0.75; stroke: #E4E3DF; stroke-linecap: butt;' />
+<polyline points='52.87,181.26 556.07,181.26 ' style='stroke-width: 0.75; stroke: #E4E3DF; stroke-linecap: butt;' />
+<polyline points='52.87,143.59 556.07,143.59 ' style='stroke-width: 0.75; stroke: #E4E3DF; stroke-linecap: butt;' />
+<polyline points='52.87,105.92 556.07,105.92 ' style='stroke-width: 0.75; stroke: #E4E3DF; stroke-linecap: butt;' />
+<line x1='52.87' y1='181.26' x2='556.07' y2='181.26' style='stroke-width: 0.85; stroke: #666666; stroke-linecap: butt;' />
+<polygon points='75.74,87.56 132.92,95.25 190.11,102.51 247.29,108.04 304.47,109.49 361.65,108.10 418.84,106.49 476.02,105.22 533.20,104.08 533.20,188.19 476.02,181.49 418.84,175.09 361.65,168.68 304.47,161.42 247.29,153.01 190.11,144.80 132.92,139.67 75.74,137.37 ' style='stroke-width: 0.00; stroke: none; stroke-linecap: butt; fill: #2A78D6; fill-opacity: 0.15;' />
+<polyline points='75.74,87.56 132.92,95.25 190.11,102.51 247.29,108.04 304.47,109.49 361.65,108.10 418.84,106.49 476.02,105.22 533.20,104.08 ' style='stroke-width: 1.36; stroke: none; stroke-linecap: butt;' />
+<polyline points='533.20,188.19 476.02,181.49 418.84,175.09 361.65,168.68 304.47,161.42 247.29,153.01 190.11,144.80 132.92,139.67 75.74,137.37 ' style='stroke-width: 1.36; stroke: none; stroke-linecap: butt;' />
+<polygon points='75.74,150.69 132.92,144.57 190.11,143.93 247.29,151.98 304.47,157.46 361.65,159.53 418.84,159.61 476.02,158.50 533.20,156.70 533.20,212.69 476.02,209.52 418.84,206.17 361.65,202.54 304.47,198.53 247.29,194.25 190.11,191.93 132.92,195.55 75.74,197.10 ' style='stroke-width: 0.00; stroke: none; stroke-linecap: butt; fill: #EB6834; fill-opacity: 0.15;' />
+<polyline points='75.74,150.69 132.92,144.57 190.11,143.93 247.29,151.98 304.47,157.46 361.65,159.53 418.84,159.61 476.02,158.50 533.20,156.70 ' style='stroke-width: 1.36; stroke: none; stroke-linecap: butt;' />
+<polyline points='533.20,212.69 476.02,209.52 418.84,206.17 361.65,202.54 304.47,198.53 247.29,194.25 190.11,191.93 132.92,195.55 75.74,197.10 ' style='stroke-width: 1.36; stroke: none; stroke-linecap: butt;' />
+<polyline points='75.74,113.16 132.92,118.02 190.11,124.17 247.29,131.12 304.47,136.26 361.65,139.49 418.84,142.20 476.02,145.11 533.20,148.29 ' style='stroke-width: 1.92; stroke: #2A78D6; stroke-linecap: butt;' />
+<polyline points='75.74,174.60 132.92,170.90 190.11,168.67 247.29,173.69 304.47,178.55 361.65,181.65 418.84,183.61 476.02,184.88 533.20,185.75 ' style='stroke-width: 1.92; stroke: #EB6834; stroke-linecap: butt;' />
+<line x1='197.59' y1='218.95' x2='197.59' y2='81.31' style='stroke-width: 1.36; stroke: #666666; stroke-dasharray: 7.24,7.24; stroke-linecap: butt;' />
+<line x1='168.98' y1='218.95' x2='168.98' y2='81.31' style='stroke-width: 1.36; stroke: #666666; stroke-dasharray: 7.24,7.24; stroke-linecap: butt;' />
+<text x='201.02' y='90.77' style='font-size: 8.82px;fill: #4D4D4D; font-family: "Arial";' textLength='17.17px' lengthAdjust='spacingAndGlyphs'>0.31</text>
+<text x='165.55' y='90.77' text-anchor='end' style='font-size: 8.82px;fill: #4D4D4D; font-family: "Arial";' textLength='17.17px' lengthAdjust='spacingAndGlyphs'>0.26</text>
+</g>
+<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHwzNjAuMDA=)'>
+<text x='46.59' y='222.93' text-anchor='end' style='font-size: 11.20px;fill: #4A4A46; font-family: "Arial";' textLength='16.16px' lengthAdjust='spacingAndGlyphs'>-10</text>
+<text x='46.59' y='185.26' text-anchor='end' style='font-size: 11.20px;fill: #4A4A46; font-family: "Arial";' textLength='6.22px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='46.59' y='147.60' text-anchor='end' style='font-size: 11.20px;fill: #4A4A46; font-family: "Arial";' textLength='12.44px' lengthAdjust='spacingAndGlyphs'>10</text>
+<text x='46.59' y='109.93' text-anchor='end' style='font-size: 11.20px;fill: #4A4A46; font-family: "Arial";' textLength='12.44px' lengthAdjust='spacingAndGlyphs'>20</text>
+<text x='161.52' y='233.24' text-anchor='middle' style='font-size: 11.20px;fill: #4A4A46; font-family: "Arial";' textLength='21.77px' lengthAdjust='spacingAndGlyphs'>0.25</text>
+<text x='304.47' y='233.24' text-anchor='middle' style='font-size: 11.20px;fill: #4A4A46; font-family: "Arial";' textLength='21.77px' lengthAdjust='spacingAndGlyphs'>0.50</text>
+<text x='447.43' y='233.24' text-anchor='middle' style='font-size: 11.20px;fill: #4A4A46; font-family: "Arial";' textLength='21.77px' lengthAdjust='spacingAndGlyphs'>0.75</text>
+<text x='304.47' y='247.59' text-anchor='middle' style='font-size: 11.90px;fill: #4A4A46; font-family: "Arial";' textLength='227.05px' lengthAdjust='spacingAndGlyphs'>Assumed pass-through (elasticity, lags 0-2)</text>
+<text transform='translate(24.45,150.13) rotate(-90)' text-anchor='middle' style='font-size: 11.90px;fill: #4A4A46; font-family: "Arial";' textLength='111.61px' lengthAdjust='spacingAndGlyphs'>Shift in retail price, %</text>
+<rect x='60.74' y='271.91' width='15.48' height='15.48' style='stroke-width: 1.36; stroke: none; stroke-linecap: butt; fill: #2A78D6; fill-opacity: 0.15;' />
+<line x1='61.57' y1='279.65' x2='75.39' y2='279.65' style='stroke-width: 1.92; stroke: #2A78D6; stroke-linecap: butt;' />
+<rect x='162.21' y='271.91' width='15.48' height='15.48' style='stroke-width: 1.36; stroke: none; stroke-linecap: butt; fill: #EB6834; fill-opacity: 0.15;' />
+<line x1='163.03' y1='279.65' x2='176.86' y2='279.65' style='stroke-width: 1.92; stroke: #EB6834; stroke-linecap: butt;' />
+<text x='84.10' y='283.66' style='font-size: 11.20px;fill: #1C1C1A; font-family: "Arial";' textLength='70.23px' lengthAdjust='spacingAndGlyphs'>Apr-May 2022</text>
+<text x='185.56' y='283.66' style='font-size: 11.20px;fill: #1C1C1A; font-family: "Arial";' textLength='70.86px' lengthAdjust='spacingAndGlyphs'>Jan-May 2022</text>
+<text x='15.94' y='66.56' style='font-size: 13.30px;fill: #4A4A46; font-family: "Arial";' textLength='511.89px' lengthAdjust='spacingAndGlyphs'>Shift in retail price for an assumed pass-through of world palm oil, % with 95% intervals</text>
+<text x='15.94' y='28.48' style='font-size: 17.50px; font-weight: bold;fill: #1C1C1A; font-family: "Arial";' textLength='424.94px' lengthAdjust='spacingAndGlyphs'>As assumed pass-through goes from 0.1 to 0.9, the</text>
+<text x='15.94' y='47.38' style='font-size: 17.50px; font-weight: bold;fill: #1C1C1A; font-family: "Arial";' textLength='382.22px' lengthAdjust='spacingAndGlyphs'>Apr-May 2022 shift ranges from 8.8% to 18.1%</text>
+<text x='15.94' y='314.23' style='font-size: 9.80px;fill: #6B6B66; font-family: "Arial";' textLength='229.11px' lengthAdjust='spacingAndGlyphs'>Source: FAO GIEWS FPMA (accessed 2026-11-26). </text>
+<text x='15.94' y='324.82' style='font-size: 9.80px;fill: #6B6B66; font-family: "Arial";' textLength='351.39px' lengthAdjust='spacingAndGlyphs'>Dashed lines: estimated pass-through, all months (0.31) and without 2022 (0.26).</text>
+<text x='15.94' y='335.40' style='font-size: 9.80px;fill: #6B6B66; font-family: "Arial";' textLength='430.34px' lengthAdjust='spacingAndGlyphs'>Above 0.7 the AR(1) term nears 1 and the intervals are less reliable. Check added after first results.</text>
+<text x='15.94' y='345.99' style='font-size: 9.80px;fill: #6B6B66; font-family: "Arial";' textLength='102.34px' lengthAdjust='spacingAndGlyphs'>Analysis: Mithril Metrics</text>
+</g>
+</g>
+</svg>

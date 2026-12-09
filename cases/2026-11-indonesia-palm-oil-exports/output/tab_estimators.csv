@@ -1,0 +1,4 @@
+"estimator","question","pct","p"
+"AR(1) errors (pre-registered)","Shift in the window, months where phases start and end weigh most",4.25346254917141,0.164410418328883
+"OLS, Newey-West SE (check)","Shift in the window, all months weighted equally",14.9166423443642,0.000592778656332759
+"Mean gap, Jan-May 2022 minus Nov 2020 - Dec 2021","Raw difference in the average gap, no model for persistence",12.9748388368127,NA

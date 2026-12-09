@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='576.00pt' height='360.00pt' viewBox='0 0 576.00 360.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FCFCFB;'/>
+<defs>
+  <clipPath id='cpMC4wMHw1NzYuMDB8MC4wMHwzNjAuMDA='>
+    <rect x='0.00' y='0.00' width='576.00' height='360.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHwzNjAuMDA=)'>
+<rect x='0.00' y='0.00' width='576.00' height='360.00' style='stroke-width: 1.36; stroke: none; fill: #FCFCFB;' />
+</g>
+<defs>
+  <clipPath id='cpNzAuOTJ8NTU2LjA3fDYyLjQxfDIzMy40NQ=='>
+    <rect x='70.92' y='62.41' width='485.16' height='171.04' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNzAuOTJ8NTU2LjA3fDYyLjQxfDIzMy40NQ==)'>
+<polyline points='70.92,180.50 556.07,180.50 ' style='stroke-width: 0.75; stroke: #E4E3DF; stroke-linecap: butt;' />
+<polyline points='70.92,115.97 556.07,115.97 ' style='stroke-width: 0.75; stroke: #E4E3DF; stroke-linecap: butt;' />
+<rect x='182.52' y='62.41' width='31.53' height='171.04' style='stroke-width: 1.36; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D9D9D9; fill-opacity: 0.60;' />
+<text x='178.32' y='72.47' text-anchor='end' style='font-size: 9.39px;fill: #4D4D4D; font-family: "Arial";' textLength='59.45px' lengthAdjust='spacingAndGlyphs'>Jan-May 2022</text>
+<line x1='186.31' y1='193.41' x2='188.83' y2='193.41' style='stroke-width: 1.07; stroke: #666666; stroke-dasharray: 5.69,5.69; stroke-linecap: butt;' />
+<line x1='189.04' y1='199.86' x2='197.87' y2='199.86' style='stroke-width: 1.07; stroke: #666666; stroke-dasharray: 5.69,5.69; stroke-linecap: butt;' />
+<line x1='189.04' y1='193.41' x2='197.87' y2='193.41' style='stroke-width: 1.07; stroke: #666666; stroke-dasharray: 5.69,5.69; stroke-linecap: butt;' />
+<line x1='189.04' y1='225.67' x2='197.87' y2='225.67' style='stroke-width: 1.07; stroke: #666666; stroke-dasharray: 5.69,5.69; stroke-linecap: butt;' />
+<line x1='198.08' y1='193.41' x2='383.29' y2='193.41' style='stroke-width: 1.07; stroke: #666666; stroke-dasharray: 5.69,5.69; stroke-linecap: butt;' />
+<line x1='383.50' y1='171.47' x2='534.02' y2='171.47' style='stroke-width: 1.07; stroke: #666666; stroke-dasharray: 5.69,5.69; stroke-linecap: butt;' />
+<text x='387.28' y='181.23' style='font-size: 9.10px;fill: #4D4D4D; font-family: "Arial";' textLength='85.98px' lengthAdjust='spacingAndGlyphs'>Price caps (see note)</text>
+<polyline points='92.97,167.13 99.28,163.31 105.79,156.94 112.31,151.62 118.20,147.58 124.71,143.29 131.02,139.29 137.54,136.40 143.84,140.68 150.36,143.28 156.88,137.63 163.18,135.04 169.70,131.30 176.01,127.81 182.52,128.76 189.04,126.60 194.93,118.83 201.44,108.97 207.75,105.89 214.27,107.87 220.58,110.83 227.09,124.27 233.61,137.40 239.92,142.38 246.43,142.68 252.74,139.27 259.26,144.23 265.77,147.55 271.66,149.99 278.18,149.27 284.48,149.49 291.00,153.87 297.31,157.77 303.82,155.72 310.34,153.41 316.65,154.66 323.17,155.57 329.47,154.08 335.99,152.94 342.51,152.54 348.60,151.44 355.12,147.80 361.43,144.69 367.94,146.09 374.25,146.41 380.77,144.54 387.28,144.46 393.59,143.66 400.11,139.12 406.41,131.80 412.93,127.19 419.45,129.37 425.34,130.70 431.85,129.30 438.16,130.75 444.68,136.20 450.98,136.63 457.50,131.57 464.02,127.63 470.32,127.36 476.84,127.17 483.15,127.22 489.66,128.01 496.18,126.64 502.07,122.84 508.58,117.58 514.89,110.63 521.41,109.58 527.72,107.22 ' style='stroke-width: 2.13; stroke: #2A78D6; stroke-linecap: butt;' />
+<polyline points='92.97,172.36 99.28,170.28 105.79,168.56 112.31,168.74 118.20,167.70 124.71,165.22 131.02,160.87 137.54,159.27 143.84,158.47 150.36,152.95 156.88,148.26 163.18,137.96 169.70,119.43 176.01,101.45 182.52,99.17 189.04,124.37 194.93,114.41 201.44,70.18 207.75,73.64 214.27,78.00 220.58,93.58 227.09,108.83 233.61,115.65 239.92,120.17 246.43,118.99 252.74,116.49 259.26,125.42 265.77,126.28 271.66,126.49 278.18,126.59 284.48,126.81 291.00,127.37 297.31,128.17 303.82,128.92 310.34,129.83 316.65,130.77 323.17,132.45 329.47,136.50 335.99,137.39 342.51,136.76 348.60,135.46 355.12,133.76 361.43,133.64 367.94,133.94 374.25,134.22 380.77,133.83 387.28,132.76 393.59,133.01 400.11,131.47 406.41,126.92 412.93,121.55 419.45,119.56 425.34,119.17 431.85,118.33 438.16,118.07 444.68,118.18 450.98,115.61 457.50,115.80 464.02,115.04 470.32,117.48 476.84,117.02 483.15,115.27 489.66,115.04 496.18,114.05 502.07,111.42 508.58,102.72 514.89,94.64 521.41,91.26 527.72,92.56 ' style='stroke-width: 2.13; stroke: #EB6834; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHwzNjAuMDA=)'>
+<text x='64.64' y='184.51' text-anchor='end' style='font-size: 11.20px;fill: #4A4A46; font-family: "Arial";' textLength='34.20px' lengthAdjust='spacingAndGlyphs'>15,000</text>
+<text x='64.64' y='119.98' text-anchor='end' style='font-size: 11.20px;fill: #4A4A46; font-family: "Arial";' textLength='34.20px' lengthAdjust='spacingAndGlyphs'>20,000</text>
+<text x='182.52' y='247.74' text-anchor='middle' style='font-size: 11.20px;fill: #4A4A46; font-family: "Arial";' textLength='24.88px' lengthAdjust='spacingAndGlyphs'>2022</text>
+<text x='335.99' y='247.74' text-anchor='middle' style='font-size: 11.20px;fill: #4A4A46; font-family: "Arial";' textLength='24.88px' lengthAdjust='spacingAndGlyphs'>2024</text>
+<text x='489.66' y='247.74' text-anchor='middle' style='font-size: 11.20px;fill: #4A4A46; font-family: "Arial";' textLength='24.88px' lengthAdjust='spacingAndGlyphs'>2026</text>
+<text transform='translate(24.45,147.93) rotate(-90)' text-anchor='middle' style='font-size: 11.90px;fill: #4A4A46; font-family: "Arial";' textLength='63.39px' lengthAdjust='spacingAndGlyphs'>IDR per litre</text>
+<line x1='79.62' y1='279.65' x2='93.44' y2='279.65' style='stroke-width: 2.13; stroke: #2A78D6; stroke-linecap: butt;' />
+<line x1='315.31' y1='279.65' x2='329.14' y2='279.65' style='stroke-width: 2.13; stroke: #EB6834; stroke-linecap: butt;' />
+<text x='102.14' y='283.66' style='font-size: 11.20px;fill: #1C1C1A; font-family: "Arial";' textLength='204.47px' lengthAdjust='spacingAndGlyphs'>Price predicted from world palm oil prices</text>
+<text x='337.84' y='283.66' style='font-size: 11.20px;fill: #1C1C1A; font-family: "Arial";' textLength='174.69px' lengthAdjust='spacingAndGlyphs'>Retail price (BPS national average)</text>
+<text x='15.94' y='47.66' style='font-size: 13.30px;fill: #4A4A46; font-family: "Arial";' textLength='254.81px' lengthAdjust='spacingAndGlyphs'>Indonesia, national retail price, IDR per litre</text>
+<text x='15.94' y='28.48' style='font-size: 17.50px; font-weight: bold;fill: #1C1C1A; font-family: "Arial";' textLength='496.84px' lengthAdjust='spacingAndGlyphs'>Retail cooking oil vs the price predicted from world palm oil</text>
+<text x='15.94' y='314.23' style='font-size: 9.80px;fill: #6B6B66; font-family: "Arial";' textLength='437.20px' lengthAdjust='spacingAndGlyphs'>Source: FAO GIEWS FPMA; price caps: Trade Ministry rules (press reports) (accessed 2026-11-26). </text>
+<text x='15.94' y='324.82' style='font-size: 9.80px;fill: #6B6B66; font-family: "Arial";' textLength='461.97px' lengthAdjust='spacingAndGlyphs'>Caps apply to specific oil types, not to the whole BPS series. Short dashes in Jan-Mar 2022: one-price and</text>
+<text x='15.94' y='335.40' style='font-size: 9.80px;fill: #6B6B66; font-family: "Arial";' textLength='238.09px' lengthAdjust='spacingAndGlyphs'>packaged-oil caps; long dashes: bulk / MinyaKita caps.</text>
+<text x='15.94' y='345.99' style='font-size: 9.80px;fill: #6B6B66; font-family: "Arial";' textLength='102.34px' lengthAdjust='spacingAndGlyphs'>Analysis: Mithril Metrics</text>
+</g>
+</g>
+</svg>

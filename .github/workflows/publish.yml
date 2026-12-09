@@ -112,3 +112,25 @@ jobs:
           render: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Save rendered LinkedIn text and alt text to main
+        # report.qmd writes these into cases/<case>/output/ during the render. Without this step
+        # they stay on the build machine. Runs after publishing, so a failed push never blocks the site.
+        # Pushes made with GITHUB_TOKEN do not start another workflow run.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -- 'cases/*/output/linkedin_post.txt' 'cases/*/output/linkedin_first_comment.txt' \
+                     'cases/*/output/linkedin_hooks_alt.txt' 'cases/*/output/linkedin_check.txt' \
+                     'cases/*/output/hero_alt.txt'
+          if git diff --cached --quiet; then
+            echo "LinkedIn text unchanged"
+            exit 0
+          fi
+          git diff --cached --stat
+          git commit -m "Save rendered LinkedIn text and alt text"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "::warning::Could not push the rendered LinkedIn text to main"

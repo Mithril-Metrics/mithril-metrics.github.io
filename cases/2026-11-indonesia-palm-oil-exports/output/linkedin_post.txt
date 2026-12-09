@@ -1,0 +1,15 @@
+In February-March 2022, while retail caps applied, Indonesia's cooking-oil price sat close to its usual link with world palm oil. In April-May, after the packaged-oil caps were lifted, it sat 13.3% above it.
+
+From January 2027 Indonesia will export crude palm oil only through a state-owned exporter. The last time export flows were managed was 2022.
+
+What we found:
+→ Jan-May 2022 as a whole: +4.3%, not clearly different from zero
+→ Apr-May 2022, after packaged-oil caps were lifted: +15.6%, about Rp2,694 per litre
+→ Late 2021, before the 2022 measures: the gap had already widened by about 9.9%
+
+What it means: If the aim of managing exports is lower domestic prices, 2022 gives no evidence that the national average retail price falls relative to its usual world-price link. Availability, regional prices and producer prices are not measured here.
+
+Method: interrupted time series with AR(1) errors on FAO GIEWS monthly prices, Nov 2020 - Jul 2026
+Full analysis and code: link in the first comment
+
+#FoodPolicy #PalmOil #Indonesia #AgriculturalEconomics

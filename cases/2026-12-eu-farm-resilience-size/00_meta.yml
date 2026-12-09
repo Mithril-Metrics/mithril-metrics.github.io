@@ -1,0 +1,120 @@
+# 00_meta.yml — single source of truth for a case's metadata.
+# report.qmd reads this file for the hook, the "Data & code" section and the footer.
+
+id: "2026-12-eu-farm-resilience-size"
+issue: 11
+local_folder: "Issue 11"
+author: "Pietro Sala"
+title: "How much does farm size shape an EU farm resilience score?"
+question: "Which farms does a Commission-style resilience score place in the low third, and how many of them stay there when each farm group is compared only with groups of similar economic size?"
+bottom_line: null
+status: draft
+publish_at: null
+
+hook:
+  debate: "DG AGRI's analytical brief on the resilience of EU farming introduces an exploratory composite score of farm-level economic resilience built from FSDN data."
+  date: "2026-12-01"                # month of publication; exact day to confirm from the original brief
+  primary_source:
+    title: "Analytical Brief N°20: Resilience of EU farming (DG AGRI, December 2026)"
+    url: null                       # original URL on agriculture.ec.europa.eu to confirm before P8
+
+tags:
+  region: ["EU"]
+  method: ["DEA"]
+  employer_theme: ["JRC"]
+  skills: ["Benefit-of-the-Doubt composite", "conditional order-m frontier", "cluster bootstrap"]
+
+dates:
+  created: "2026-12-09"
+  published: null
+
+hours:
+  planned: 6
+  actual: null
+
+sources:
+  - name: "FSDN Public Database (SO), standard results"
+    provider: "European Commission, DG AGRI"
+    table: "FADN region x 8 types of farming, 2018-2024: SE005, SE010, SE015, SE131, SE140-SE200, SE206, SE216-SE256, SE415, SE425, SE430, SE436, SE485, SE521, SYS02, SYS03"
+    url: "https://agridata.ec.europa.eu/extensions/FSDNPublicDatabase/FSDNPublicDatabase.html"
+    version: null
+    accessed: "2026-12-09"
+    licence: "Commission reuse policy (Decision 2011/833/EU)"
+
+manual_steps:
+  - >
+    FSDN Public Database (SO) has no API. Dimensions Year, Member State, Region, 8 Types of
+    Farming; straight table; years 2018-2024; variables as listed under sources; download icon
+    -> .xlsx. The export of 2026-12-09 (also used by Issue 9) is saved here as
+    data_raw/fsdn_region_tf8_crops_2026-12-09.xlsx.
+
+identification: >
+  Descriptive benchmarking; no causal claim. Economic size (SE005, standard output) is treated as
+  an environmental condition. Size partly reflects past performance, so the conditional and
+  unconditional results bound the advantage not due to size.
+
+method_track:
+  choice: "E"
+  reason: >
+    The estimand is a frontier distance with a nonparametric conditioning step; there is no
+    conditional-mean or heterogeneity target an ML learner would estimate better (P4, 2026-12-09).
+    Track C not chosen. Budget option (a): full revised plan.
+  ml_settings: null
+
+# Choices fixed at P4 after the pre-results review (2026-12-09). Read by 02 and 03.
+plan:
+  fsdn_file: "data_raw/fsdn_region_tf8_crops_2026-12-09.xlsx"
+  years: [2021, 2022, 2023]          # all three years required in every cell
+  seed: 11
+  indicators:                        # name, FSDN code(s), direction
+    ffi_fwu: {code: "SE430", per: null, good: true}
+    fnva_awu: {code: "SE425", per: null, good: true}
+    netinv_awu: {code: "SE521", per: "SE010", good: true}
+    liab_awu: {code: "SE485", per: "SE010", good: false}
+    assets_awu: {code: "SE436", per: "SE010", good: true}
+    diversity: {code: null, per: null, good: true}
+  diversity_leaves: ["SE140", "SE145", "SE146", "SE150", "SE155", "SE160", "SE165", "SE170",
+                     "SE175", "SE180", "SE185", "SE190", "SE195", "SE200",
+                     "SE216", "SE220", "SE225", "SE230", "SE235", "SE240", "SE245", "SE251",
+                     "SE256"]
+  leaf_tolerance: 0.01               # leaves must sum to SE131 within 1% (reported, not enforced)
+  winsor: [0.01, 0.99]
+  floor: 0.1                         # min-max to [floor, 1]
+  pie_share: [0.05, 0.40]
+  order_m: 30
+  draws: 200
+  kernel: "epanechnikov"
+  bandwidth:
+    method: "np::npcdistbw cv.ls (conditional CDF of the unconditional score given log SE005; Li, Lin and Racine 2013)"
+    time_cap_min: 15                 # if np is missing, fails or takes longer, the fallback is used
+    fallback: "normal reference for the Epanechnikov kernel: 2.34 * min(sd, IQR/1.349) * n^(-1/5) on log SE005"
+  tertile_rule: "farm-weighted quantiles (SYS02), linear interpolation of the weighted ECDF; a cell on a threshold goes to the upper tertile"
+  size_cuts: [25, 50, 100]           # EUR '000 SO, applied to group averages (SE005)
+  min_cells_band: 15                 # otherwise merged with the neighbouring band
+  contrast: {large: ">= 100", small: "< 25"}
+  anchor_cut: 500                    # groups averaging >= EUR 500k SO, vs the brief's 87% (qualitative)
+  bootstrap:
+    reps: 99
+    inner_draws: 50
+    cluster: "member state"
+    level: 0.90
+    max_minutes: 120                 # if the projected full bootstrap exceeds this, scores are held fixed
+  robustness:
+    r1: "percentile-rank (ECDF) normalisation to [floor, 1]"
+    r2: "conditioning within type of farming: K(size) * 1[same TF8], bandwidth h * (n / n_TF)^(1/5)"
+
+caveats:
+  - "Group averages of FADN region x type of farming cells, not individual farms."
+  - "Size bands are bands of group averages, not farm size classes; not comparable like-for-like with the brief's 87%."
+  - "Production diversity computed on group means overstates the diversity of individual farms."
+  - "Normalisation, weight restrictions and the direction given to liabilities in the Commission's index are not verified; this replicates its logic, not its numbers."
+  - "Size partly reflects past performance; conditional and unconditional results are bounds."
+  - "Size is confounded with member state; R2 separates type of farming only."
+  - "One three-year window (2021-2023) that includes the 2022 price peak."
+  - "The bootstrap holds the bandwidth at its full-sample value, which slightly understates uncertainty."
+  - "Small cells are suppressed in the public tables; FSDN covers commercial farms only."
+
+links:
+  blog: "https://mithril-metrics.github.io/cases/2026-12-eu-farm-resilience-size/report.html"
+  linkedin: null
+  code: "https://github.com/Mithril-Metrics/mithril-metrics.github.io/tree/main/cases/2026-12-eu-farm-resilience-size"

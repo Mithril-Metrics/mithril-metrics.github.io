@@ -173,8 +173,11 @@ method_plain <- paste0(
 )
 
 implications <- c(
-  paste0("If the aim of administering exports is lower domestic prices, **the 2022 record gives no evidence that national ",
-         "average retail prices fall relative to their usual world-price link.** Farmers reported fresh-fruit-bunch prices ",
+  paste0("If the aim of administering exports is to push domestic prices below their usual link with world prices, ",
+         "**the 2022 record does not show it: over January-May the national average sat at or above that link** (",
+         pct("main_window_pct", sign = TRUE), ", not clearly different from zero) and was furthest above it in April-May. ",
+         "The gap closed in February-March, from an unusually high level in late 2021, while retail caps and the domestic ",
+         "supply obligation applied; monthly data cannot separate the two. Farmers reported fresh-fruit-bunch prices ",
          "roughly halving during the ban ",
          "([Al Jazeera, 16 May 2022](https://www.aljazeera.com/economy/2022/5/16/indonesian-farmers-decry-palm-oil-export-ban-as-prices-plummet)); ",
          "we do not measure producer effects."),
@@ -420,9 +423,9 @@ hooks_alt <- c(
 )
 why_li <- paste0("From January 2027 Indonesia will export crude palm oil only through a state-owned exporter. ",
                  "The last time export flows were managed was 2022.")
-impl_li <- paste0("If the aim of managing exports is lower domestic prices, 2022 gives no evidence that the national ",
-                  "average retail price falls relative to its usual world-price link. Availability, regional prices ",
-                  "and producer prices are not measured here.")
+impl_li <- paste0("If the aim of managing exports is to push domestic prices below their usual link with world prices, ",
+                  "2022 does not show it: over Jan-May the national average sat at or above that link. ",
+                  "Availability, regional prices and producer prices are not measured here.")
 li <- paste0(
   hook, "\n\n",
   why_li, "\n\n",

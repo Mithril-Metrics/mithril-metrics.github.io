@@ -9,7 +9,9 @@
 # Usage: setwd("C:/.../AgEcon/Issue 11")
 #        source("extra_full_bootstrap.R")
 # Input: output/cache/results.rds (from 03_analyse.R)
-# Output: output/tab_bootstrap_full.csv, new keys in output/key_numbers.csv (*_full_*)
+# Output: output/tab_bootstrap_full.csv, new keys in output/key_numbers.csv (*_full_*), redrawn figures
+# Rerun this after every run of run_all.R: 03_analyse.R resets key_numbers.csv.
+# (03_analyse.R deletes earlier full-bootstrap replicates, so each run starts clean.)
 
 stopifnot("Run this script from the issue folder (AgEcon/Issue 11)" = file.exists("00_meta.yml"))
 stopifnot("Run run_all.R first" = file.exists("output/cache/results.rds"))
@@ -118,14 +120,20 @@ boot <- readr::read_csv(out_file, show_col_types = FALSE)
 alpha <- (1 - plan$bootstrap$level) / 2
 ci <- sapply(boot, quantile, probs = c(alpha, 1 - alpha), na.rm = TRUE)
 src <- "FSDN standard results, FADN region x type of farming, 2021-2023"
-add <- function(key, value, description) {
-  kn_add(key, value = value, unit = "%", digits = 0, description = description, source = src,
+add <- function(key, value, description, unit = "%") {
+  kn_add(key, value = value, unit = unit, digits = 0, description = description, source = src,
          file = "output/key_numbers.csv")
 }
 add("share_frontier_full_lo", 100 * ci[1, "share_frontier"], "Full bootstrap (re-estimated scores): 90% interval, lower")
 add("share_frontier_full_hi", 100 * ci[2, "share_frontier"], "Full bootstrap: 90% interval, upper")
 add("share_low_stay_full_lo", 100 * ci[1, "stay"], "Full bootstrap: stay-low share, 90% interval, lower")
 add("share_low_stay_full_hi", 100 * ci[2, "stay"], "Full bootstrap: stay-low share, 90% interval, upper")
+add("within_full_lo", 100 * ci[1, "within"], "Full bootstrap: within-size part, 90% interval, lower", "log points")
+add("within_full_hi", 100 * ci[2, "within"], "Full bootstrap: within-size part, 90% interval, upper", "log points")
+add("frontier_full_lo", 100 * ci[1, "frontier"], "Full bootstrap: benchmark part, 90% interval, lower", "log points")
+add("frontier_full_hi", 100 * ci[2, "frontier"], "Full bootstrap: benchmark part, 90% interval, upper", "log points")
 cat("\nFull bootstrap,", sum(complete.cases(boot)), "usable replicates. 90% intervals:\n")
 print(round(100 * ci[, c("share_frontier", "stay")], 1))
-cat("Upload output/tab_bootstrap_full.csv and output/key_numbers.csv to the chat.\n")
+cat("\nRedrawing the figures with the full-bootstrap intervals...\n")
+source("04_figures.R", local = new.env())
+cat("Upload the contents of output/ again (not cache/).\n")

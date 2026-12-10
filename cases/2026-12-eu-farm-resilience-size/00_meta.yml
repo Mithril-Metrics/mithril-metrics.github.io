@@ -85,10 +85,10 @@ plan:
   draws: 200
   kernel: "epanechnikov"
   bandwidth:
-    method: "np::npcdistbw cv.ls (conditional CDF of the unconditional score given log SE005; Li, Lin and Racine 2013)"
+    method: "np::npcdistbw cv.ls (conditional CDF of the unconditional score given log SE005; Li, Lin and Racine 2013), rescaled by sqrt(5) to the unit-support Epanechnikov kernel used for sampling"
     time_cap_min: 15                 # if np is missing, fails or takes longer, the fallback is used
     fallback: "normal reference for the Epanechnikov kernel: 2.34 * min(sd, IQR/1.349) * n^(-1/5) on log SE005"
-  tertile_rule: "farm-weighted quantiles (SYS02), linear interpolation of the weighted ECDF; a cell on a threshold goes to the upper tertile"
+  tertile_rule: "farm-weighted quantiles (SYS02), linear interpolation of the weighted ECDF at cell midpoints (close to Hazen/type 5); a cell on a threshold goes to the upper tertile"
   size_cuts: [25, 50, 100]           # EUR '000 SO, applied to group averages (SE005)
   min_cells_band: 15                 # otherwise merged with the neighbouring band
   contrast: {large: ">= 100", small: "< 25"}
@@ -104,15 +104,34 @@ plan:
     r2: "conditioning within type of farming: K(size) * 1[same TF8], bandwidth h * (n / n_TF)^(1/5)"
 
 caveats:
-  - "Group averages of FADN region x type of farming cells, not individual farms."
-  - "Size bands are bands of group averages, not farm size classes; not comparable like-for-like with the brief's 87%."
-  - "Production diversity computed on group means overstates the diversity of individual farms."
-  - "Normalisation, weight restrictions and the direction given to liabilities in the Commission's index are not verified; this replicates its logic, not its numbers."
-  - "Size partly reflects past performance; conditional and unconditional results are bounds."
-  - "Size is confounded with member state; R2 separates type of farming only."
+  # Ranked after the red team (2026-12-10). The first five go into the post; all go into the technical note.
+  - "Size partly reflects past performance, so the two comparisons bound the advantage not due to size, from the full EU-wide gap to the gap among similar-sized groups; the data cannot say how much of the gap size itself explains."
+  - "Indicators are in euros per worker without price-level adjustment, and economic size is tied to member state: the size adjustment also absorbs national wage and price levels (the EU-wide low third is concentrated in Poland and Romania); we do not separate the two. Four of the six indicators are money per worker and rise with economic size by construction."
+  - "Robust (order-m) scores: where few similar-sized groups exist, mainly among the largest groups, the benchmark is stricter, so part of the rise in low scores among the largest groups reflects the method rather than lower indicators."
+  - "Group averages of FADN region x type of farming cells, not individual farms: farms move between thirds a whole group at a time, and a few large groups weigh heavily."
+  - "This is a group-level rebuild of the logic of an exploratory Commission score, not a replication: normalisation, weight limits and the direction given to liabilities are not verified, and our rebuild is more strongly tied to size than the brief reports (98% vs 87% of farms in the largest groups in the medium or high thirds). It does not assess the Commission's measure."
+  - "Thirds are relative by design: the number of farms in the low third cannot fall; only who is in it changes. About 33% would stay low if the two rankings were unrelated."
+  - "The sign of the within-size part depends on the normalisation (percentile ranks give a slightly positive within-size part)."
+  - "Size bands are bands of group averages, not farm size classes."
+  - "Production diversity computed on group means overstates farm-level diversity by different amounts across groups; for 20-33% of livestock groups the output items do not add up to total output within 1% (total output also includes the change in livestock value)."
+  - "Treating liabilities as undesirable lifts the low-scoring groups, which carry less debt; it works against the size gradient."
+  - "With 5-40% weight limits an indicator sits at the lower limit in most draws, so the limits largely shape the weights."
   - "One three-year window (2021-2023) that includes the 2022 price peak."
-  - "The bootstrap holds the bandwidth at its full-sample value, which slightly understates uncertainty."
-  - "Small cells are suppressed in the public tables; FSDN covers commercial farms only."
+  - "Member-state cluster bootstrap with 26 clusters and 99 replicates, bandwidth held fixed; interval ends are themselves uncertain by a few points."
+  - "Small cells are suppressed in the public tables (2.4% of represented farms dropped for incomplete data); FSDN covers commercial farms only."
+  - "Updated 10 December 2026, before publication: the size bandwidth was rescaled to the kernel used for its selection (np's Epanechnikov kernel has support +/- sqrt(5)); earlier internal results used a narrower window."
+
+red_team:
+  date: "2026-12-10"
+  verdicts: {policy: "REVISE (light)", econometrics: "REVISE"}
+  wording_for_P8:
+    - "Report the decomposition in log points (gap, benchmark part, within-size part with intervals); never a share above 100% in titles."
+    - "Frame the two comparisons as bounds on the advantage not due to size; no causal verbs ('reflects size itself')."
+    - "Give the stay-low share with its baseline (about 33% if unrelated); do not compare the two low-third totals."
+    - "Use 'rebuild' or 'Commission-style score', never 'replication' or 'resilient farms'; write 'annual work units (full-time equivalents)', not jobs."
+    - "One conditional trade-off sentence: an EU-wide ranking used for targeting would mostly reach small farms in a few member states, overlapping size-based instruments; a similar-size ranking picks out groups that lag their peers, closer to an advisory use; which is preferable depends on the objective."
+    - "Cite PMEF I.9 (JRC143715) as a different construct; read and link the original Brief N°20 and the Hartig et al. fact sheet before writing."
+    - "Intervals in the text from the full re-estimation bootstrap; the pre-set fallback in a footnote."
 
 links:
   blog: "https://mithril-metrics.github.io/cases/2026-12-eu-farm-resilience-size/report.html"

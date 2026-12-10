@@ -68,7 +68,7 @@ bod <- function(yi, peers, pie) {
   sol <- lpSolve::lp("max", yi, rbind(peers, pie), c(rep("<=", nrow(peers)), pie_dir),
                      c(rep(1, nrow(peers)), rep(0, 2 * k_ind)))
   share <- sol$solution * yi / sol$objval
-  c(sol$objval, any(share <= lo + 1e-7))
+  c(sol$objval, share <= lo + 1e-7)
 }
 
 # Robust order-m score: mean over `draws` reference sets of m peers drawn with probabilities
@@ -79,10 +79,10 @@ order_m <- function(Y, prob, draws) {
     pie <- pie_rows(Y[i, ])
     out <- vapply(seq_len(draws), function(b) {
       bod(Y[i, ], Y[sample.int(nrow(Y), m, replace = TRUE, prob = p), , drop = FALSE], pie)
-    }, numeric(2))
-    c(mean(out[1, ]), sd(out[1, ]) / sqrt(draws), mean(out[2, ]))
-  }, numeric(3)))
-  colnames(res) <- c("score", "mc_se", "lb_binds")
+    }, numeric(1 + k_ind))
+    c(mean(out[1, ]), sd(out[1, ]) / sqrt(draws), rowMeans(out[-1, , drop = FALSE]))
+  }, numeric(2 + k_ind)))
+  colnames(res) <- c("score", "mc_se", paste0("lb_", ind))
   as.data.frame(res)
 }
 epan <- function(u) ifelse(abs(u) < 1, 0.75 * (1 - u^2), 0)
@@ -116,7 +116,9 @@ if (requireNamespace("np", quietly = TRUE)) {
     })
   setTimeLimit(elapsed = Inf)
   if (!is.null(bw) && is.finite(bw$xbw) && bw$xbw > 0) {
-    h <- bw$xbw
+    # np's Epanechnikov kernel has support |u| < sqrt(5); epan() here uses |u| < 1.
+    # Corrected 2026-12-10 after the red-team review (first run used bw$xbw unscaled).
+    h <- bw$xbw * sqrt(5)
     bw_method <- "np::npcdistbw cv.ls"
   }
   cat("Bandwidth search:", round(as.numeric(difftime(Sys.time(), t_bw, units = "mins")), 1), "min\n")
@@ -236,6 +238,8 @@ one_rep <- function(fixed_scores) {
   c(decomp(su, sc, bb, d$farms), low_farms(su, sc, d$farms) / sum(d$farms))
 }
 reps <- plan$bootstrap$reps
+# New scores make any earlier full-bootstrap replicates (extra_full_bootstrap.R) obsolete.
+if (file.exists("output/tab_bootstrap_full.csv")) file.remove("output/tab_bootstrap_full.csv")
 t0 <- Sys.time()
 first <- one_rep(FALSE)
 per_rep <- as.numeric(difftime(Sys.time(), t0, units = "mins"))
@@ -318,8 +322,10 @@ add("share_farms_dropped", 100 * sum(samp$farms[samp$status != "kept"]) / sum(sa
 add("bandwidth", h, "log points", 2, paste("Bandwidth on log economic size:", bw_method))
 add("bw_fallback", as.numeric(bw_method != "np::npcdistbw cv.ls"), "", 0, "1 if the normal-reference bandwidth was used")
 add("cells_few_neighbours", sum(neigh < m), "groups", 0, "Groups with fewer than m neighbours within the bandwidth")
-add("share_lb_binds", 100 * mean(c_main$lb_binds), "%", 0,
-    "Share of draws with an indicator at the 5% lower share bound (common under pie-share limits)")
+for (v in ind) {
+  add(paste0("lb_", v), 100 * mean(c_main[[paste0("lb_", v)]]), "%", 0,
+      paste("Share of draws with", v, "at the 5% lower share bound (conditional score)"))
+}
 add("mc_se_median", median(c_main$mc_se), "", 3, "Median Monte Carlo standard error of the conditional score")
 add("rho_size_u", cor(cells$score_u, cells$size, method = "spearman"), "", 2, "Spearman: EU-wide score vs economic size")
 add("rho_size_c", cor(cells$score_c, cells$size, method = "spearman"), "", 2, "Spearman: similar-size score vs economic size")
@@ -330,6 +336,10 @@ add("frontier_log", 100 * dec[["frontier"]], "log points", 0, "Frontier part of 
 add("share_frontier", 100 * dec[["share_frontier"]], "%", 0, "Share of the gap due to the size-specific frontier")
 add("share_frontier_lo", 100 * ci[1, "share_frontier"], "%", 0, "90% interval, lower (member-state cluster bootstrap)")
 add("share_frontier_hi", 100 * ci[2, "share_frontier"], "%", 0, "90% interval, upper")
+add("within_lo", 100 * ci[1, "within"], "log points", 0, "Within-size part, 90% interval, lower")
+add("within_hi", 100 * ci[2, "within"], "log points", 0, "Within-size part, 90% interval, upper")
+add("frontier_lo", 100 * ci[1, "frontier"], "log points", 0, "Benchmark (frontier) part, 90% interval, lower")
+add("frontier_hi", 100 * ci[2, "frontier"], "log points", 0, "Benchmark (frontier) part, 90% interval, upper")
 add("boot_fixed", as.numeric(fixed), "", 0, "1 if the bootstrap held scores fixed")
 add("low_u", lf[["low_u"]], "farms", 0, "Farms in the low-scoring third, EU-wide comparison")
 add("low_c", lf[["low_c"]], "farms", 0, "Farms in the low-scoring third, similar-size comparison")
@@ -337,8 +347,8 @@ add("low_both", lf[["both"]], "farms", 0, "Farms in the low third in both compar
 add("share_low_stay", 100 * lf[["both"]] / lf[["low_u"]], "%", 0, "Share of EU-wide low-third farms that stay low among similar-sized groups")
 add("share_low_stay_lo", 100 * ci[1, "stay"], "%", 0, "90% interval, lower")
 add("share_low_stay_hi", 100 * ci[2, "stay"], "%", 0, "90% interval, upper")
-add("awu_low_u", sum(cells$awu[cells$ter_u == "low"]), "AWU", 0, "Jobs in the low third, EU-wide")
-add("awu_low_c", sum(cells$awu[cells$ter_c == "low"]), "AWU", 0, "Jobs in the low third, similar size")
+add("awu_low_u", sum(cells$awu[cells$ter_u == "low"]), "AWU", 0, "Annual work units (full-time equivalents) in the low third, EU-wide")
+add("awu_low_c", sum(cells$awu[cells$ter_c == "low"]), "AWU", 0, "Annual work units (full-time equivalents) in the low third, similar size")
 add("small_low_share_u", band_tab$share_low_u[1], "%", 0, paste("Share of farms in the low third, groups averaging", small_band, "(EU-wide)"))
 add("small_low_share_c", band_tab$share_low_c[1], "%", 0, paste("Same, similar-size comparison"))
 add("large_low_share_u", tail(band_tab$share_low_u, 1), "%", 0, paste("Share of farms in the low third, groups averaging", large_band, "(EU-wide)"))
@@ -349,6 +359,26 @@ add("anchor_cells", nrow(anchor), "groups", 0, "Groups averaging >= EUR 500k SO"
 add("r1_share_frontier", 100 * dec_r1[["share_frontier"]], "%", 0, "R1 (percentile ranks): share of the gap due to the frontier")
 add("r1_low_stay", 100 * lf_r1[["both"]] / lf_r1[["low_u"]], "%", 0, "R1: share of low-third farms that stay low")
 add("r2_share_frontier", 100 * dec_r2[["share_frontier"]], "%", 0, "R2 (within type): share of the gap due to the frontier")
+add("r1_within_log", 100 * dec_r1[["within"]], "log points", 0, "R1: within-size part")
+add("r2_within_log", 100 * dec_r2[["within"]], "log points", 0, "R2: within-size part")
+dense <- neigh >= m
+dec_dense <- decomp(cells$score_u[dense], cells$score_c[dense], cells$band[dense], cells$farms[dense])
+add("dense_cells", sum(dense), "groups", 0, "Groups with at least m neighbours within the bandwidth")
+add("dense_gap_log", 100 * dec_dense[["gap"]], "log points", 0, "Gap, groups with >= m neighbours")
+add("dense_within_log", 100 * dec_dense[["within"]], "log points", 0, "Within-size part, groups with >= m neighbours")
+add("share_frontier_dense", 100 * dec_dense[["share_frontier"]], "%", 0, "Benchmark share, groups with >= m neighbours")
+add("large_low_share_c_dense",
+    with(cells[dense & cells$band == large_band, ], w_share(ter_c == "low", farms)), "%", 0,
+    "Low-third share (similar size), largest band, groups with >= m neighbours")
+add("few_neigh_large", sum(!dense & cells$band == large_band), "groups", 0, "Groups in the largest band with fewer than m neighbours")
+plro <- cells$geo %in% c("PL", "RO")
+add("plro_share_low_u", w_share(plro & cells$ter_u == "low", cells$farms) / w_share(cells$ter_u == "low", cells$farms) * 100,
+    "%", 0, "PL and RO share of farms in the low third, EU-wide")
+add("plro_share_low_c", w_share(plro & cells$ter_c == "low", cells$farms) / w_share(cells$ter_c == "low", cells$farms) * 100,
+    "%", 0, "PL and RO share of farms in the low third, similar size")
+lf_cw <- low_farms(cells$score_u, cells$score_c, rep(1, n))
+add("stay_cells", 100 * lf_cw[["both"]] / lf_cw[["low_u"]], "%", 0, "Cell-weighted check: share of low-third groups that stay low")
+add("stay_baseline", 100 / 3, "%", 0, "Stay-low share expected if the two rankings were unrelated")
 add("r2_low_stay", 100 * lf_r2[["both"]] / lf_r2[["low_u"]], "%", 0, "R2: share of low-third farms that stay low")
 add("bw_diag_min", min(bw_diag), "", 2, "Lowest Spearman of Q across bandwidth x0.5 and x2")
 

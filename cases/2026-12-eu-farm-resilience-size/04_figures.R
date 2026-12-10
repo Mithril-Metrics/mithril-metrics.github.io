@@ -1,6 +1,8 @@
 # 04_figures.R: two figures; titles take their numbers from key_numbers.csv.
 # Case: 2026-12-eu-farm-resilience-size
 # Output: output/fig1_hero.png/.svg (low-scoring third by size band), output/fig2_ratio_size.png/.svg
+#         and a few descriptive keys (added here, from the cached results, so they survive the
+#         full bootstrap script, which re-sources this file)
 
 stopifnot("Run this script from the issue folder (AgEcon/Issue 11)" = file.exists("00_meta.yml"))
 options(acutils.data_dir = "data_raw")
@@ -23,7 +25,32 @@ src <- "FSDN standard results, FADN region x type of farming, 2021-2023"
 wrap <- function(x, width) paste(unlist(lapply(strsplit(x, "\n")[[1]], strwrap, width)), collapse = "\n")
 note <- paste("Group averages of FADN region x type of farming, not individual farms.",
               "Commission-style score rebuilt on group data; size bands are groups by average standard output.")
+# ---- Descriptive keys used in titles, captions and the text (second red team, 2026-12-10) ----
+add <- function(key, value, unit, digits, description) {
+  kn_add(key, value = value, unit = unit, digits = digits, description = description,
+         source = src, file = kn_file)
+}
+large_band <- levels(cells$band)[nlevels(cells$band)]
+lg <- cells[cells$band == large_band, ]
+add("large_q_below1", 100 * sum(lg$farms[lg$q < 1]) / sum(lg$farms), "%", 0,
+    "Share of farms in the largest band whose similar-size score is below their EU-wide score")
+add("large_neigh_median", median(lg$neighbours), "groups", 0,
+    "Median number of similar-sized groups within the bandwidth, largest band")
+add("plro_share_farms", 100 * sum(cells$farms[cells$geo %in% c("PL", "RO")]) / sum(cells$farms), "%", 0,
+    "PL and RO share of all represented farms")
+add("low_only_u", sum(cells$farms[cells$ter_u == "low" & cells$ter_c != "low"]), "farms", 0,
+    "Farms in the low third EU-wide only")
+add("low_only_c", sum(cells$farms[cells$ter_c == "low" & cells$ter_u != "low"]), "farms", 0,
+    "Farms in the low third among similar-sized groups only")
 d_kn <- kn_read(kn_file)
+add("gap_pct", 100 * (exp(d_kn$value[d_kn$key == "gap_log"] / 100) - 1), "%", 0,
+    "Gap in log points expressed as a percentage difference in the score")
+d_kn <- kn_read(kn_file)
+# Signed value in log points, "0" when it rounds to zero
+signed <- function(key) {
+  v <- round(d_kn$value[d_kn$key == key])
+  if (v == 0) "0" else if (v > 0) paste0("+", v) else as.character(v)
+}
 has <- function(key) key %in% d_kn$key
 # Intervals: full re-estimation bootstrap if extra_full_bootstrap.R has run, else the pre-set fallback.
 full <- has("share_low_stay_full_lo")
@@ -56,14 +83,15 @@ p1 <- ggplot(f1, aes(x = band, y = farms, fill = version)) +
     x = "Farm groups by average economic size (EUR '000 standard output per farm)",
     y = "Farms in the low-scoring third (thousand)",
     caption = wrap(source_caption(src, accessed = fsdn_date, note = paste(
-      note, "Both comparisons place a third of farms in the low group by design. Against",
-      "similar-sized groups the benchmark is stricter where such groups are few,",
-      "so part of the rise among the largest groups reflects the method, not lower indicators.",
+      note, "Farms move between thirds a whole group at a time; each comparison places about a third",
+      "of farms in the low group by design. For groups averaging", paste0(res$large, "k,"),
+      "similar-sized peers are stronger than a random EU-wide draw, so their benchmark is stricter",
+      paste0("(lower score for ", k("large_q_below1", unit = TRUE), " of their farms), not thinner."),
       boot_note)), 130)
   ) +
   theme_ac(base_size = 12) +
   theme(legend.position = "top")
-save_fig(p1, "fig1_hero")
+save_fig(p1, "fig1_hero", height_px = 1100)
 
 # ---- Fig 2: Q along economic size ----
 # Q = similar-size score / EU-wide score; order-m scores, so Q can fall below 1 where peers are strong.
@@ -77,21 +105,23 @@ p2 <- ggplot(cells, aes(x = size, y = q)) +
   scale_size_area(max_size = 6, guide = "none") +
   labs(
     title = wrap(paste0("EU-wide, groups averaging ", res$large, "k score ", k("gap_log"),
-                        " log points above groups averaging ", res$small, "k; against similar-sized groups ",
-                        "the difference is ", k("within_log"), " log points"), 62),
-    subtitle = wrap(paste0("Ratio of the score among similar-sized groups to the EU-wide score. Size-specific ",
-                           "benchmark part of the gap: ", k("frontier_log"), " log points (90% interval ",
+                        " log points (about ", k("gap_pct", unit = TRUE), ") above groups averaging ",
+                        res$small, "k; against similar-sized groups the difference is close to zero"), 62),
+    subtitle = wrap(paste0("Size-specific benchmark part of the gap: ", k("frontier_log"), " log points (90% interval ",
                            ci_txt("frontier_lo", "frontier_hi", "frontier_full_lo", "frontier_full_hi"),
                            "); within-size part: ", k("within_log"), " (", ci_txt("within_lo", "within_hi",
-                           "within_full_lo", "within_full_hi"), "). The two comparisons bound the advantage ",
-                           "not due to size; they do not measure it."), 92),
+                           "within_full_lo", "within_full_hi"), ") in the main run, ", signed("r1_within_log"),
+                           " with percentile ranks, ", signed("r2_within_log"), " within type of farming. ",
+                           "The two comparisons bound, not measure, the advantage not due to size."), 92),
     x = "Average economic size of the group (EUR '000 standard output per farm, log scale)",
     y = "Similar-size score / EU-wide score",
     caption = wrap(source_caption(src, accessed = fsdn_date, note = paste(
-      note, "Robust (order-m) scores: ratios below 1 for the largest groups partly reflect",
-      "their few, strong similar-sized peers. Line: farm-weighted local-linear fit.", boot_note)), 130)
+      note, "Robust (order-m) scores: each group is compared with the expected best of 30 randomly drawn",
+      "peers. Ratios below 1 for the largest groups mean their similar-sized peers are stronger than a",
+      "random EU-wide draw, not that they have few peers. Line: farm-weighted local-linear fit.",
+      boot_note)), 130)
   ) +
   theme_ac(base_size = 12) +
   theme(legend.position = "right", legend.title = element_text(size = 10))
-save_fig(p2, "fig2_ratio_size")
+save_fig(p2, "fig2_ratio_size", height_px = 1150)
 message("Figures written to output/.")

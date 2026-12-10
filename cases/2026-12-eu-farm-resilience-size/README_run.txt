@@ -14,7 +14,12 @@ Case id (GitHub): cases/2026-12-eu-farm-resilience-size/
    to the pre-set fallback by itself and says so in the log.
 4. Upload the contents of output/ to the chat (figures, key_numbers.csv, tab_*, sessionInfo.txt,
    run_log.txt). Do NOT upload data_raw/ or output/cache/.
-5. Optional: delete data_raw/ afterwards.
+5. Full re-estimation bootstrap (about 1 h, all cores but one): after step 3, run
+     source("extra_full_bootstrap.R")
+   It reads output/cache/results.rds (incl. the bandwidth) from the run in step 3, adds the
+   *_full_* keys and redraws the figures. Rerun it after every run of run_all.R: 03 resets
+   key_numbers.csv and deletes output/tab_bootstrap_full.csv.
+6. Optional: delete data_raw/ afterwards.
 
 If a script stops with an error, upload output/run_log.txt (the error is at the end).
 One-time setup: remotes::install_github("Mithril-Metrics/mithril-metrics.github.io", subdir = "acutils")

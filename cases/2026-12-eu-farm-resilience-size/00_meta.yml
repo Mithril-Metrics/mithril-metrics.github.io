@@ -141,7 +141,7 @@ caveats:
   - "Small cells are suppressed in the public tables (2.4% of represented farms dropped for incomplete data); FSDN covers commercial farms only."
   - "Updated 10 December 2026, before publication: the size bandwidth was rescaled to the kernel used for its selection (np's Epanechnikov kernel has support +/- sqrt(5)); earlier internal results used a narrower window."
 
-disclosure: "Pietro Sala's chair at TUM contributes to methodological work cited by the JRC fact sheet (Sauer and Mennig, in preparation). [PS TO CONFIRM OWN ROLE, e.g. The author was not involved in that work.] This case uses only public FSDN data and the published brief and fact sheet, and draws on no unpublished material."   # separate line at the end of the post and the note; PS to tell Prof. Sauer before posting
+disclosure: "Pietro Sala's chair at TUM contributes to methodological work cited by the JRC fact sheet (Sauer and Mennig, in preparation). The author was not involved in that work. This case uses only public FSDN data and the published brief and fact sheet, and draws on no unpublished material."   # confirmed by PS 2026-12-10; separate line at the end of the post and the note; PS to tell Prof. Sauer before posting
 
 red_team:
   date: "2026-12-10"

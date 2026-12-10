@@ -61,25 +61,46 @@ boot_note <- if (full) "90% intervals: member-state cluster bootstrap with re-es
   "90% intervals: member-state cluster bootstrap, scores held fixed."
 
 # ---- Fig 1: farms in the low-scoring third, by size band ----
+# Each band has two bars (EU-wide, similar size); the darker part of each bar is the farms
+# that are low in both comparisons, so the stay-low share in the title is visible.
+lab_both <- "Low in both"
+lab_u <- "Low only EU-wide"
+lab_c <- "Low only against similar size"
 f1 <- cells |>
   group_by(band) |>
-  summarise(`EU-wide comparison` = sum(farms[ter_u == "low"]) / 1000,
-            `Compared with similar-sized groups` = sum(farms[ter_c == "low"]) / 1000,
+  summarise(both = sum(farms[ter_u == "low" & ter_c == "low"]) / 1000,
+            only_u = sum(farms[ter_u == "low" & ter_c != "low"]) / 1000,
+            only_c = sum(farms[ter_c == "low" & ter_u != "low"]) / 1000,
             .groups = "drop") |>
-  tidyr::pivot_longer(-band, names_to = "version", values_to = "farms") |>
-  mutate(version = factor(version, levels = c("EU-wide comparison", "Compared with similar-sized groups")),
-         band = factor(paste0(band, "k"), levels = paste0(levels(cells$band), "k")))
-p1 <- ggplot(f1, aes(x = band, y = farms, fill = version)) +
-  geom_col(position = position_dodge(width = 0.75), width = 0.7) +
-  scale_fill_manual(values = ac_palette(2), name = NULL) +
-  scale_y_continuous(labels = scales::label_comma(), expand = expansion(mult = c(0, 0.05))) +
+  mutate(b = as.integer(band))
+f1_long <- bind_rows(
+  transmute(f1, x = b - 0.19, part = lab_both, farms = both),
+  transmute(f1, x = b - 0.19, part = lab_u, farms = only_u),
+  transmute(f1, x = b + 0.19, part = lab_both, farms = both),
+  transmute(f1, x = b + 0.19, part = lab_c, farms = only_c)
+) |>
+  mutate(part = factor(part, levels = c(lab_u, lab_c, lab_both)))
+bar_lab <- bind_rows(
+  transmute(f1, x = b - 0.19, y = both + only_u, txt = "EU-wide"),
+  transmute(f1, x = b + 0.19, y = both + only_c, txt = "Similar size")
+)
+pal2 <- ac_palette(2)
+p1 <- ggplot(f1_long, aes(x = x, y = farms, fill = part)) +
+  geom_col(width = 0.36) +
+  geom_text(data = bar_lab, aes(x = x, y = y, label = txt), inherit.aes = FALSE,
+            vjust = -0.4, size = 2.9, colour = "grey30") +
+  scale_fill_manual(values = setNames(c(pal2[1], pal2[2], "grey35"), c(lab_u, lab_c, lab_both)),
+                    breaks = c(lab_both, lab_u, lab_c), name = NULL) +
+  scale_x_continuous(breaks = seq_len(nlevels(cells$band)), labels = paste0(levels(cells$band), "k")) +
+  scale_y_continuous(labels = scales::label_comma(), expand = expansion(mult = c(0, 0.1))) +
+  guides(fill = guide_legend(nrow = 1)) +
   labs(
     title = wrap(paste0(k("share_low_stay", unit = TRUE), " of the farms in the low-scoring third stay there ",
                         "when each group is compared only with similar-sized groups"), 62),
     subtitle = wrap(paste0("90% interval ", ci_txt("share_low_stay_lo", "share_low_stay_hi",
                                                    "share_low_stay_full_lo", "share_low_stay_full_hi"),
-                           "%; about 33% would stay if the two rankings were unrelated. ",
-                           "Farms in the low third of a Commission-style resilience score, by size band."), 88),
+                           "%; about 33% would stay if the two rankings were unrelated. Farms in the low third ",
+                           "of a Commission-style resilience score, by size band."), 88),
     x = "Farm groups by average economic size (EUR '000 standard output per farm)",
     y = "Farms in the low-scoring third (thousand)",
     caption = wrap(source_caption(src, accessed = fsdn_date, note = paste(
@@ -104,14 +125,16 @@ p2 <- ggplot(cells, aes(x = size, y = q)) +
   scale_colour_ac(name = "Type of farming") +
   scale_size_area(max_size = 6, guide = "none") +
   labs(
-    title = wrap(paste0("EU-wide, groups averaging ", res$large, "k score ", k("gap_log"),
-                        " log points (about ", k("gap_pct", unit = TRUE), ") above groups averaging ",
-                        res$small, "k; against similar-sized groups the difference is close to zero"), 62),
-    subtitle = wrap(paste0("Size-specific benchmark part of the gap: ", k("frontier_log"), " log points (90% interval ",
+    title = wrap(paste0("EU-wide, groups ", res$large, "k score ", k("gap_log"),
+                        " log points (about ", k("gap_pct", unit = TRUE), ") above groups ",
+                        res$small, "k; among similar-sized groups the gap is small and its ",
+                        "sign depends on the specification"), 64),
+    subtitle = wrap(paste0("Gap of ", k("gap_log"), " log points: ", k("frontier_log"),
+                           " from the size-specific benchmark (90% interval ",
                            ci_txt("frontier_lo", "frontier_hi", "frontier_full_lo", "frontier_full_hi"),
-                           "); within-size part: ", k("within_log"), " (", ci_txt("within_lo", "within_hi",
-                           "within_full_lo", "within_full_hi"), ") in the main run, ", signed("r1_within_log"),
-                           " with percentile ranks, ", signed("r2_within_log"), " within type of farming. ",
+                           ") and ", k("within_log"), " within size (", ci_txt("within_lo", "within_hi",
+                           "within_full_lo", "within_full_hi"), "; ", signed("r1_within_log"),
+                           " with percentile ranks, ", signed("r2_within_log"), " within type of farming). ",
                            "The two comparisons bound, not measure, the advantage not due to size."), 92),
     x = "Average economic size of the group (EUR '000 standard output per farm, log scale)",
     y = "Similar-size score / EU-wide score",

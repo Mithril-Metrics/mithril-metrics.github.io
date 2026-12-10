@@ -13,10 +13,31 @@ publish_at: null
 
 hook:
   debate: "DG AGRI's analytical brief on the resilience of EU farming introduces an exploratory composite score of farm-level economic resilience built from FSDN data."
-  date: "2026-12-01"                # month of publication; exact day to confirm from the original brief
+  date: "2026-12-01"                # cover says December 2026, no day given; cite as "December 2026"
   primary_source:
-    title: "Analytical Brief N°20: Resilience of EU farming (DG AGRI, December 2026)"
-    url: null                       # original URL on agriculture.ec.europa.eu to confirm before P8
+    title: "Analytical Brief N°20: Resilience of EU farming. Targeted evidence across economic, environmental, social and digital dimensions (DG AGRI, December 2026)"
+    url: "https://agriculture.ec.europa.eu/cap-my-country/performance-agricultural-policy/analytical-briefs_en"   # listing page; the PDF is linked from there
+    pages: "13-14 (farm-level economic resilience, Graphs 1-2, footnotes 15-17)"
+  secondary_source:
+    title: "Measuring economic farm resilience (JRC fact sheet, 2026), cited in the brief as Hartig et al. 2026"
+    id: "JRC149335"
+    url: "https://doi.org/10.2760/8903957"
+  read: "2026-12-10"                # both PDFs read in full by PS and Claude
+
+# What the brief and the JRC fact sheet say, checked against our rebuild (2026-12-10).
+brief_check:
+  components: "Same six: FFI/FWU, FNVA/AWU, net investment, liabilities and assets per AWU, production diversity (brief p. 13). Match."
+  aggregation: "Benefit-of-the-Doubt, weights chosen to maximise each farm's score (fact sheet p. 2). No weight limits mentioned; our 5-40% limits are our own choice."
+  normalisation: "Not stated in either document."
+  liabilities: "Not stated explicitly; the brief links granivores' lower share of high scores to higher liabilities per worker (p. 14), consistent with treating liabilities as undesirable, as we do."
+  diversity: "Output shares of six activity categories: crops, livestock, energy, contract work, forestry, other (p. 20, footnote 30). We use Shannon entropy over crop and livestock output items: a different construct."
+  unit_and_window: "Individual FSDN farms, 2021-2023 average, farms without unpaid labour excluded, tertiles of the composite score (footnote 16). We use FADN region x TF8 group means, same window and exclusion."
+  frontier: "Fact sheet example (mixed farms 2011-2022) uses a separate frontier per member state and year, and its medians are not comparable across member states. The brief does not say which frontier Graph 1 uses. We use one EU-wide frontier."
+  size: "Size is not conditioned on; Graph 1 reports tertile shares by economic size class (EU27, 2021-2023)."
+  graph1_low_share: {"4-8k": 31, "8-25k": 41, "25-50k": 36, "50-100k": 32, "100-500k": 21, ">=500k": 13}   # read from the bar labels; 87% and 69% medium-or-high are stated in the text
+  graph1_high_share: "34-36% in every size class; the size gradient runs between the low and medium thirds only"
+  ours_low_share_eu_wide: {"8-25k": 74, "25-50k": 28, "50-100k": 18, "100-500k": 11, ">=500k": 2}   # tab_cells.csv, farm-weighted, brief's class limits applied to group averages; without PL and RO 8-25k is 47
+  verdict: "Our group-level, EU-wide rebuild ties the score to size much more strongly than the brief's farm-level figure, at both ends. Compare with the brief only in direction, never band by band."
 
 tags:
   region: ["EU"]
@@ -109,13 +130,14 @@ caveats:
   - "Indicators are in euros per worker without price-level adjustment, and economic size is tied to member state: the size adjustment also absorbs national wage and price levels (the EU-wide low third is concentrated in Poland and Romania); we do not separate the two. Four of the six indicators are money per worker and rise with economic size by construction."
   - "Robust (order-m) scores: where few similar-sized groups exist, mainly among the largest groups, the benchmark is stricter, so part of the rise in low scores among the largest groups reflects the method rather than lower indicators."
   - "Group averages of FADN region x type of farming cells, not individual farms: farms move between thirds a whole group at a time, and a few large groups weigh heavily."
-  - "This is a group-level rebuild of the logic of an exploratory Commission score, not a replication: normalisation, weight limits and the direction given to liabilities are not verified, and our rebuild is more strongly tied to size than the brief reports (98% vs 87% of farms in the largest groups in the medium or high thirds). It does not assess the Commission's measure."
+  - "This is a group-level rebuild of the logic of an exploratory Commission score, not a replication. It shares the brief's six components, three-year window and tertiles, but scores group averages against one EU-wide frontier; the brief scores individual farms, and the JRC example uses a frontier per member state. Our rebuild is much more strongly tied to size: 74% of farms in groups averaging below EUR 25k fall in our EU-wide low third, against 31-41% of farms below EUR 25k in the brief, and 2% against 13% at EUR 500k or more. Our results describe how far a single EU-wide benchmark ties scores to size; they do not assess the Commission's measure."
   - "Thirds are relative by design: the number of farms in the low third cannot fall; only who is in it changes. About 33% would stay low if the two rankings were unrelated."
   - "The sign of the within-size part depends on the normalisation (percentile ranks give a slightly positive within-size part)."
   - "Size bands are bands of group averages, not farm size classes."
+  - "Production diversity differs from the brief's: we use the spread of output across crop and livestock items, the brief the spread across six activity categories (crops, livestock, energy, contract work, forestry, other)."
   - "Production diversity computed on group means overstates farm-level diversity by different amounts across groups; for 20-33% of livestock groups the output items do not add up to total output within 1% (total output also includes the change in livestock value)."
-  - "Treating liabilities as undesirable lifts the low-scoring groups, which carry less debt; it works against the size gradient."
-  - "With 5-40% weight limits an indicator sits at the lower limit in most draws, so the limits largely shape the weights."
+  - "Treating liabilities as undesirable lifts the low-scoring groups, which carry less debt; it works against the size gradient. The brief's text points the same way (granivores' higher liabilities per worker go with fewer high scores)."
+  - "The 5-40% weight limits are our choice (the brief states none); net value added and assets per worker sit at the lower limit in about three quarters of draws, so the limits largely shape the weights."
   - "One three-year window (2021-2023) that includes the 2022 price peak."
   - "Member-state cluster bootstrap with 26 clusters and 99 replicates, bandwidth held fixed; interval ends are themselves uncertain by a few points."
   - "Small cells are suppressed in the public tables (2.4% of represented farms dropped for incomplete data); FSDN covers commercial farms only."
@@ -130,7 +152,9 @@ red_team:
     - "Give the stay-low share with its baseline (about 33% if unrelated); do not compare the two low-third totals."
     - "Use 'rebuild' or 'Commission-style score', never 'replication' or 'resilient farms'; write 'annual work units (full-time equivalents)', not jobs."
     - "One conditional trade-off sentence: an EU-wide ranking used for targeting would mostly reach small farms in a few member states, overlapping size-based instruments; a similar-size ranking picks out groups that lag their peers, closer to an advisory use; which is preferable depends on the objective."
-    - "Cite PMEF I.9 (JRC143715) as a different construct; read and link the original Brief N°20 and the Hartig et al. fact sheet before writing."
+    - "Cite PMEF I.9 (JRC143715) as a different construct; link Brief N°20 (pp. 13-14) and the JRC fact sheet (doi 10.2760/8903957), both read 2026-12-10."
+    - "Compare with the brief only in direction (both find fewer low scores among larger farms); do not set our size-band shares next to Graph 1. Say once that our group-level, EU-wide rebuild ties scores to size more strongly than the brief's farm-level figure."
+    - "Name what the rebuild changes: group averages, one EU-wide frontier, our weight limits, crop-and-livestock diversity."
     - "Intervals in the text from the full re-estimation bootstrap; the pre-set fallback in a footnote."
 
 links:

@@ -7,10 +7,10 @@
 title: "Does Germany's set-aside eco-scheme pay most where arable land earns least?"
 description: "In 2025 set-aside under eco-scheme ÖR 1a covered 2.7% of German arable land, from 1.4% in Schleswig-Holstein to 5.1% in Brandenburg/Berlin. Shares are higher in the eastern Länder, which also have lower margins and larger farms; within Bavaria there is no clear link with wheat yields."
 author: "Pietro Sala"
-date: "2026-12-08"
+date: "2026-12-18"
 categories: ["Region: EU", "Method: Fractional logit", "Theme: JRC"]
 image: output/fig1_hero.png           # listing thumbnail + open-graph image
-draft: true                           # set to false to publish
+draft: false                           # set to false to publish
 title-block-banner: true
 params:
   linkedin_max_chars: 1300

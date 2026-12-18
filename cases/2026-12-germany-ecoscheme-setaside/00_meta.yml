@@ -15,8 +15,9 @@ bottom_line: >
   to 5.1% in Brandenburg/Berlin. Shares are higher in the eastern Länder (3.6% vs 2.2%), which also
   have lower field-crop margins and larger farms; with 12 Länder we cannot tell these apart. Within
   Bavaria, set-aside shows no clear link with wheat yields (95% CI -0.17 to +0.23 pp per 10 dt/ha).
-status: draft                     # draft | red-teamed | published
+status: published                     # draft | red-teamed | published
 publish_at: null
+published_at: "2026-12-18T12:09Z"
 
 hook:
   debate: >
@@ -42,7 +43,7 @@ tags:
 
 dates:
   created: "2026-12-08"
-  published: null
+  published: "2026-12-18"
 
 hours:
   planned: 4

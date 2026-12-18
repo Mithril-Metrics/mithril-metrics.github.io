@@ -1,0 +1,17 @@
+In our rebuild of the Commission's new farm resilience score, 1.2 million EU farms fall in the low third. Against similar-sized peers, only 49% of them stay there.
+
+DG AGRI's Analytical Brief N°20 (December 2026) introduced an exploratory farm resilience score. We rebuilt it for 660 EU farm groups and scored each twice: against all groups, and against similar-sized ones.
+
+What we found:
+→ 617k farms are flagged only EU-wide, 71% of them in Poland and Romania
+→ Against peers, the low third shifts to larger farms: 48% of farms in groups above €100k, 21% under €25k
+→ The score gap between large and small groups, about a third EU-wide, is small among similar-sized groups
+
+What it means: an EU-wide benchmark mostly flags small farms in a few member states; a peer benchmark flags groups that lag similar farms. Which fits depends on what the score is for. Our group-level version is more tied to size than the brief's farm data.
+
+Method: Benefit-of-the-Doubt score, EU-wide vs conditional on economic size; 660 FSDN farm groups, 2021-2023
+Full analysis and code: link in the first comment
+
+Disclosure: the author's TUM chair contributes to work cited by the JRC; we used only public data and published documents.
+
+#AgriculturalEconomics #CAP #FarmResilience

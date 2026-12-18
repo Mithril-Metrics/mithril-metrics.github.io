@@ -1,0 +1,75 @@
+key,value,unit,digits,big_mark,description,source,updated
+n_cells,660,groups,0,",","Farm groups (FADN region x type of farming) with all data, 2021-2023","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+n_countries,26,member states,0,",",Member states covered,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+farms_total,3480015.0430465387,farms,0,",","Farms represented (SYS02, 2021-2023 mean)","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+awu_total,5657673.0334516205,AWU,0,",",Annual work units represented,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+share_farms_dropped,2.366821767322912,%,1,",","Farms in cells dropped (missing year, suppressed variable or no unpaid labour)","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+bandwidth,0.6601884750424103,log points,2,",",Bandwidth on log economic size: np::npcdistbw cv.ls,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+bw_fallback,0,,0,",",1 if the normal-reference bandwidth was used,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+cells_few_neighbours,5,groups,0,",",Groups with fewer than m neighbours within the bandwidth,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+lb_ffi_fwu,56.73636363636364,%,0,",",Share of draws with ffi_fwu at the 5% lower share bound (conditional score),"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+lb_fnva_awu,77.1560606060606,%,0,",",Share of draws with fnva_awu at the 5% lower share bound (conditional score),"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+lb_netinv_awu,44.153030303030306,%,0,",",Share of draws with netinv_awu at the 5% lower share bound (conditional score),"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+lb_liab_awu,7.552272727272727,%,0,",",Share of draws with liab_awu at the 5% lower share bound (conditional score),"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+lb_assets_awu,76.9128787878788,%,0,",",Share of draws with assets_awu at the 5% lower share bound (conditional score),"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+lb_diversity,35.537121212121214,%,0,",",Share of draws with diversity at the 5% lower share bound (conditional score),"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+mc_se_median,0.00303917720263368,,3,",",Median Monte Carlo standard error of the conditional score,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+rho_size_u,0.5916373444461548,,2,",",Spearman: EU-wide score vs economic size,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+rho_size_c,-0.05989843033249233,,2,",",Spearman: similar-size score vs economic size,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+mean_q,1.1805626964074614,,2,",",Farm-weighted mean of Q = similar-size / EU-wide score,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+gap_log,28.637066263888737,log points,0,",","Mean log score gap, >= 100 vs < 25","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+within_log,-5.567878505392805,log points,0,",",Within-size part of the gap,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+frontier_log,34.20494476928154,log points,0,",",Frontier part of the gap,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+share_frontier,119.44290820185684,%,0,",",Share of the gap due to the size-specific frontier,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+share_frontier_lo,101.5798462711754,%,0,",","90% interval, lower (member-state cluster bootstrap)","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+share_frontier_hi,149.85966647133816,%,0,",","90% interval, upper","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+within_lo,-10.959959003086174,log points,0,",","Within-size part, 90% interval, lower","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+within_hi,-0.5377876638052845,log points,0,",","Within-size part, 90% interval, upper","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+frontier_lo,31.961557327654255,log points,0,",","Benchmark (frontier) part, 90% interval, lower","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+frontier_hi,36.81052391145654,log points,0,",","Benchmark (frontier) part, 90% interval, upper","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+boot_fixed,1,,0,",",1 if the bootstrap held scores fixed,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+low_u,1213702.9375290726,farms,0,",","Farms in the low-scoring third, EU-wide comparison","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+low_c,1158755.6618913354,farms,0,",","Farms in the low-scoring third, similar-size comparison","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+low_both,596797.014902889,farms,0,",",Farms in the low third in both comparisons,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+share_low_stay,49.17158856992497,%,0,",",Share of EU-wide low-third farms that stay low among similar-sized groups,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+share_low_stay_lo,41.18840248180047,%,0,",","90% interval, lower","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+share_low_stay_hi,63.40829672980877,%,0,",","90% interval, upper","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+awu_low_u,1884223.7666376517,AWU,0,",","Annual work units (full-time equivalents) in the low third, EU-wide","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+awu_low_c,2228364.946009086,AWU,0,",","Annual work units (full-time equivalents) in the low third, similar size","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+small_low_share_u,73.74881466596715,%,0,",","Share of farms in the low third, groups averaging < 25 (EU-wide)","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+small_low_share_c,20.97631359239756,%,0,",","Same, similar-size comparison","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+large_low_share_u,9.99163386852042,%,0,",","Share of farms in the low third, groups averaging >= 100 (EU-wide)","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+large_low_share_c,48.0842418551174,%,0,",","Same, similar-size comparison","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+anchor_share_medhigh,98.02343874496138,%,0,",","Farms in groups averaging >= EUR 500k SO scoring medium or high, EU-wide (brief: 87%, farm level)","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+anchor_cells,64,groups,0,",",Groups averaging >= EUR 500k SO,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+r1_share_frontier,87.24968503144595,%,0,",",R1 (percentile ranks): share of the gap due to the frontier,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+r1_low_stay,54.89269465641964,%,0,",",R1: share of low-third farms that stay low,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+r2_share_frontier,98.4764612837694,%,0,",",R2 (within type): share of the gap due to the frontier,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+r1_within_log,4.0502434088044215,log points,0,",",R1: within-size part,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+r2_within_log,0.4362967917229593,log points,0,",",R2: within-size part,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+dense_cells,655,groups,0,",",Groups with at least m neighbours within the bandwidth,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+dense_gap_log,28.430188773497857,log points,0,",","Gap, groups with >= m neighbours","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+dense_within_log,-5.702980419920835,log points,0,",","Within-size part, groups with >= m neighbours","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+share_frontier_dense,120.05959392445912,%,0,",","Benchmark share, groups with >= m neighbours","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+large_low_share_c_dense,48.49531072369348,%,0,",","Low-third share (similar size), largest band, groups with >= m neighbours","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+few_neigh_large,5,groups,0,",",Groups in the largest band with fewer than m neighbours,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+plro_share_low_u,56.15841857192348,%,0,",","PL and RO share of farms in the low third, EU-wide","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+plro_share_low_c,30.70373516741692,%,0,",","PL and RO share of farms in the low third, similar size","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+stay_cells,58.63636363636363,%,0,",",Cell-weighted check: share of low-third groups that stay low,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+stay_baseline,33.333333333333336,%,0,",",Stay-low share expected if the two rankings were unrelated,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+r2_low_stay,42.89653393789645,%,0,",",R2: share of low-third farms that stay low,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+bw_diag_min,0.9711225649779228,,2,",",Lowest Spearman of Q across bandwidth x0.5 and x2,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:08
+share_frontier_full_lo,102.2009580204134,%,0,",","Full bootstrap (re-estimated scores): 90% interval, lower","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:57
+share_frontier_full_hi,133.24155417440116,%,0,",","Full bootstrap: 90% interval, upper","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:57
+share_low_stay_full_lo,39.62812509829634,%,0,",","Full bootstrap: stay-low share, 90% interval, lower","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:57
+share_low_stay_full_hi,63.390487155217045,%,0,",","Full bootstrap: stay-low share, 90% interval, upper","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:57
+within_full_lo,-9.51808482099557,log points,0,",","Full bootstrap: within-size part, 90% interval, lower","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:57
+within_full_hi,-0.7266053462384565,log points,0,",","Full bootstrap: within-size part, 90% interval, upper","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:57
+frontier_full_lo,30.50431603917921,log points,0,",","Full bootstrap: benchmark part, 90% interval, lower","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:57
+frontier_full_hi,42.11442007909768,log points,0,",","Full bootstrap: benchmark part, 90% interval, upper","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 14:57
+large_q_below1,74.98396108076498,%,0,",",Share of farms in the largest band whose similar-size score is below their EU-wide score,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 15:48
+large_neigh_median,220.5,groups,0,",","Median number of similar-sized groups within the bandwidth, largest band","FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 15:48
+plro_share_farms,30.901802088483965,%,0,",",PL and RO share of all represented farms,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 15:48
+low_only_u,616905.9226261837,farms,0,",",Farms in the low third EU-wide only,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 15:48
+low_only_c,561958.6469884465,farms,0,",",Farms in the low third among similar-sized groups only,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 15:48
+gap_pct,33.15859329455806,%,0,",",Gap in log points expressed as a percentage difference in the score,"FSDN standard results, FADN region x type of farming, 2021-2023",2026-12-10 15:48

@@ -5,9 +5,9 @@
 #   (3) technical note, 2-3 pages A4, brief.pdf (format: typst, section C): the place for more detail
 # Every number comes from output/key_numbers.csv through kn(); an unknown key stops the render.
 title: "How much does farm size shape an EU farm resilience score?"
-description: "One-sentence teaser shown in the listing and in LinkedIn link previews."
+description: "Rebuilt on EU farm accounts, a Commission-style resilience score flags mostly small farm groups when all farms are compared EU-wide; against similar-sized peers, half of the low-scoring third changes."
 author: "Pietro Sala"
-date: "2026-12-09"
+date: "2026-12-11"
 categories: ["Region: EU", "Method: DEA", "Theme: JRC"]
 image: output/fig1_hero.png           # listing thumbnail + open-graph image
 draft: true                           # set to false to publish
@@ -74,61 +74,228 @@ code_url <- meta$links$code %||% paste0("https://github.com/Mithril-Metrics/mith
 ```{r}
 #| label: shared-text
 #| include: false
-# ---------------------------------------------------------------------------------
-# WRITE HERE ONCE. These strings feed the blog, the technical note (PDF) and the LinkedIn post.
-# Note-only strings (more detail than the blog): method_detail, robustness, references.
-method_detail <- "PLACEHOLDER: **one bolded sentence on what we compare.** Then *Data.*, *Model.*, *Inference.*, *Identification.* as short italic-labelled parts. 120-200 words."
-results_note <- c("PLACEHOLDER: **bolded key finding.** Then the estimate and its interval from kn(), in one or two short sentences.")
-robustness <- c("PLACEHOLDER: **bolded lead: what the check shows.** Then each check with its estimate and interval from kn().")
-references <- c("PLACEHOLDER: Author, A. (year). Title. *Outlet*. [link text](https://...)",
-                "PLACEHOLDER: one reference per element; each prints on its own line.")
-# Use k("key") for every number (k("key", unit = TRUE) adds the unit, abs = TRUE drops sign).
-# ---------------------------------------------------------------------------------
 question <- meta$question
+kv <- function(key) kn_tbl$value[kn_tbl$key == key]          # raw value
+mio <- function(key) formatC(kv(key) / 1e6, format = "f", digits = 2)
+thou <- function(key) paste0(round(kv(key) / 1000), "k")
+# Interval from the full re-estimation bootstrap when present, else the fixed-score fallback
+ci <- function(lo, hi, full_lo, full_hi) {
+  if (full_lo %in% kn_tbl$key) paste(k(full_lo), "to", k(full_hi)) else paste(k(lo), "to", k(hi))
+}
+signed <- function(key) {
+  v <- round(kv(key))
+  if (v == 0) "0" else if (v > 0) paste0("+", v) else as.character(v)
+}
+ms <- read.csv("output/tab_member_state.csv")
+share_of <- function(col, geos) round(100 * sum(ms[[col]][ms$geo %in% geos]) / sum(ms[[col]]))
+plro_only_u <- share_of("low_only_u", c("PL", "RO"))
+frit_only_c <- share_of("low_only_c", c("FR", "IT"))
+bc <- meta$brief_check
+brief_url <- meta$hook$primary_source$url
+jrc_url   <- meta$hook$secondary_source$url
+i9_url    <- "https://data.europa.eu/doi/10.2760/7559119"
+
+stay_ci   <- ci("share_low_stay_lo", "share_low_stay_hi", "share_low_stay_full_lo", "share_low_stay_full_hi")
+within_ci <- ci("within_lo", "within_hi", "within_full_lo", "within_full_hi")
+front_ci  <- ci("frontier_lo", "frontier_hi", "frontier_full_lo", "frontier_full_hi")
 
 bottom_line <- paste0(
-  "Placeholder answer: X changed by ", k("example_change_pct", unit = TRUE),
-  " between ", k("example_period_start"), " and ", k("example_period_end"),
-  " across ", k("example_n_units", unit = TRUE), ". ",
-  "Second sentence: who is most affected, or how large this is in interpretable units."
+  "**In our rebuild of a Commission-style farm resilience score, farm groups averaging at least ",
+  "€100k of standard output score about a third higher (", k("gap_log"), " log points) than groups ",
+  "under €25k; compared only with groups of similar size, the difference is small and its sign ",
+  "depends on the specification.** Of the ", mio("low_u"), " million farms in the EU-wide ",
+  "low-scoring third, ", k("share_low_stay", unit = TRUE), " (90% interval ", stay_ci, "%) stay there ",
+  "against similar-sized peers, against about ", k("stay_baseline", unit = TRUE), " if the two ",
+  "rankings were unrelated: the benchmark decides about half of who is flagged."
+)
+
+key_figures <- list(
+  c(value = k("share_low_stay", unit = TRUE),
+    label = "of farms in the EU-wide low third stay low against similar-sized groups (33% if unrelated)"),
+  c(value = paste0(k("gap_log"), " → ", signed("within_log")),
+    label = "score gap, groups ≥ €100k vs < €25k, in log points: EU-wide → among similar-sized groups"),
+  c(value = thou("low_only_u"),
+    label = paste0("farms flagged only by the EU-wide ranking, ", plro_only_u, "% of them in Poland and Romania"))
 )
 
 why_now <- paste0(
-  "Placeholder: the debate in one paragraph, with the date and the primary source ",
-  "(", meta$hook$primary_source$title %||% "primary source", ")."
+  "In December 2026 DG AGRI's Analytical Brief N°20 on the resilience of EU farming introduced an ",
+  "exploratory score of farm-level economic resilience. It combines six indicators from the EU farm ",
+  "accounts (FSDN): family farm income per family worker, farm net value added, net investment, ",
+  "liabilities and assets per worker, and production diversity, following a method set out by the JRC. ",
+  "Ranking farms in thirds of the score, the brief finds higher scores more common in larger economic ",
+  "size classes and relates the higher resilience of livestock farms to a farm size effect. ",
+  "**If such a score is used to compare farms across the EU, the open question is how much of a low ",
+  "score reflects being small rather than lagging farms of similar size.**"
 )
 
 method_plain <- paste0(
-  "Placeholder: we estimate a production frontier, which measures how far each country is ",
-  "from the best practice of comparable countries, using ... data for ... ."
+  "We rebuild the score for ", k("n_cells"), " groups of commercial farms (FADN region × type of farming) ",
+  "in ", k("n_countries", unit = TRUE), ", representing ", mio("farms_total"), " million farms, from ",
+  "2021-2023 averages in the public FSDN tables. Each group gets a Benefit-of-the-Doubt score, a composite ",
+  "that lets every group weight the six indicators in its own favour and compares it with the best ",
+  "groups. **We score each group twice: once against all groups in the EU, and once only against groups ",
+  "of similar average economic size.** The difference between the two scores splits the gap between small ",
+  "and large groups into a part due to the benchmark and a part that remains among similar-sized groups. ",
+  "Our version differs from the Commission's in four ways: group averages instead of individual farms, ",
+  "one EU-wide benchmark, limits on each indicator's weight, and a crop-and-livestock measure of diversity."
 )
 
-findings <- c(                                   # 3 short findings, each with a number
-  paste0("Finding 1 with a number: ", k("example_change_pct", unit = TRUE)),
-  "Finding 2 with a number",
-  "Finding 3: heterogeneity (who/where)"
+sec1 <- paste0(
+  "**Of the ", mio("low_u"), " million farms in the EU-wide low third, ", k("share_low_stay", unit = TRUE),
+  " (90% interval ", stay_ci, "%) stay low against similar-sized groups**, against about ",
+  k("stay_baseline", unit = TRUE), " if the two rankings were unrelated. About ", thou("low_both"),
+  " farms are flagged by both rankings, ", thou("low_only_u"), " only by the EU-wide one (",
+  plro_only_u, "% of them in Poland and Romania) and ", thou("low_only_c"), " only against similar-sized ",
+  "peers, led by France and Italy (", frit_only_c, "%). Poland and Romania hold ",
+  k("plro_share_low_u", unit = TRUE), " of the farms in the EU-wide low third but ",
+  k("plro_share_farms", unit = TRUE), " of all farms represented. Because the farms flagged instead are ",
+  "larger, the annual work units (full-time equivalents) in the low third rise from ",
+  mio("awu_low_u"), " million to ", mio("awu_low_c"), " million."
 )
 
-implications <- c(                               # conditional, neutral: if aim X, then Y; trade-off Z
-  "If the aim is X, then Y; the trade-off is Z.",
-  "If the aim is A, then B; the trade-off is C."
+sec1b <- paste0(
+  "The similar-size ranking is not size-neutral either: **", k("large_low_share_c", unit = TRUE),
+  " of farms in groups averaging €100k or more fall in its low third, against ",
+  k("small_low_share_c", unit = TRUE), " below €25k.** Each group is compared with the expected best of 30 ",
+  "randomly drawn peers, and the similar-sized peers of large groups are stronger than a random EU-wide ",
+  "draw: their score is lower for ", k("large_q_below1", unit = TRUE), " of their farms. In an exploratory ",
+  "check, dropping the ", k("cells_few_neighbours"), " groups with fewer than 30 similar-sized peers leaves ",
+  "this share at ", k("large_low_share_c_dense", unit = TRUE), ", so it does not come from a lack of peers."
 )
 
-caveats <- c(                                    # 3 honest, specific caveats
-  "Caveat 1 (identification).",
-  "Caveat 2 (measurement or aggregation).",
-  "Caveat 3 (external validity or data vintage)."
+sec2 <- paste0(
+  "**EU-wide, groups averaging €100k or more score ", k("gap_log"), " log points (about ",
+  k("gap_pct", unit = TRUE), ") above groups under €25k; among similar-sized groups the difference is ",
+  k("within_log"), " log points (90% interval ", within_ci, ").** The size-specific benchmark accounts ",
+  "for ", k("frontier_log"), " points (", front_ci, "), more than the whole gap. The sign of the remaining ",
+  "part is not stable: it is ", signed("r1_within_log"), " when indicators are scaled by percentile ",
+  "ranks and ", signed("r2_within_log"), " when groups are compared only within their type of farming, ",
+  "so we read it as small, not as large farms lagging their peers. Size partly reflects past ",
+  "performance, so the two comparisons bound the part of the advantage not due to size; they do not ",
+  "measure it."
 )
 
-key_figures <- list(                             # 2-4 headline numbers shown as tiles under the bottom line
-  c(value = k("example_change_pct", unit = TRUE), label = "Placeholder: what this number measures"),
-  c(value = k("example_n_units"), label = "Placeholder: units covered")
+findings <- c(
+  paste0(thou("low_only_u"), " farms are flagged only EU-wide, ", plro_only_u, "% of them in Poland and Romania"),
+  paste0("Against peers, the low third shifts to larger farms: ", k("large_low_share_c", unit = TRUE),
+         " of farms in groups above €100k, ", k("small_low_share_c", unit = TRUE), " under €25k"),
+  "The score gap between large and small groups, about a third EU-wide, is small among similar-sized groups"
+)
+
+implications <- c(
+  paste0("If a score like this were ever used for targeting, an EU-wide benchmark would mostly reach ",
+         "small farms in a few member states, overlapping size-based instruments (cf. Analytical Brief ",
+         "N°11); a similar-size benchmark picks out groups that lag their peers, closer to an advisory ",
+         "use. In our rebuild both effects are stronger than the brief's farm-level data suggest; which ",
+         "benchmark fits depends on the objective."),
+  paste0("If the aim is to monitor resilience across member states and farm sizes, reporting the score ",
+         "both against all farms and against similar-sized farms separates a size gradient from lagging ",
+         "within size; the JRC fact sheet already calls for an indicator that can be broken down by farm ",
+         "type, region and economic size. The trade-off is a second ranking that readers must keep apart, ",
+         "and one that is stricter for the largest farms.")
+)
+
+caveats <- c(
+  paste0("This is a rebuild on group averages with one EU-wide benchmark, not the Commission's farm-level ",
+         "score, and it ties scores to size more strongly: ", k("small_low_share_u", unit = TRUE),
+         " of farms in our groups under €25k are in the EU-wide low third, against 31-41% of farms under ",
+         "€25k in the brief. Our results speak to the choice of benchmark, not to the Commission's measure."),
+  "Size partly reflects past performance, so the two comparisons bound the advantage not due to size within this specification; they do not measure a size effect.",
+  paste0("The within-size part is small and its sign depends on the specification (", k("within_log"), ", ",
+         signed("r1_within_log"), " and ", signed("r2_within_log"), " log points)."),
+  paste0("Five of the six indicators are euros per worker without price-level adjustment, so the size ",
+         "adjustment also absorbs national wage and price levels."),
+  "Among similar-sized groups, who is low depends mainly on production diversity, which we measure differently from the brief, and on our limits on indicator weights."
+)
+
+# Technical note: more detail than the blog
+method_detail <- paste0(
+  "**We score each farm group twice, against all EU groups and against groups of similar economic size, ",
+  "and split the size gap in scores into a benchmark part and a within-size part.** *Data.* FSDN standard ",
+  "results by FADN region and eight types of farming, 2021-2023 means; ", k("n_cells"), " groups in ",
+  k("n_countries", unit = TRUE), " with all variables, representing ", mio("farms_total"), " million farms ",
+  "(SYS02). Indicators as in the brief: family farm income per family work unit (SE430), farm net value ",
+  "added per AWU (SE425), net investment (SE521), liabilities (SE485, undesirable) and assets (SE436) per ",
+  "AWU, and production diversity, here the Shannon entropy of output shares over crop and livestock items. ",
+  "Groups without unpaid labour are dropped. *Model.* Benefit-of-the-Doubt composite (DEA with a unit ",
+  "input) on indicators winsorised at the 1st and 99th percentiles and scaled to [0.1, 1], each indicator's ",
+  "share of the score between 5% and 40%; robust order-m scores (m = 30, 200 draws). The similar-size score ",
+  "is a conditional order-m score with an Epanechnikov kernel on log economic size (SE005), bandwidth ",
+  k("bandwidth"), " by least-squares cross-validation. With Q the ratio of the two scores, ",
+  "ln CI~EU~ = ln CI~size~ - ln Q holds exactly, and each term is averaged by size band, farm-weighted. ",
+  "Thirds are farm-weighted tertiles. *Inference.* Member-state cluster bootstrap, 99 replicates, scores ",
+  "re-estimated, bandwidth fixed; 90% percentile intervals. *Identification.* Descriptive; economic size ",
+  "is treated as an environmental variable, so the comparisons bound, not measure, the advantage not due to size."
+)
+
+results_note <- c(
+  paste0("**Among similar-sized groups the size gap is small.** Gap between groups ≥ €100k and < €25k: ",
+         k("gap_log"), " log points EU-wide; benchmark part ", k("frontier_log"), " (", front_ci, "), ",
+         "within-size part ", k("within_log"), " (", within_ci, "). Rank correlation of the score with size: ",
+         k("rho_size_u"), " EU-wide, ", k("rho_size_c"), " among similar-sized groups."),
+  paste0("**", k("share_low_stay", unit = TRUE), " of the EU-wide low third stays low (", stay_ci,
+         "%)**, against ", k("stay_baseline", unit = TRUE), " if unrelated: ", thou("low_both"), " farms in both, ",
+         thou("low_only_u"), " only EU-wide (Poland and Romania ", plro_only_u, "%), ", thou("low_only_c"),
+         " only among similar-sized groups (France and Italy ", frit_only_c, "%)."),
+  paste0("**The flagged farms shift towards larger groups.** Low-third share ", k("small_low_share_u", unit = TRUE),
+         " → ", k("small_low_share_c", unit = TRUE), " for groups < €25k and ", k("large_low_share_u", unit = TRUE),
+         " → ", k("large_low_share_c", unit = TRUE), " for groups ≥ €100k; work units in the low third ",
+         mio("awu_low_u"), " → ", mio("awu_low_c"), " million; Poland and Romania ",
+         k("plro_share_low_u", unit = TRUE), " → ", k("plro_share_low_c", unit = TRUE), " of the low third (",
+         k("plro_share_farms", unit = TRUE), " of farms)."),
+  paste0("**Large groups face stronger peers, not fewer.** Their similar-size score is lower for ",
+         k("large_q_below1", unit = TRUE), " of their farms; the median group of €100k or more has ",
+         k("large_neigh_median"), " similar-sized groups within the bandwidth.")
+)
+
+robustness <- c(
+  paste0("**Percentile-rank scaling reverses the sign of the within-size part** (", signed("r1_within_log"),
+         " log points); stay-low share ", k("r1_low_stay", unit = TRUE), "."),
+  paste0("**Comparing groups only within their type of farming leaves no within-size gap** (",
+         signed("r2_within_log"), " log points); stay-low share ", k("r2_low_stay", unit = TRUE), "."),
+  paste0("**Weighting groups equally instead of by farms**, ", k("stay_cells", unit = TRUE), " of low-third groups stay low."),
+  paste0("**Dropping the ", k("cells_few_neighbours"), " groups with fewer than 30 similar-sized peers** leaves ",
+         "the within-size part at ", k("dense_within_log"), " log points and the largest band's low-third share at ",
+         k("large_low_share_c_dense", unit = TRUE), "."),
+  paste0("**Halving or doubling the bandwidth** keeps the rank correlation of Q with the main run at ",
+         k("bw_diag_min"), " or higher."),
+  paste0("**The weight limits bind often:** net value added and assets per worker sit at the 5% minimum in ",
+         k("lb_fnva_awu", unit = TRUE), " and ", k("lb_assets_awu", unit = TRUE), " of draws, family farm income in ",
+         k("lb_ffi_fwu", unit = TRUE), ". Monte Carlo error of the scores is small (median ", k("mc_se_median"), ")."),
+  paste0("**EU-wide, ", k("anchor_share_medhigh", unit = TRUE), " of farms in groups averaging €500k or more score ",
+         "medium or high**, against 87% of such farms in the brief's farm-level data.")
+)
+
+caveats_note <- c(
+  caveats,
+  "Group averages, not farms: size bands are bands of group averages, farms move between thirds a whole group at a time, and a few large groups weigh heavily.",
+  "Thirds are relative by design: the number of farms in the low third cannot fall, only who is in it.",
+  "The intervals show how results move with the mix of member states (26 clusters of very unequal size); they exclude FADN sampling error and our scaling, weight and diversity choices, and duplicated member states in a replicate become each other's peers, which lifts scores slightly.",
+  "The JRC example scores farms against a frontier for each member state and year; we cannot rebuild that on group data (12 member states have 4-7 groups).",
+  "Treating liabilities as undesirable lifts the low-scoring groups, which carry less debt, and works against the size gradient.",
+  "For 20-33% of group-years in livestock and mixed types, output items do not add up to total output within 1%.",
+  "One three-year window (2021-2023), which includes the 2022 price peak; FSDN covers commercial farms only, and 2.4% of represented farms are in groups dropped for incomplete data.",
+  paste0("The score differs from the CAP impact indicator I.9 on agricultural sector resilience, a member-state composite (Catarino and Dentener, 2025).")
+)
+
+references <- c(
+  paste0("European Commission, DG AGRI (2026). Resilience of EU farming: targeted evidence across economic, ",
+         "environmental, social and digital dimensions. Analytical Brief N°20, December 2026. [agriculture.ec.europa.eu](", brief_url, ")"),
+  paste0("European Commission, JRC (2026). Measuring economic farm resilience. Fact sheet JRC149335. [doi.org/10.2760/8903957](", jrc_url, ")"),
+  paste0("Catarino, R. and Dentener, F. (2025). I.9 Agricultural Sector Resilience Progress Indicator: methodology, ",
+         "implementation, and future development. JRC143715, Publications Office of the EU. [doi.org/10.2760/7559119](", i9_url, ")"),
+  "Cazals, C., Florens, J.-P. and Simar, L. (2002). Nonparametric frontier estimation: a robust approach. *Journal of Econometrics* 106(1), 1-25.",
+  "Cherchye, L., Moesen, W., Rogge, N. and Van Puyenbroeck, T. (2007). An introduction to 'benefit of the doubt' composite indicators. *Social Indicators Research* 82(1), 111-145.",
+  "Daraio, C. and Simar, L. (2005). Introducing environmental variables in nonparametric frontier models: a probabilistic approach. *Journal of Productivity Analysis* 24(1), 93-121.",
+  "Meuwissen, M.P.M. et al. (2019). A framework to assess the resilience of farming systems. *Agricultural Systems* 176, 102656."
 )
 
 author_slug <- gsub("[^a-z]+", "-", tolower(iconv(rmarkdown::metadata$author %||% "", to = "ASCII//TRANSLIT")))
 
-method_tag <- "Method: [e.g. stochastic frontier on a FAOSTAT country panel, 1995-2023]"
-hashtags   <- "#AgriculturalEconomics #FoodPolicy #[Topic] #[Region]"
+method_tag <- paste0("Method: Benefit-of-the-Doubt score, EU-wide vs conditional on economic size; ",
+                     k("n_cells"), " FSDN farm groups, 2021-2023")
+hashtags   <- "#AgriculturalEconomics #CAP #FarmResilience"
 ```
 
 ::: {.content-visible when-format="html"}
@@ -150,7 +317,8 @@ cat('</div>\n')
 
 ## Why this matters now
 
-`r why_now` [Primary source](`r meta$hook$primary_source$url %||% "#"`).
+`r why_now` Sources: [Analytical Brief N°20, December 2026](`r brief_url`) (pp. 13-14) and
+[JRC fact sheet, Measuring economic farm resilience](`r jrc_url`).
 
 ## What we did
 
@@ -160,18 +328,19 @@ cat('</div>\n')
 
 ## What the data show
 
-### Section 1: finding-style subheading
+### Half of the EU-wide low third changes when groups are compared with similar-sized peers
 
-![](output/fig1_hero.png){fig-alt="ALT TEXT: describe what the hero chart shows and its main number, for screen readers." width="100%"}
+![](output/fig1_hero.png){fig-alt="Bar chart of farms in the low-scoring third of a resilience score by size band, EU-wide and against similar-sized groups. Dark grey parts show farms low in both comparisons. EU-wide, about 750 thousand farms in groups under 25k euros are low, most of them only in the EU-wide comparison; against similar-sized groups the low third shifts to groups of 50k euros and more, about 410 thousand in the largest band." width="100%"}
 
-**One bolded key sentence: the main result of this section, with its number from kn().** Then two
-or three short sentences: the interval, one robustness check, and what remains uncertain.
-<!-- Style (07_report_and_post_templates.md): concise and scientific; claim only what an estimate
-shows ("not clear" if the interval includes zero); label untested mechanisms ("we hypothesise",
-"untested here"); at most one bolded sentence per paragraph; no bold in the LinkedIn text. -->
+`r sec1`
 
+`r sec1b`
 
-<!-- ### Section 2 ... (max 3 figures in total) -->
+### Among similar-sized groups the size gap in scores is small
+
+![](output/fig2_ratio_size.png){fig-alt="Scatter of the ratio of the similar-size score to the EU-wide score against average economic size on a log scale, one dot per farm group coloured by type of farming. The ratio falls from about 1.5 for groups near 10k euros to 1 near 100k and to about 0.9 for the largest groups." width="100%"}
+
+`r sec2`
 
 ## What this means for policy
 
@@ -195,18 +364,16 @@ bullets(caveats)
 ```{r}
 #| results: asis
 src <- Filter(function(s) !is.null(s$name), meta$sources)
-if (length(src)) {
-  bullets(vapply(src, function(s) paste0(
-    "**", s$name, "**", if (!is.null(s$table)) paste0(" (", s$table, ")") else "",
-    if (!is.null(s$version)) paste0(", version ", s$version) else "",
-    if (!is.null(s$accessed)) paste0(", accessed ", s$accessed) else "",
-    if (!is.null(s$url)) paste0(". [Link](", s$url, ")") else ""), ""))
-} else {
-  cat("- *Fill `sources` in 00_meta.yml.*\n")
-}
+bullets(vapply(src, function(s) paste0(
+  "**", s$name, "**", if (!is.null(s$table)) paste0(" (", s$table, ")") else "",
+  if (!is.null(s$version)) paste0(", version ", s$version) else "",
+  if (!is.null(s$accessed)) paste0(", accessed ", s$accessed) else "",
+  if (!is.null(s$url)) paste0(". [Link](", s$url, ")") else ""), ""))
 cat("\nCode to reproduce every number and figure: [GitHub](", code_url, "). ",
     "Technical note with more detail (PDF, 2-3 pages): [brief.pdf](brief.pdf).\n", sep = "")
 ```
+
+`r meta$disclosure`
 
 **Use of AI tools.** We use Claude, an AI assistant by Anthropic, as a working tool: to help with coding, data retrieval scripts and first drafts of text. Questions, methods, robustness checks and conclusions are our own, every number is reproducible from the published code, and we review all text before it goes online.
 :::
@@ -226,16 +393,9 @@ cat('<div class="post-footer">',
 
 ::: {.content-visible when-format="typst"}
 
-<!-- TECHNICAL NOTE (2-3 pages A4, never more). The blog and LinkedIn stay concise; extra
-     detail goes here: specification, identification, inference, results and robustness as short
-     bullets with a bolded lead (no tables), references and data sources one per line. Same style rules: concise, every
-     result from kn(), untested mechanisms labelled, one bolded key sentence per section. -->
-
 ```{=typst}
-// Figure placement: keep the figure under its heading when it fits on the page. If it does not,
-// let the text that follows fill the rest of the page and put the figure at the top of the next
-// one, instead of leaving a gap. In the top half of a page the figure always stays in place.
-// Use it for every figure in the note: #fig-here-or-next(image("output/fig1_hero.png", width: 80%))
+// Figure placement: keep the figure under its heading when it fits on the page; otherwise let
+// the text fill the page and put the figure at the top of the next one.
 #let fig-here-or-next(img) = {
   [#metadata("fig-anchor")<fig-anchor>]
   context {
@@ -290,7 +450,7 @@ bullets(bold_first(implications))
 
 ```{r}
 #| results: asis
-bullets(bold_first(caveats))
+bullets(bold_first(caveats_note))
 ```
 
 **References**
@@ -305,7 +465,6 @@ bullets(references)
 #| include: false
 src_brief <- vapply(Filter(function(s) !is.null(s$name), meta$sources), function(s)
   paste0(s$name, if (!is.null(s$accessed)) paste0(" (accessed ", s$accessed, ")") else ""), "")
-if (!length(src_brief)) src_brief <- "[fill sources in 00_meta.yml]"
 ```
 
 **Data and code**
@@ -313,6 +472,10 @@ if (!length(src_brief)) src_brief <- "[fill sources in 00_meta.yml]"
 ```{r}
 #| results: asis
 bullets(c(src_brief, paste0("Code: [GitHub, Mithril-Metrics](", code_url, ")")))
+```
+
+```{=typst}
+#text(size: 9pt, fill: rgb("#5b6876"))[`r meta$disclosure`]
 ```
 
 ```{=typst}
@@ -328,16 +491,26 @@ bullets(c(src_brief, paste0("Code: [GitHub, Mithril-Metrics](", code_url, ")")))
 ```{r}
 #| label: linkedin
 #| include: false
-# Section B: LinkedIn post, built from the same strings and key numbers.
-hook <- paste0("Placeholder hook with the surprising number: ",
-               k("example_change_pct", unit = TRUE), ".")
+# Section B: LinkedIn post, built from the same strings and key numbers (P9 refines it).
+# Primary hook; alternatives for testing:
+#   A: "Rank EU farms on a Commission-style resilience score and 56% of the low-scoring third sit in two countries. Compare each farm group with similar-sized peers and half the list changes."
+#   B: "Is a low resilience score the sign of a fragile farm, or of a small one? In our rebuild of the Commission's new score, the benchmark decides about half of the answer."
+hook <- paste0("In our rebuild of the Commission's new farm resilience score, ", formatC(kv("low_u") / 1e6, format = "f", digits = 1),
+               " million EU farms fall in the low third. Against similar-sized peers, only ",
+               k("share_low_stay", unit = TRUE), " of them stay there.")
 li <- paste0(
   hook, "\n\n",
-  why_now, "\n\n",
+  "DG AGRI's Analytical Brief N°20 (December 2026) introduced an exploratory farm resilience score. ",
+  "We rebuilt it for ", k("n_cells"), " EU farm groups and scored each twice: against all groups, and ",
+  "against similar-sized ones.\n\n",
   "What we found:\n", paste0("→ ", findings, collapse = "\n"), "\n\n",
-  "What it means: ", implications[1], "\n\n",
+  "What it means: an EU-wide benchmark mostly flags small farms in a few member states; a peer benchmark ",
+  "flags groups that lag similar farms. Which fits depends on what the score is for. Our group-level ",
+  "version is more tied to size than the brief's farm data.\n\n",
   method_tag, "\n",
   "Full analysis and code: link in the first comment\n\n",
+  "Disclosure: the author's TUM chair contributes to work cited by the JRC; we used only public data and ",
+  "published documents.\n\n",
   hashtags
 )
 dir.create("output", showWarnings = FALSE)

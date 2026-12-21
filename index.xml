@@ -17,7 +17,113 @@
 <width>144</width>
 </image>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>How much does farm size shape an EU farm resilience score?</title>
+  <dc:creator>Pietro Sala</dc:creator>
+  <link>https://mithril-metrics.github.io/cases/2026-12-eu-farm-resilience-size/report.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<div class="bottom-line">
+<p><strong>Short answer.</strong> <strong>In our rebuild of a Commission-style farm resilience score, farm groups averaging at least €100k of standard output score about a third higher (29 log points) than groups under €25k; compared only with groups of similar size, the difference is small and its sign depends on the specification.</strong> Of the 1.21 million farms in the EU-wide low-scoring third, 49% (90% interval 40 to 63%) stay there against similar-sized peers, against about 33% if the two rankings were unrelated: the benchmark decides about half of who is flagged.</p>
+</div>
+<div class="key-figures">
+<div class="kf">
+<div class="kf-value">
+49%
+</div>
+<div class="kf-label">
+of farms in the EU-wide low third stay low against similar-sized groups (33% if unrelated)
+</div>
+</div>
+<div class="kf">
+<div class="kf-value">
+29 → -6
+</div>
+<div class="kf-label">
+score gap, groups ≥ €100k vs &lt; €25k, in log points: EU-wide → among similar-sized groups
+</div>
+</div>
+<div class="kf">
+<div class="kf-value">
+617k
+</div>
+<div class="kf-label">
+farms flagged only by the EU-wide ranking, 71% of them in Poland and Romania
+</div>
+</div>
+</div>
+<section id="why-this-matters-now" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-matters-now">Why this matters now</h2>
+<p>In December 2026 DG AGRI’s Analytical Brief N°20 on the resilience of EU farming introduced an exploratory score of farm-level economic resilience. It combines six indicators from the EU farm accounts (FSDN): family farm income per family worker, farm net value added, net investment, liabilities and assets per worker, and production diversity, following a method set out by the JRC. Ranking farms in thirds of the score, the brief finds higher scores more common in larger economic size classes and relates the higher resilience of livestock farms to a farm size effect. <strong>If such a score is used to compare farms across the EU, the open question is how much of a low score reflects being small rather than lagging farms of similar size.</strong> Sources: <a href="https://agriculture.ec.europa.eu/cap-my-country/performance-agricultural-policy/analytical-briefs_en">Analytical Brief N°20, December 2026</a> (pp.&nbsp;13-14) and <a href="https://doi.org/10.2760/8903957">JRC fact sheet, Measuring economic farm resilience</a>.</p>
+</section>
+<section id="what-we-did" class="level2">
+<h2 class="anchored" data-anchor-id="what-we-did">What we did</h2>
+<div class="method-note">
+<p>We rebuild the score for 660 groups of commercial farms (FADN region × type of farming) in 26 member states, representing 3.48 million farms, from 2021-2023 averages in the public FSDN tables. Each group gets a Benefit-of-the-Doubt score, a composite that lets every group weight the six indicators in its own favour and compares it with the best groups. <strong>We score each group twice: once against all groups in the EU, and once only against groups of similar average economic size.</strong> The difference between the two scores splits the gap between small and large groups into a part due to the benchmark and a part that remains among similar-sized groups. Our version differs from the Commission’s in four ways: group averages instead of individual farms, one EU-wide benchmark, limits on each indicator’s weight, and a crop-and-livestock measure of diversity.</p>
+</div>
+</section>
+<section id="what-the-data-show" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-data-show">What the data show</h2>
+<section id="half-of-the-eu-wide-low-third-changes-when-groups-are-compared-with-similar-sized-peers" class="level3">
+<h3 class="anchored" data-anchor-id="half-of-the-eu-wide-low-third-changes-when-groups-are-compared-with-similar-sized-peers">Half of the EU-wide low third changes when groups are compared with similar-sized peers</h3>
+<p><img src="https://mithril-metrics.github.io/cases/2026-12-eu-farm-resilience-size/output/fig1_hero.png" class="img-fluid" style="width:100.0%" alt="Bar chart of farms in the low-scoring third of a resilience score by size band, EU-wide and against similar-sized groups. Dark grey parts show farms low in both comparisons. EU-wide, about 750 thousand farms in groups under 25k euros are low, most of them only in the EU-wide comparison; against similar-sized groups the low third shifts to groups of 50k euros and more, about 410 thousand in the largest band."></p>
+<p><strong>Of the 1.21 million farms in the EU-wide low third, 49% (90% interval 40 to 63%) stay low against similar-sized groups</strong>, against about 33% if the two rankings were unrelated. About 597k farms are flagged by both rankings, 617k only by the EU-wide one (71% of them in Poland and Romania) and 562k only against similar-sized peers, led by France and Italy (45%). Poland and Romania hold 56% of the farms in the EU-wide low third but 31% of all farms represented. Because the farms flagged instead are larger, the annual work units (full-time equivalents) in the low third rise from 1.88 million to 2.23 million.</p>
+<p>The similar-size ranking is not size-neutral either: <strong>48% of farms in groups averaging €100k or more fall in its low third, against 21% below €25k.</strong> Each group is compared with the expected best of 30 randomly drawn peers, and the similar-sized peers of large groups are stronger than a random EU-wide draw: their score is lower for 75% of their farms. In an exploratory check, dropping the 5 groups with fewer than 30 similar-sized peers leaves this share at 48%, so it does not come from a lack of peers.</p>
+</section>
+<section id="among-similar-sized-groups-the-size-gap-in-scores-is-small" class="level3">
+<h3 class="anchored" data-anchor-id="among-similar-sized-groups-the-size-gap-in-scores-is-small">Among similar-sized groups the size gap in scores is small</h3>
+<p><img src="https://mithril-metrics.github.io/cases/2026-12-eu-farm-resilience-size/output/fig2_ratio_size.png" class="img-fluid" style="width:100.0%" alt="Scatter of the ratio of the similar-size score to the EU-wide score against average economic size on a log scale, one dot per farm group coloured by type of farming. The ratio falls from about 1.5 for groups near 10k euros to 1 near 100k and to about 0.9 for the largest groups."></p>
+<p><strong>EU-wide, groups averaging €100k or more score 29 log points (about 33%) above groups under €25k; among similar-sized groups the difference is -6 log points (90% interval -10 to -1).</strong> The size-specific benchmark accounts for 34 points (31 to 42), more than the whole gap. The sign of the remaining part is not stable: it is +4 when indicators are scaled by percentile ranks and 0 when groups are compared only within their type of farming, so we read it as small, not as large farms lagging their peers. Size partly reflects past performance, so the two comparisons bound the part of the advantage not due to size; they do not measure it.</p>
+</section>
+</section>
+<section id="what-this-means-for-policy" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-means-for-policy">What this means for policy</h2>
+<ul>
+<li>If a score like this were ever used for targeting, an EU-wide benchmark would mostly reach small farms in a few member states, overlapping size-based instruments (cf.&nbsp;Analytical Brief N°11); a similar-size benchmark picks out groups that lag their peers, closer to an advisory use. In our rebuild both effects are stronger than the brief’s farm-level data suggest; which benchmark fits depends on the objective.</li>
+<li>If the aim is to monitor resilience across member states and farm sizes, reporting the score both against all farms and against similar-sized farms separates a size gradient from lagging within size; the JRC fact sheet already calls for an indicator that can be broken down by farm type, region and economic size. The trade-off is a second ranking that readers must keep apart, and one that is stricter for the largest farms.</li>
+</ul>
+</section>
+<section id="caveats" class="level2 caveats">
+<h2 class="anchored" data-anchor-id="caveats">Caveats</h2>
+<ul>
+<li>This is a rebuild on group averages with one EU-wide benchmark, not the Commission’s farm-level score, and it ties scores to size more strongly: 74% of farms in our groups under €25k are in the EU-wide low third, against 31-41% of farms under €25k in the brief. Our results speak to the choice of benchmark, not to the Commission’s measure.</li>
+<li>Size partly reflects past performance, so the two comparisons bound the advantage not due to size within this specification; they do not measure a size effect.</li>
+<li>The within-size part is small and its sign depends on the specification (-6, +4 and 0 log points).</li>
+<li>Five of the six indicators are euros per worker without price-level adjustment, so the size adjustment also absorbs national wage and price levels.</li>
+<li>Among similar-sized groups, who is low depends mainly on production diversity, which we measure differently from the brief, and on our limits on indicator weights.</li>
+</ul>
+</section>
+<section id="data-code" class="level2 data-code">
+<h2 class="anchored" data-anchor-id="data-code">Data &amp; code</h2>
+<ul>
+<li><strong>FSDN Public Database (SO), standard results</strong> (FADN region x 8 types of farming, 2018-2024: SE005, SE010, SE015, SE131, SE140-SE200, SE206, SE216-SE256, SE415, SE425, SE430, SE436, SE485, SE521, SYS02, SYS03), accessed 2026-12-09. <a href="https://agridata.ec.europa.eu/extensions/FSDNPublicDatabase/FSDNPublicDatabase.html">Link</a></li>
+</ul>
+<p>Code to reproduce every number and figure: <a href="https://github.com/Mithril-Metrics/mithril-metrics.github.io/tree/main/cases/2026-12-eu-farm-resilience-size">GitHub</a>. Technical note with more detail (PDF, 2-3 pages): <a href="brief.pdf">brief.pdf</a>.</p>
+<p>Pietro Sala’s chair at TUM contributes to methodological work cited by the JRC fact sheet (Sauer and Mennig, in preparation). The author was not involved in that work. This case uses only public FSDN data and the published brief and fact sheet, and draws on no unpublished material.</p>
+<p><strong>Use of AI tools.</strong> We use Claude, an AI assistant by Anthropic, as a working tool: to help with coding, data retrieval scripts and first drafts of text. Questions, methods, robustness checks and conclusions are our own, every number is reproducible from the published code, and we review all text before it goes online.</p>
+</section>
+<div class="post-footer">
+<img src="https://mithril-metrics.github.io/images/people/pietro-sala.jpg" alt="">
+<p>
+Written by <a href="../../people/pietro-sala.html">Pietro Sala</a>. Views are the authors’ own. Part of <em>Mithril Metrics</em>: reproducible analyses of current agri-food, water and climate policy questions.
+</p>
+</div>
+
+
+
+ ]]></description>
+  <category>Region: EU</category>
+  <category>Method: DEA</category>
+  <category>Theme: JRC</category>
+  <guid>https://mithril-metrics.github.io/cases/2026-12-eu-farm-resilience-size/report.html</guid>
+  <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://mithril-metrics.github.io/cases/2026-12-eu-farm-resilience-size/output/fig1_hero.png" medium="image" type="image/png" height="99" width="144"/>
+</item>
 <item>
   <title>Does Germany’s set-aside eco-scheme pay most where arable land earns least?</title>
   <dc:creator>Pietro Sala</dc:creator>

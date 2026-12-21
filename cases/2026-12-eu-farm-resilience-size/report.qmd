@@ -7,10 +7,10 @@
 title: "How much does farm size shape an EU farm resilience score?"
 description: "Rebuilt on EU farm accounts, a Commission-style resilience score flags mostly small farm groups when all farms are compared EU-wide; against similar-sized peers, half of the low-scoring third changes."
 author: "Pietro Sala"
-date: "2026-12-11"
+date: "2026-12-21"
 categories: ["Region: EU", "Method: DEA", "Theme: JRC"]
 image: output/fig1_hero.png           # listing thumbnail + open-graph image
-draft: true                           # set to false to publish
+draft: false                           # set to false to publish
 title-block-banner: true
 params:
   linkedin_max_chars: 1300

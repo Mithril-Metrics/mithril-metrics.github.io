@@ -1,12 +1,7 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-27",
   "note": "Public list of our OPEN backlog questions (short neutral titles) and our published answers. Kept in step with project-docs/pending_questions by Claude at P0, P0b, P2 and P10.",
   "questions": [
-    {
-      "id": "Q009",
-      "title": "Does an El Niño hit southern African maize harder when fertiliser is expensive?",
-      "region": "Sub-Saharan Africa"
-    },
     {
       "id": "Q015",
       "title": "How far below full cost do EU farmers pay for water services?",
